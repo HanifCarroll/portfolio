@@ -93,6 +93,7 @@ export const es = {
     visual: "Imagen del proyecto",
     facts: "Datos del proyecto",
     builtWith: "Tecnologías que usé",
+    launchVideo: "Video de presentación",
     technologies: "Tecnologías principales",
     feedback: "Opinión del cliente",
     workingTogether: "Qué dice el cliente",

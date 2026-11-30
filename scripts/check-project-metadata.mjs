@@ -74,7 +74,12 @@ for (const file of localProjectFiles) {
     }
   }
   for (const field of Object.keys(translation ?? {})) {
-    if (field !== "title" && field !== "description" && !detailCopyFields.includes(field)) {
+    if (
+      field !== "title" &&
+      field !== "description" &&
+      field !== "video" &&
+      !detailCopyFields.includes(field)
+    ) {
       errors.push(`${file}: unexpected field ${field} in projects.es.json.`);
     }
   }
@@ -89,6 +94,18 @@ for (const file of localProjectFiles) {
     if (!assetPath) continue;
     if (!existsSync(assetPath)) {
       errors.push(`${file}: images.${key} points to missing asset "${value}".`);
+    }
+  }
+
+  for (const video of [project.video, translation?.video].filter(Boolean)) {
+    for (const key of ["src", "poster"]) {
+      const assetPath = toAssetPath(video[key]);
+      if (!assetPath || !existsSync(assetPath)) {
+        errors.push(`${file}: video.${key} points to missing asset "${video[key]}".`);
+      }
+    }
+    if (!Number.isInteger(video.duration) || video.duration <= 0) {
+      errors.push(`${file}: video.duration must be a positive whole number of seconds.`);
     }
   }
 

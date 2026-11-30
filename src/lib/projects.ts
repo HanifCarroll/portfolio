@@ -17,6 +17,8 @@ export function localizeProject(project: Project, locale: Locale): Project {
   return {
     ...project,
     ...translation,
+    // English videos carry English captions, so Spanish pages show a video only when the Spanish data sets one.
+    video: translation.video,
     technologies: project.technologies.map((label) => spanishTechnologyLabels.get(label) ?? label),
   };
 }

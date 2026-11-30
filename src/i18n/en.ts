@@ -91,6 +91,7 @@ export const en = {
     visual: "project visual",
     facts: "Project facts",
     builtWith: "Built with",
+    launchVideo: "Launch video",
     technologies: "Core technologies",
     feedback: "Client feedback",
     workingTogether: "Working together",

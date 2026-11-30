@@ -12,6 +12,14 @@ export interface ProjectProofScreen {
   frame?: "desktop" | "mobile";
 }
 
+/** Landscape launch video shown below the case study hero. Paths are root-relative under public/. */
+export interface ProjectVideo {
+  src: string;
+  poster: string;
+  /** Length in whole seconds. */
+  duration: number;
+}
+
 export interface ProjectRelatedLink {
   href: string;
   label: string;
@@ -42,6 +50,7 @@ export type ProjectTranslation = Pick<Project, "title" | "description"> &
       | "liveCtaLabel"
       | "liveStatusLabel"
       | "repositoryCtaLabel"
+      | "video"
     >
   >;
 
@@ -84,4 +93,5 @@ export interface Project {
   repositoryCtaLabel?: string;
   architectureImage?: string;
   relatedLinks?: ProjectRelatedLink[];
+  video?: ProjectVideo;
 }
