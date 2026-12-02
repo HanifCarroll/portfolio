@@ -18,6 +18,8 @@ export interface ProjectVideo {
   poster: string;
   /** Length in whole seconds. */
   duration: number;
+  /** Publication datetime for JSON-LD in ISO 8601 with a -03:00 offset. */
+  uploadDate?: string;
 }
 
 export interface ProjectRelatedLink {

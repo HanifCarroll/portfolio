@@ -84,6 +84,35 @@ const headingIds = (doc) =>
   elements(doc, (node) => /^h[1-6]$/.test(node.tagName) && attr(node, "id")).map((node) =>
     attr(node, "id"),
   );
+function* videoObjects(node) {
+  if (!node || typeof node !== "object") return;
+  const type = node["@type"];
+  if (type === "VideoObject" || (Array.isArray(type) && type.includes("VideoObject"))) yield node;
+  for (const child of Object.values(node)) yield* videoObjects(child);
+}
+
+const buenosAiresDateTime = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?-03:00$/;
+let videosChecked = 0;
+function checkVideoUploadDates(doc, path) {
+  const scripts = elements(doc, (node) =>
+    node.tagName === "script" && attr(node, "type") === "application/ld+json",
+  );
+  for (const script of scripts) {
+    try {
+      const data = JSON.parse(script.childNodes[0]?.value ?? "");
+      for (const { uploadDate } of videoObjects(data)) {
+        videosChecked++;
+        if (typeof uploadDate !== "string" || !buenosAiresDateTime.test(uploadDate) ||
+          Number.isNaN(Date.parse(uploadDate))) {
+          errors.push(`${path} VideoObject.uploadDate needs an ISO 8601 datetime with -03:00; got ${JSON.stringify(uploadDate)}`);
+        }
+      }
+    } catch (error) {
+      errors.push(`${path} has invalid JSON-LD: ${error.message}`);
+    }
+  }
+}
+
 const origin = "https://www.hanifcarroll.com";
 let pairs = 0;
 for (const [route, file] of pages) {
@@ -104,6 +133,7 @@ for (const [route, file] of pages) {
     [enDoc, route, "en"],
     [esDoc, esRoute, "es"],
   ]) {
+    checkVideoUploadDates(doc, path);
     const [html] = elements(doc, (node) => node.tagName === "html");
     if (attr(html, "lang") !== lang) errors.push(`${path} needs html lang="${lang}"`);
     if (meta(doc, "property", "og:locale") !== dictionaries[lang].locale.openGraph)
@@ -269,3 +299,4 @@ if (errors.length) {
 console.log(
   `i18n: ${pairs} page pairs; ${entryCount} collection entry pairs; dictionary keys match.`,
 );
+console.log(`JSON-LD: ${videosChecked} VideoObject upload dates use -03:00.`);

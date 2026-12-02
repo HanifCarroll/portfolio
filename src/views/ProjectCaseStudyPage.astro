@@ -14,6 +14,7 @@ import { DELISTED_PROJECT_SLUGS } from '@src/lib/project-curation';
 import { articleTitleClass, buttonClass, deckClass, sectionHeadingClass, shellClass, textLinkClass } from '@src/lib/ui';
 
 type Props = CaseStudyPageProps;
+const DEFAULT_VIDEO_UPLOAD_DATE = '2026-11-30T19:41:36-03:00';
 const { project: source, caseStudy } = Astro.props;
 const locale = getLocale(Astro.currentLocale);
 const { nav, projectDetail: labels } = getDictionary(locale);
@@ -68,7 +69,7 @@ const caseStudyJsonLd = {
 			description: project.description,
 			thumbnailUrl: new URL(video.poster, Astro.site).toString(),
 			contentUrl: new URL(video.src, Astro.site).toString(),
-			uploadDate: '2026-11-30',
+			uploadDate: video.uploadDate ?? DEFAULT_VIDEO_UPLOAD_DATE,
 			duration: `PT${video.duration}S`
 		}
 	})
