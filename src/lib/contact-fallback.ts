@@ -1,11 +1,15 @@
-// The page the contact Pages Function answers with when a visitor without JavaScript posts the
-// form and it can't go through (a field error or a failed send). It shows the form again, filled
-// with what they typed, so they can fix it or send it again from here. It is a self-contained HTML
-// page: the static /contact/ page can't be refilled without a script.
+// The Pages Function uses this HTML for an unsuccessful native post. It refills the visitor's
+// fields and provides a fresh challenge or a direct email link.
 import { EMAIL, EMAIL_URL } from "../consts";
 import { getDictionary, type Locale } from "../i18n";
 import { contactAction, type ContactErrors, type ContactField } from "./contact";
-import { CONTACT_FIELDS, CONTACT_LIMITS, HONEYPOT_FIELD } from "./contact-fields";
+import {
+  CONTACT_FIELDS,
+  CONTACT_LIMITS,
+  HONEYPOT_FIELD,
+  TURNSTILE_ACTION,
+  TURNSTILE_SCRIPT,
+} from "./contact-fields";
 
 export type ContactFormValues = Record<ContactField | "source", string>;
 
@@ -80,7 +84,8 @@ a:hover, a:focus-visible { text-decoration-color: #f8d651; }
 `;
 
 export interface FallbackPage {
-  status: 400 | 502;
+  status: 400 | 403 | 502 | 503;
+  siteKey?: string;
   values: ContactFormValues;
   errors?: ContactErrors;
   locale: Locale;
@@ -88,17 +93,22 @@ export interface FallbackPage {
 
 // The newline after <textarea> is dropped by the HTML parser, so a message that starts with a line
 // break keeps it.
-/** The 400 page (errors beside their fields) or the 502 page (the failure above the form). */
+/** Shows validation errors beside their fields and delivery or verification errors above the form. */
 export function renderContactFallback({
   status,
+  siteKey,
   values,
   errors = {},
   locale,
 }: FallbackPage): string {
   const { contact } = getDictionary(locale);
   const heading = status === 400 ? contact.invalidHeading : contact.failedHeading;
-  const alert =
-    status === 502 ? `<p class="alert" role="alert">${escapeHtml(contact.failure)}</p>` : "";
+  const failure = status === 502 ? contact.failure : contact.verificationFailure;
+  const alert = status === 400 ? "" : `<p class="alert" role="alert">${escapeHtml(failure)}</p>`;
+  const widget = siteKey
+    ? `<div class="cf-turnstile" data-sitekey="${escapeHtml(siteKey)}" data-action="${TURNSTILE_ACTION}" data-appearance="interaction-only" data-size="compact" data-language="${locale}"></div>
+<script src="${TURNSTILE_SCRIPT}" defer></script>`
+    : "";
 
   const inputs = CONTACT_FIELDS.map(
     ({ name, type, autocomplete, required }) => `<div>
@@ -134,7 +144,11 @@ ${errorLine("message", errors)}
 <input id="contact-${HONEYPOT_FIELD}" type="text" name="${HONEYPOT_FIELD}" tabindex="-1" autocomplete="off" value="">
 </div>
 <input type="hidden" name="source" value="${escapeHtml(values.source)}">
-<div><button type="submit">${escapeHtml(contact.submit)}</button></div>
+<div>
+<noscript><p>${escapeHtml(contact.verificationNoScript)}</p></noscript>
+${widget}
+<button type="submit">${escapeHtml(contact.submit)}</button>
+</div>
 </form>
 <p class="more">${escapeHtml(contact.directEmail)} <a href="${EMAIL_URL}">${EMAIL}</a>.</p>
 </main>

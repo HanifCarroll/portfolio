@@ -167,6 +167,8 @@ export const en = {
     },
     successHeading: "Message sent",
     successBody: "Thanks. I got your message, and I’ll reply by email.",
+    verificationNoScript: "To use this form, turn on JavaScript. You can also email me directly.",
+    verificationFailure: "The security check didn’t finish. Try again or email me directly.",
     failure: `Your message didn’t send. Please try again, or email me at ${EMAIL}.`,
     invalidHeading: "Please check the form",
     failedHeading: "Your message didn’t send",

@@ -13,3 +13,7 @@ export const CONTACT_FIELDS = [
   { name: "email", type: "email", autocomplete: "email", required: true },
   { name: "business", type: "text", autocomplete: "organization", required: false },
 ] as const;
+
+export const TURNSTILE_ACTION = "contact";
+export const TURNSTILE_FIELD = "cf-turnstile-response";
+export const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js";

@@ -4,7 +4,7 @@ import { onRequestPost } from "../../functions/api/contact";
 import { EMAIL } from "../consts";
 import { getDictionary } from "../i18n";
 import { EMPTY_CONTACT_VALUES, renderContactFallback, submittedValues } from "./contact-fallback";
-import { HONEYPOT_FIELD } from "./contact-fields";
+import { HONEYPOT_FIELD, TURNSTILE_FIELD } from "./contact-fields";
 
 const { contact: CONTACT_COPY } = getDictionary("en");
 
@@ -144,7 +144,7 @@ describe("submittedValues", () => {
   });
 });
 
-describe("POST /api/contact without JavaScript", () => {
+describe("Native POST /api/contact", () => {
   test("a missing field returns 400 with the form refilled and the error beside it", async () => {
     const fetch = mock(async () => Response.json({ ok: true }));
     const response = await onRequestPost({
@@ -170,10 +170,17 @@ describe("POST /api/contact without JavaScript", () => {
 
   test("a failed send returns 502 with the form refilled, ready to send again", async () => {
     const log = spyOn(console, "error").mockImplementation(() => {});
+    const network = spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      Response.json({ success: true, action: "contact", hostname: "www.hanifcarroll.com" }),
+    );
     const response = await onRequestPost({
-      request: post({ ...values, email: "ana@example.com" }),
-      env: {},
-    });
+      request: post({
+        ...values,
+        email: "ana@example.com",
+        [TURNSTILE_FIELD]: "example-challenge-token",
+      }),
+      env: { TURNSTILE_SECRET: "test-secret" },
+    }).finally(() => network.mockRestore());
 
     expect(response.status).toBe(502);
     expect(response.headers.get("Cache-Control")).toBe("no-store");

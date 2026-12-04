@@ -1,8 +1,7 @@
 // Cloudflare Pages Function for the /contact/ form. It hands one plain-text email to the
 // portfolio-contact-mailer Worker through the `MAILER` service binding.
-// The page's script posts with `Accept: application/json` and gets JSON back. Without JavaScript the
-// browser posts the form itself and gets a 303 to the localized thanks page or a page that shows
-// the form again, filled with what the visitor typed.
+// The page's script posts with `Accept: application/json`. A native form post gets a localized
+// redirect on success or an HTML page that retains what the visitor typed.
 import { getDictionary, getLocale, localizedPath, type Locale } from "../../src/i18n";
 import {
   SENT_PATH,
@@ -19,9 +18,12 @@ import {
   type FallbackPage,
 } from "../../src/lib/contact-fallback";
 
+import { TURNSTILE_FIELD } from "../../src/lib/contact-fields";
+import { verifyContact } from "../../src/lib/contact-verification";
+
 interface PagesContext {
   request: Request;
-  env: ContactEnv;
+  env: ContactEnv & { PUBLIC_TURNSTILE_SITE_KEY?: string; TURNSTILE_SECRET?: string };
 }
 
 const wantsJson = (request: Request) =>
@@ -45,15 +47,17 @@ const invalid = (
   locale: Locale,
   errors: ContactErrors,
   values: ContactFormValues,
+  siteKey: string | undefined,
 ) =>
   wantsJson(request)
     ? json({ ok: false, errors }, 400)
-    : fallbackPage({ status: 400, values, errors, locale });
+    : fallbackPage({ status: 400, values, errors, locale, siteKey });
 
-const failed = (request: Request, locale: Locale, values: ContactFormValues) =>
-  wantsJson(request)
-    ? json({ ok: false, error: getDictionary(locale).contact.failure }, 502)
-    : fallbackPage({ status: 502, values, locale });
+const failed = (request: Request, page: FallbackPage & { status: 403 | 502 | 503 }) => {
+  const { contact } = getDictionary(page.locale);
+  const error = page.status === 502 ? contact.failure : contact.verificationFailure;
+  return wantsJson(request) ? json({ ok: false, error }, page.status) : fallbackPage(page);
+};
 
 const sent = (request: Request, locale: Locale) =>
   wantsJson(request)
@@ -65,7 +69,9 @@ const sent = (request: Request, locale: Locale) =>
 
 export const onRequestPost = async ({ request, env }: PagesContext) => {
   // The form sets the locale in its action, so even an unreadable body gets the right language.
-  const locale = getLocale(new URL(request.url).searchParams.get("locale"));
+  const url = new URL(request.url);
+  const locale = getLocale(url.searchParams.get("locale"));
+  const siteKey = env.PUBLIC_TURNSTILE_SITE_KEY;
   const { contact } = getDictionary(locale);
   let fields: FormData;
   try {
@@ -81,20 +87,35 @@ export const onRequestPost = async ({ request, env }: PagesContext) => {
         message: contact.errors.message,
       },
       EMPTY_CONTACT_VALUES,
+      siteKey,
     );
   }
 
   const result = validateContact(fields, locale);
-  if (!result.ok) return invalid(request, locale, result.errors, submittedValues(fields));
+  if (!result.ok) return invalid(request, locale, result.errors, submittedValues(fields), siteKey);
   // A filled honeypot looks like a normal success and sends nothing.
   if (result.spam) return sent(request, locale);
+
+  const verification = await verifyContact(
+    env.TURNSTILE_SECRET,
+    fields.get(TURNSTILE_FIELD),
+    url.hostname,
+  );
+  if (verification !== "passed") {
+    return failed(request, {
+      status: verification === "rejected" ? 403 : 503,
+      locale,
+      values: submittedValues(fields),
+      siteKey,
+    });
+  }
 
   const delivery = await sendContactEmail(result.value, env, locale);
   if (!delivery.ok) {
     // Status only: never the key or the visitor's message.
     const detail = delivery.code ? `${delivery.status} ${delivery.code}` : `${delivery.status}`;
     console.error(`contact form: delivery failed (${detail})`);
-    return failed(request, locale, submittedValues(fields));
+    return failed(request, { status: 502, locale, values: submittedValues(fields), siteKey });
   }
 
   return sent(request, locale);
