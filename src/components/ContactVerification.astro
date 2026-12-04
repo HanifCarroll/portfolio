@@ -1,0 +1,30 @@
+---
+import type { Locale } from "../i18n";
+import { getDictionary } from "../i18n";
+import { TURNSTILE_ACTION, TURNSTILE_SCRIPT } from "../lib/contact-fields";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { contact } = getDictionary(locale);
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+
+<noscript><p class="mt-0 mb-4 text-base">{contact.verificationNoScript}</p></noscript>
+{
+  siteKey && (
+    <>
+      <div
+        class="cf-turnstile"
+        data-sitekey={siteKey}
+        data-action={TURNSTILE_ACTION}
+        data-appearance="interaction-only"
+        data-size="flexible"
+        data-language={locale}
+      />
+      <script is:inline src={TURNSTILE_SCRIPT} defer></script>
+    </>
+  )
+}

@@ -7,6 +7,7 @@ import { EMAIL, EMAIL_URL } from "../consts";
 import { jiecTestimonial, testimonials } from "../data/testimonials";
 import { getDictionary, getLocale, localizedPath } from "../i18n";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactVerification from "../components/ContactVerification.astro";
 import { contactAction, SENT_PATH } from "../lib/contact";
 import { CONTACT_LIMITS, HONEYPOT_FIELD } from "../lib/contact-fields";
 import {
@@ -457,6 +458,7 @@ const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
         <input type="hidden" name="source" value={sourcePath} />
 
         <div>
+          <ContactVerification {locale} />
           <p class="mt-0 mb-4 text-base leading-[1.4] font-medium text-ink" role="alert" hidden data-contact-failure>
             {contact.failure}
           </p>
@@ -505,6 +507,8 @@ const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
 
 <script>
   import { getDictionary, getLocale } from "../i18n";
+  import { TURNSTILE_FIELD } from "../lib/contact-fields";
+  import { resetContactVerification } from "../lib/contact-verification-client";
   import { validateContact, type ContactErrors, type ContactField } from "../lib/contact";
 
   const locale = getLocale(document.documentElement.lang);
@@ -543,6 +547,7 @@ const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       failure.hidden = true;
+      failure.textContent = contact.failure;
 
       const data = new FormData(form);
       const check = validateContact(data, locale);
@@ -551,7 +556,13 @@ const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
         return;
       }
       showErrors({});
+      if (!check.spam && !data.get(TURNSTILE_FIELD)) {
+        failure.textContent = contact.verificationFailure;
+        failure.hidden = false;
+        return;
+      }
       setSending(true);
+      let accepted = false;
 
       try {
         const response = await fetch(form.action, {
@@ -561,6 +572,7 @@ const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
         });
         const body = (await response.json().catch(() => ({}))) as { ok?: boolean; errors?: ContactErrors };
         if (response.ok && body.ok) {
+          accepted = true;
           window.hcTrackEvent?.("contact_form_submitted", {
             event_location: "app_rescue_page",
             page_source: window.location.pathname,
@@ -577,11 +589,15 @@ const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
           showErrors(body.errors);
           return;
         }
+        if (response.status === 403 || response.status === 503) {
+          failure.textContent = contact.verificationFailure;
+        }
         failure.hidden = false;
       } catch {
         failure.hidden = false;
       } finally {
         setSending(false);
+        if (!accepted) resetContactVerification();
       }
     });
   }

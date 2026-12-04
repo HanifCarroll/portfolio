@@ -1,7 +1,7 @@
-import { describe, expect, mock, spyOn, test } from "bun:test";
+import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from "bun:test";
 import { onRequestPost } from "../../functions/api/contact";
 import { getDictionary } from "../i18n";
-import { HONEYPOT_FIELD } from "./contact-fields";
+import { HONEYPOT_FIELD, TURNSTILE_FIELD } from "./contact-fields";
 
 const { contact: CONTACT_COPY } = getDictionary("en");
 
@@ -10,6 +10,7 @@ const valid = {
   email: "ana@example.com",
   business: "",
   message: "Our quotes take a day.",
+  [TURNSTILE_FIELD]: "example-challenge-token",
 };
 
 const post = (fields: Record<string, string>, json = true, query = "") => {
@@ -27,19 +28,38 @@ const stubMailer = (status: number, body: unknown = { ok: status === 200 }) => {
   const fetch = mock(async (_input: string, _init?: RequestInit) =>
     Response.json(body, { status }),
   );
-  return { env: { MAILER: { fetch } }, fetch };
+  return { env: { TURNSTILE_SECRET: "test-secret", MAILER: { fetch } }, fetch };
 };
 
+const siteverify = {
+  success: true,
+  action: "contact",
+  hostname: "www.hanifcarroll.com",
+};
+
+let verification: ReturnType<typeof mock<typeof fetch>>;
+
 describe("POST /api/contact", () => {
+  beforeEach(() => {
+    verification = mock<typeof fetch>(async () => Response.json(siteverify));
+    spyOn(globalThis, "fetch").mockImplementation(verification);
+  });
+  afterEach(() => {
+    mock.restore();
+  });
   test("sends and answers JSON for the page script", async () => {
     const mailer = stubMailer(200);
     const response = await onRequestPost({ request: post(valid), env: mailer.env });
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ ok: true });
     expect(mailer.fetch).toHaveBeenCalledTimes(1);
+    const [destination, init] = verification.mock.calls[0]!;
+    expect(destination).toBe("https://challenges.cloudflare.com/turnstile/v0/siteverify");
+    expect(init?.body?.toString()).toBe("secret=test-secret&response=example-challenge-token");
+    expect(mailer.fetch.mock.calls[0]?.[1]?.body).not.toContain("example-challenge-token");
   });
 
-  test("redirects a form post without JavaScript to the sent page", async () => {
+  test("redirects a verified native form post to the sent page", async () => {
     const response = await onRequestPost({ request: post(valid, false), env: stubMailer(200).env });
     expect(response.status).toBe(303);
     expect(response.headers.get("Location")).toBe("https://www.hanifcarroll.com/contact/sent/");
@@ -101,6 +121,61 @@ describe("POST /api/contact", () => {
     expect(mailer.fetch).not.toHaveBeenCalled();
   });
 
+  test.each(["", " ".repeat(4), "x".repeat(2049)])(
+    "rejects an empty or malformed token before reaching Siteverify or the mailer",
+    async (token) => {
+      const mailer = stubMailer(200);
+      const response = await onRequestPost({
+        request: post({ ...valid, [TURNSTILE_FIELD]: token }),
+        env: mailer.env,
+      });
+      expect(response.status).toBe(403);
+      expect(verification).not.toHaveBeenCalled();
+      expect(mailer.fetch).not.toHaveBeenCalled();
+    },
+  );
+
+  test.each([
+    { success: false, "error-codes": ["timeout-or-duplicate"] },
+    { ...siteverify, hostname: "preview.example.com" },
+    { ...siteverify, action: "unrelated" },
+  ])("rejects an invalid token or one issued for another hostname or action", async (payload) => {
+    verification.mockResolvedValueOnce(Response.json(payload));
+    const mailer = stubMailer(200);
+    const response = await onRequestPost({ request: post(valid), env: mailer.env });
+    expect(response.status).toBe(403);
+    expect(mailer.fetch).not.toHaveBeenCalled();
+  });
+
+  test("fails closed when the secret or Siteverify is unavailable", async () => {
+    const mailer = stubMailer(200);
+    const missing = await onRequestPost({ request: post(valid), env: { MAILER: mailer.env.MAILER } });
+    expect(missing.status).toBe(503);
+    expect(verification).not.toHaveBeenCalled();
+    verification.mockRejectedValueOnce(new Error("network"));
+    const unavailable = await onRequestPost({ request: post(valid), env: mailer.env });
+    expect(unavailable.status).toBe(503);
+    expect(mailer.fetch).not.toHaveBeenCalled();
+  });
+
+  test("refills an unverified Spanish native post with a fresh widget and an email link", async () => {
+    const mailer = stubMailer(200);
+    const { [TURNSTILE_FIELD]: _token, ...unverified } = valid;
+    const response = await onRequestPost({
+      request: post(unverified, false, "?locale=es"),
+      env: { ...mailer.env, PUBLIC_TURNSTILE_SITE_KEY: "public-test-key" },
+    });
+    expect(response.status).toBe(403);
+    const html = await response.text();
+    expect(html).toContain(getDictionary("es").contact.verificationFailure);
+    expect(html).toContain(valid.message);
+    expect(html).toContain('data-sitekey="public-test-key"');
+    expect(html).toContain('data-language="es"');
+    expect(html).toContain('href="mailto:');
+    expect(html).not.toContain("test-secret");
+    expect(mailer.fetch).not.toHaveBeenCalled();
+  });
+
   test("rejects missing fields with a 400 and field errors", async () => {
     const mailer = stubMailer(200);
     const response = await onRequestPost({
@@ -122,7 +197,7 @@ describe("POST /api/contact", () => {
   test("answers 502 and logs only the status or code when the binding is missing or the mailer fails", async () => {
     const log = spyOn(console, "error").mockImplementation(() => {});
 
-    const missing = await onRequestPost({ request: post(valid), env: {} });
+    const missing = await onRequestPost({ request: post(valid), env: { TURNSTILE_SECRET: "test-secret" } });
     expect(missing.status).toBe(502);
     expect(await missing.json()).toEqual({ ok: false, error: CONTACT_COPY.failure });
 

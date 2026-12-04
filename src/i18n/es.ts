@@ -170,6 +170,8 @@ export const es = {
     },
     successHeading: "Mensaje enviado",
     successBody: "Gracias. Recibí tu mensaje y te voy a responder por correo.",
+    verificationNoScript: "Para usar este formulario, activá JavaScript. También podés escribirme por correo con el enlace de abajo.",
+    verificationFailure: "La verificación de seguridad no se completó. Probá de nuevo o escribime por correo con el enlace de abajo.",
     failure: `No se pudo enviar tu mensaje. Intentá de nuevo o escribime a ${EMAIL}.`,
     invalidHeading: "Revisá el formulario",
     failedHeading: "No se pudo enviar tu mensaje",

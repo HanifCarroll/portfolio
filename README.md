@@ -83,14 +83,16 @@ Run `node scripts/frame-device.mjs <slug>` to generate `src/assets/img/projects/
 
 ### Contact form
 
-The `/contact/` and `/es/contact/` forms use one Pages Function. The Spanish form posts to `/api/contact?locale=es` so the function can localize errors even if it cannot read the request body. Spanish success leads to `/es/contact/sent/` with or without JavaScript, and the email identifies the Spanish form. English keeps its inline confirmation with JavaScript and `/contact/sent/` without it.
+The contact and app rescue forms in English and Spanish use one Pages Function. The Spanish form posts to `/api/contact?locale=es` so the function can localize errors even if it cannot read the request body. Spanish success leads to `/es/contact/sent/` with or without JavaScript, and the email identifies the Spanish form. English shows an inline confirmation when the form script runs. The function redirects successful native form posts to the localized thanks page.
 
 Each submission sends one plain-text email through Cloudflare Email Sending, in two pieces:
 
-- `functions/api/contact.ts` is a Pages Function. It validates the form (rules in `src/lib/contact.ts`), drops honeypot spam, and hands the subject, body, and reply-to address to the mailer through a service binding named `MAILER`.
+- `functions/api/contact.ts` is a Pages Function. It validates the form (rules in `src/lib/contact.ts`), drops honeypot spam, verifies the Cloudflare Turnstile token, and hands the subject, body, and reply-to address to the mailer through a service binding named `MAILER`.
 - `workers/contact-mailer/` is the `portfolio-contact-mailer` Worker. It holds the `send_email` binding and sets the sender and recipient from its own `wrangler.toml` vars. It has no public URL and is reachable only through the binding.
 
 The Pages build doesn't deploy the mailer. Deploy it with `bunx wrangler deploy` from `workers/contact-mailer/`. The Pages project needs a service binding named `MAILER` that points at `portfolio-contact-mailer`, set for both Production and Preview. Run the tests with `bun run contact:test`.
+
+Set `PUBLIC_TURNSTILE_SITE_KEY` as a plain-text Pages variable and `TURNSTILE_SECRET` as an encrypted Pages secret in both Production and Preview. Use separate managed widgets. Allow `hanifcarroll.com` and `www.hanifcarroll.com` for Production, and authorize the Pages hostname for Preview. Set both values before deploying the change. Each request must have a fresh token that Cloudflare verifies for the submitting hostname and the `contact` action. Visitors can use the email or booking links if their browser cannot load the check.
 
 ### Deployment
 
