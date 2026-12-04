@@ -11,6 +11,7 @@ export const en = {
     guide: "Tools guide",
     notes: "Notes",
     agencies: "Agencies",
+    appRescue: "App rescue",
     atlas: "Build Atlas",
     email: "Email",
     homeLabel: "Hanif Carroll home",

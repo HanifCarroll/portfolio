@@ -12,6 +12,7 @@ export const es = {
     guide: "Guía de herramientas",
     notes: "Notas",
     agencies: "Agencias",
+    appRescue: "Rescate de apps",
     atlas: "Build Atlas",
     email: "Correo",
     homeLabel: "Inicio de Hanif Carroll",
