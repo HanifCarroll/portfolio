@@ -3,22 +3,23 @@ import { Image } from "astro:assets";
 import Portrait from "../assets/img/hanif-hero-portrait.jpg";
 import HomeProjects from "../components/home/HomeProjects.astro";
 import HomeSection from "../components/home/HomeSection.astro";
-import { BOOK_CALL_URL } from "../consts";
+import { BOOK_CALL_URL, EMAIL, EMAIL_URL } from "../consts";
 import { jiecTestimonial, testimonials } from "../data/testimonials";
 import { getDictionary, getLocale, localizedPath } from "../i18n";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { contactAction, SENT_PATH } from "../lib/contact";
+import { CONTACT_LIMITS, HONEYPOT_FIELD } from "../lib/contact-fields";
 import {
-  closingActionsClass,
-  closingButtonClass,
-  closingClass,
-  closingLinkClass,
-  closingTitleClass,
+  buttonClass,
+  deckClass,
+  sectionHeadingClass,
   shellClass,
+  underlineClass,
 } from "../lib/ui";
 import "../styles/home.css";
 
 const locale = getLocale(Astro.currentLocale);
-const { action, locale: localeCopy } = getDictionary(locale);
+const { action, contact, locale: localeCopy } = getDictionary(locale);
 const copy = (en: string, es: string) => (locale === "es" ? es : en);
 
 const seoTitle = copy(
@@ -114,6 +115,36 @@ const feedback = [michael, valentin, jiecTestimonial].map((testimonial) => {
   const { role, quote } = locale === "es" ? testimonial.es : testimonial;
   return { quote: `“${quote}”`, credit: `${testimonial.name} · ${role}` };
 });
+
+const formFields = [
+  {
+    name: "name" as const,
+    type: "text",
+    autocomplete: "name",
+    required: true,
+    label: copy("Your name", "Tu nombre"),
+  },
+  {
+    name: "email" as const,
+    type: "email",
+    autocomplete: "email",
+    required: true,
+    label: copy("Your email", "Tu correo"),
+  },
+  {
+    name: "business" as const,
+    type: "text",
+    autocomplete: "url",
+    required: false,
+    label: copy("App URL or GitHub repo (optional)", "URL de la app o repositorio en GitHub (opcional)"),
+  },
+] as const;
+
+const labelClass = "block text-base font-medium leading-[1.3] text-ink";
+const controlClass =
+  "mt-2 block w-full rounded-lg border border-ink-muted bg-canvas px-4 py-3 font-sans text-[1.125rem] leading-[1.5] text-ink focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-invalid:border-ink";
+const errorClass = "mt-2 mb-0 text-base leading-[1.4] font-medium text-ink empty:hidden";
+const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
 ---
 
 <BaseLayout title={seoTitle} description={description} showFooterCta={false}>
@@ -150,11 +181,11 @@ const feedback = [michael, valentin, jiecTestimonial].map((testimonial) => {
         <div class="home-actions" data-cta>
           <a
             class="home-primary"
-            href={localizedPath("/contact/", locale)}
+            href="#contact"
             data-track-event="email_clicked"
             data-track-location="app_rescue_hero"
           >
-            {copy("Email me about your app", "Escribime sobre tu app")}
+            {copy("Tell me what’s stuck", "Contame qué está trabado")}
           </a>
           <a
             class="home-link"
@@ -250,38 +281,235 @@ const feedback = [michael, valentin, jiecTestimonial].map((testimonial) => {
     </div>
   </div>
 
-  <section class={closingClass} data-section="closing-cta" aria-labelledby="closing-cta-title">
-    <div class={shellClass}>
-      <h2 id="closing-cta-title" class={closingTitleClass}>
-        {copy("Have an app stuck before launch?", "¿Tenés una app trabada antes de lanzar?")}
-      </h2>
-      <div class={closingActionsClass}>
-        <a
-          class={closingButtonClass}
-          href={localizedPath("/contact/", locale)}
-          data-track-event="email_clicked"
-          data-track-location="app_rescue_closing"
-        >
-          {action.emailMe}
-        </a>
-        <a
-          class={closingLinkClass}
-          href={BOOK_CALL_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-track-event="book_call_clicked"
-          data-track-location="app_rescue_closing"
-        >
-          {action.bookCall}
-        </a>
-      </div>
+  <section
+    id="contact"
+    data-section="contact"
+    aria-labelledby="rescue-contact-title"
+    class:list={[
+      shellClass,
+      "scroll-mt-20 pt-[clamp(5rem,10vw,8rem)] pb-[clamp(6rem,12vw,10rem)] lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-12 xl:grid-cols-[minmax(0,1fr)_36rem] xl:gap-x-16",
+    ]}
+  >
+    <h2 id="rescue-contact-title" class:list={[sectionHeadingClass, "lg:col-start-1 lg:row-start-1"]}>
+      {copy("Tell me what’s stuck", "Contame qué está trabado")}
+    </h2>
+    <p class:list={[deckClass, "mt-6 lg:col-start-1 lg:row-start-2 lg:mt-8"]}>
+      {
+        copy(
+          "Share your app link, what broke, and which tool or stack you used. I’ll reply within one business day with what I think is causing it and which option fits.",
+          "Compartime el enlace de tu app, qué falló y con qué herramienta o stack la construiste. Te respondo en un día hábil con la causa probable y la opción más conveniente.",
+        )
+      }
+    </p>
+    <p class="mt-4 mb-0 max-w-[38rem] text-[clamp(1.125rem,2vw,1.25rem)] leading-[1.55] text-ink text-pretty lg:col-start-1 lg:row-start-3 lg:mt-5">
+      {
+        copy(
+          "Audits are $450 (credited toward a sprint), and 1-week ship sprints are $2,500.",
+          "Las auditorías son US$450 (se descuentan del sprint) y los sprints de 1 semana son US$2.500.",
+        )
+      }
+    </p>
+
+    <div class="mt-10 max-w-[36rem] lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-2 lg:max-w-none" data-contact-root>
+      <form
+        method="post"
+        action={contactAction(locale)}
+        novalidate={locale === "es"}
+        class="grid gap-7"
+        data-contact-form
+        data-contact-sent={locale === "es" ? localizedPath(SENT_PATH, locale) : undefined}
+      >
+        {
+          formFields.map(({ name, type, autocomplete, required, label }) => (
+            <div>
+              <label class={labelClass} for={`rescue-contact-${name}`}>
+                {label}
+              </label>
+              <input
+                id={`rescue-contact-${name}`}
+                class={controlClass}
+                name={name}
+                type={type}
+                autocomplete={autocomplete}
+                required={required}
+                maxlength={CONTACT_LIMITS[name]}
+                aria-describedby={`rescue-contact-${name}-error`}
+              />
+              <p id={`rescue-contact-${name}-error`} class={errorClass} data-contact-error={name}></p>
+            </div>
+          ))
+        }
+        <div>
+          <label class={labelClass} for="rescue-contact-message">
+            {
+              copy(
+                "What’s broken or blocking launch? (Mention Lovable, Bolt, Cursor, or stack)",
+                "¿Qué falló o frena el lanzamiento? (Indicá Lovable, Bolt, Cursor o el stack)",
+              )
+            }
+          </label>
+          <textarea
+            id="rescue-contact-message"
+            class:list={[controlClass, "min-h-44 resize-y"]}
+            name="message"
+            rows="6"
+            required
+            maxlength={CONTACT_LIMITS.message}
+            aria-describedby="rescue-contact-message-error"
+          ></textarea>
+          <p id="rescue-contact-message-error" class={errorClass} data-contact-error="message"></p>
+        </div>
+
+        <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+          <label for={`rescue-contact-${HONEYPOT_FIELD}`}>{contact.honeypot}</label>
+          <input
+            id={`rescue-contact-${HONEYPOT_FIELD}`}
+            type="text"
+            name={HONEYPOT_FIELD}
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+        <input type="hidden" name="source" value={sourcePath} />
+
+        <div>
+          <p class="mt-0 mb-4 text-base leading-[1.4] font-medium text-ink" role="alert" hidden data-contact-failure>
+            {contact.failure}
+          </p>
+          <button
+            class:list={[
+              buttonClass(),
+              "w-full cursor-pointer border-0 font-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:w-auto",
+            ]}
+            type="submit"
+            data-contact-submit
+          >
+            {contact.submit}
+          </button>
+        </div>
+      </form>
+
+      {
+        locale === "en" && (
+          <div hidden tabindex="-1" class="focus:outline-none" data-contact-success>
+            <h3 class={sectionHeadingClass}>{contact.successHeading}</h3>
+            <p class:list={[deckClass, "mt-6"]}>{contact.successBody}</p>
+          </div>
+        )
+      }
     </div>
+
+    <p class="mt-8 mb-0 max-w-[38rem] text-base leading-[1.55] text-ink-muted lg:col-start-1 lg:row-start-4 lg:mt-6">
+      {copy("You can also email me at ", "También podés escribirme a ")}
+      <a class:list={["text-ink", underlineClass]} href={EMAIL_URL}>
+        {EMAIL}
+      </a>
+      {copy(" or ", " o ")}
+      <a
+        class:list={["text-ink", underlineClass]}
+        href={BOOK_CALL_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track-event="book_call_clicked"
+        data-track-location="app_rescue_contact"
+      >
+        {copy("book a call", "agendar una llamada")}
+      </a>.
+    </p>
   </section>
 </BaseLayout>
+
+<script>
+  import { getDictionary, getLocale } from "../i18n";
+  import { validateContact, type ContactErrors, type ContactField } from "../lib/contact";
+
+  const locale = getLocale(document.documentElement.lang);
+  const { contact } = getDictionary(locale);
+  const root = document.querySelector<HTMLElement>("[data-contact-root]");
+  const form = root?.querySelector<HTMLFormElement>("[data-contact-form]");
+
+  if (root && form) {
+    const submit = form.querySelector<HTMLButtonElement>("[data-contact-submit]")!;
+    const failure = form.querySelector<HTMLElement>("[data-contact-failure]")!;
+    const success = root.querySelector<HTMLElement>("[data-contact-success]");
+    const sentPath = form.dataset.contactSent;
+    const fieldNames: ContactField[] = ["name", "email", "business", "message"];
+
+    form.noValidate = true;
+
+    const showErrors = (errors: ContactErrors) => {
+      for (const name of fieldNames) {
+        const control = form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null;
+        const message = form.querySelector<HTMLElement>(`[data-contact-error="${name}"]`);
+        if (!control || !message) continue;
+        message.textContent = errors[name] ?? "";
+        if (errors[name]) control.setAttribute("aria-invalid", "true");
+        else control.removeAttribute("aria-invalid");
+      }
+      const first = fieldNames.find((name) => errors[name]);
+      if (first) (form.elements.namedItem(first) as HTMLElement | null)?.focus();
+    };
+
+    const setSending = (sending: boolean) => {
+      submit.disabled = sending;
+      submit.textContent = sending ? contact.sending : contact.submit;
+      form.setAttribute("aria-busy", String(sending));
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      failure.hidden = true;
+
+      const data = new FormData(form);
+      const check = validateContact(data, locale);
+      if (!check.ok) {
+        showErrors(check.errors);
+        return;
+      }
+      showErrors({});
+      setSending(true);
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: data,
+          headers: { Accept: "application/json" },
+        });
+        const body = (await response.json().catch(() => ({}))) as { ok?: boolean; errors?: ContactErrors };
+        if (response.ok && body.ok) {
+          window.hcTrackEvent?.("contact_form_submitted", {
+            event_location: "app_rescue_page",
+            page_source: window.location.pathname,
+          });
+          if (sentPath) window.location.assign(sentPath);
+          else if (success) {
+            form.hidden = true;
+            success.hidden = false;
+            success.focus();
+          }
+          return;
+        }
+        if (response.status === 400 && body.errors) {
+          showErrors(body.errors);
+          return;
+        }
+        failure.hidden = false;
+      } catch {
+        failure.hidden = false;
+      } finally {
+        setSending(false);
+      }
+    });
+  }
+</script>
 
 <style>
   .rescue-page .home-points {
     gap: 2.5rem 3rem;
+  }
+
+  .rescue-page :global(.home-heading > p) {
+    max-width: 48rem;
   }
 
   .rescue-page [data-section="options"] .home-label {
