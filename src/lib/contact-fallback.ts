@@ -106,7 +106,7 @@ export function renderContactFallback({
   const failure = status === 502 ? contact.failure : contact.verificationFailure;
   const alert = status === 400 ? "" : `<p class="alert" role="alert">${escapeHtml(failure)}</p>`;
   const widget = siteKey
-    ? `<div class="cf-turnstile" data-sitekey="${escapeHtml(siteKey)}" data-action="${TURNSTILE_ACTION}" data-appearance="interaction-only" data-size="flexible" data-language="${locale}"></div>
+    ? `<div class="cf-turnstile" data-sitekey="${escapeHtml(siteKey)}" data-action="${TURNSTILE_ACTION}" data-appearance="interaction-only" data-size="compact" data-language="${locale}"></div>
 <script src="${TURNSTILE_SCRIPT}" defer></script>`
     : "";
 

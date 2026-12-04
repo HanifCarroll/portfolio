@@ -96,7 +96,11 @@ export const onRequestPost = async ({ request, env }: PagesContext) => {
   // A filled honeypot looks like a normal success and sends nothing.
   if (result.spam) return sent(request, locale);
 
-  const verification = await verifyContact(env.TURNSTILE_SECRET, fields.get(TURNSTILE_FIELD), url.hostname);
+  const verification = await verifyContact(
+    env.TURNSTILE_SECRET,
+    fields.get(TURNSTILE_FIELD),
+    url.hostname,
+  );
   if (verification !== "passed") {
     return failed(request, {
       status: verification === "rejected" ? 403 : 503,

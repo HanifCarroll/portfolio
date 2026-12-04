@@ -149,7 +149,10 @@ describe("POST /api/contact", () => {
 
   test("fails closed when the secret or Siteverify is unavailable", async () => {
     const mailer = stubMailer(200);
-    const missing = await onRequestPost({ request: post(valid), env: { MAILER: mailer.env.MAILER } });
+    const missing = await onRequestPost({
+      request: post(valid),
+      env: { MAILER: mailer.env.MAILER },
+    });
     expect(missing.status).toBe(503);
     expect(verification).not.toHaveBeenCalled();
     verification.mockRejectedValueOnce(new Error("network"));
@@ -171,6 +174,7 @@ describe("POST /api/contact", () => {
     expect(html).toContain(valid.message);
     expect(html).toContain('data-sitekey="public-test-key"');
     expect(html).toContain('data-language="es"');
+    expect(html).toContain('data-size="compact"');
     expect(html).toContain('href="mailto:');
     expect(html).not.toContain("test-secret");
     expect(mailer.fetch).not.toHaveBeenCalled();
@@ -197,7 +201,10 @@ describe("POST /api/contact", () => {
   test("answers 502 and logs only the status or code when the binding is missing or the mailer fails", async () => {
     const log = spyOn(console, "error").mockImplementation(() => {});
 
-    const missing = await onRequestPost({ request: post(valid), env: { TURNSTILE_SECRET: "test-secret" } });
+    const missing = await onRequestPost({
+      request: post(valid),
+      env: { TURNSTILE_SECRET: "test-secret" },
+    });
     expect(missing.status).toBe(502);
     expect(await missing.json()).toEqual({ ok: false, error: CONTACT_COPY.failure });
 

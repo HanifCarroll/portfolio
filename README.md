@@ -92,7 +92,7 @@ Each submission sends one plain-text email through Cloudflare Email Sending, in 
 
 The Pages build doesn't deploy the mailer. Deploy it with `bunx wrangler deploy` from `workers/contact-mailer/`. The Pages project needs a service binding named `MAILER` that points at `portfolio-contact-mailer`, set for both Production and Preview. Run the tests with `bun run contact:test`.
 
-Set `PUBLIC_TURNSTILE_SITE_KEY` as a plain-text Pages variable and `TURNSTILE_SECRET` as an encrypted Pages secret in both Production and Preview. Use separate managed widgets. Allow `hanifcarroll.com` and `www.hanifcarroll.com` for Production, and authorize the Pages hostname for Preview. Set both values before deploying the change. Each request must have a fresh token that Cloudflare verifies for the submitting hostname and the `contact` action. Visitors can use the email or booking links if their browser cannot load the check.
+Set `PUBLIC_TURNSTILE_SITE_KEY` as a plain-text Pages variable and `TURNSTILE_SECRET` as an encrypted Pages secret in both Production and Preview. Use separate managed widgets. Allow the custom domains and the public Pages hostname for Production. Authorize the Pages hostname for Preview. Set both values before deploying the change. Each request must have a fresh token that Cloudflare verifies for the submitting hostname and the `contact` action. Visitors can use the email or booking links if their browser cannot load the check.
 
 ### Deployment
 
