@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import Portrait from "../assets/img/hanif-hero-portrait.jpg";
 import HomeProjects from "../components/home/HomeProjects.astro";
 import HomeSection from "../components/home/HomeSection.astro";
-import { BOOK_CALL_URL, EMAIL, EMAIL_URL } from "../consts";
+import { EMAIL, EMAIL_URL } from "../consts";
 import { jiecTestimonial, testimonials } from "../data/testimonials";
 import { getDictionary, getLocale, localizedPath } from "../i18n";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -21,6 +21,7 @@ import "../styles/home.css";
 const locale = getLocale(Astro.currentLocale);
 const { action, contact, locale: localeCopy } = getDictionary(locale);
 const copy = (en: string, es: string) => (locale === "es" ? es : en);
+const APP_RESCUE_CALL_URL = "https://cal.com/hanifcarroll/app-rescue";
 
 const seoTitle = copy(
   "Fix and finish your web or mobile app | Hanif Carroll",
@@ -107,6 +108,71 @@ const work = [
       "App web en React y móvil en React Native con Supabase y Stripe, llevada de prototipo inicial a App Store y Play Store.",
     ),
   },
+  {
+    slug: "casamo" as const,
+    name: "Casamo",
+    alt: copy("Casamo’s homepage on a desktop display.", "Página de inicio de Casamo en la computadora."),
+    body: copy(
+      "Checks Airbnb and Booking.com listings against what a traveler needs, with automated monitoring in production.",
+      "Comprueba si un alojamiento de Airbnb o Booking.com cumple lo que buscás, con monitoreo continuo en producción.",
+    ),
+  },
+  {
+    slug: "ba-eventos" as const,
+    name: "BA Eventos",
+    alt: copy("BA Eventos on a phone.", "BA Eventos en un celular."),
+    body: copy(
+      "One search for Buenos Aires events by mood, neighborhood, and time, updated daily from automated sources.",
+      "Un buscador de eventos en Buenos Aires por ambiente, barrio y horario, actualizado a diario con fuentes automáticas.",
+    ),
+  },
+];
+
+const faqs = [
+  {
+    question: copy(
+      "Can I keep building with Lovable, Bolt, or Cursor afterward?",
+      "¿Puedo seguir editando con Lovable, Bolt o Cursor después?",
+    ),
+    answer: copy(
+      "Yes. I fix the code inside your existing repository without rewriting the app from scratch, and I leave plain-English handoff notes so you or your AI tool can keep working on it.",
+      "Sí. Arreglo el código dentro de tu repositorio actual sin reescribir la app desde cero y te dejo notas claras para que vos o tu herramienta de IA puedan seguir trabajando encima.",
+    ),
+  },
+  {
+    question: copy(
+      "What if my code is only inside Lovable or Replit, not GitHub yet?",
+      "¿Qué pasa si mi código está solo en Lovable o Replit y todavía no en GitHub?",
+    ),
+    answer: copy(
+      "No problem. At kickoff I walk you through connecting GitHub or exporting the project so you own the repository from day one.",
+      "No hay problema. Al empezar te guío para conectar GitHub o exportar el proyecto, así sos dueño del repositorio desde el primer día.",
+    ),
+  },
+  {
+    question: copy("Who owns the code and cloud accounts?", "¿Quién es dueño del código y las cuentas?"),
+    answer: copy(
+      "You do. Every commit, database, payment account, and deployment stays inside your own GitHub, Supabase, Stripe, and hosting accounts.",
+      "Vos. Cada commit, base de datos, cuenta de pagos y despliegue queda en tus propias cuentas de GitHub, Supabase, Stripe y hosting.",
+    ),
+  },
+  {
+    question: copy("How does the $450 audit credit work?", "¿Cómo funciona el crédito de la auditoría de US$450?"),
+    answer: copy(
+      "If you book a 1-week ship sprint or full launch within 14 days of receiving the audit, I deduct the full $450 from the sprint invoice.",
+      "Si reservás un sprint de lanzamiento o una puesta a punto completa dentro de los 14 días posteriores a la auditoría, descuento los US$450 completos de la factura.",
+    ),
+  },
+  {
+    question: copy(
+      "What if my blocker takes more or less than a week?",
+      "¿Qué pasa si mi bloqueo lleva más o menos de una semana?",
+    ),
+    answer: copy(
+      "We scope the exact boundary before I start. If a fix is small, I quote a smaller fixed price; if it spans multiple flows, we split it into clear weekly milestones.",
+      "Definimos el alcance exacto antes de empezar. Si el arreglo es chico, paso un precio fijo menor; si abarca varios flujos, lo dividimos en etapas semanales claras.",
+    ),
+  },
 ];
 
 const michael = testimonials.find(({ name }) => name === "Michael Shackelford")!;
@@ -189,7 +255,7 @@ const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
           </a>
           <a
             class="home-link"
-            href={BOOK_CALL_URL}
+            href={APP_RESCUE_CALL_URL}
             target="_blank"
             rel="noopener noreferrer"
             data-track-event="book_call_clicked"
@@ -274,6 +340,24 @@ const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
                 </blockquote>
                 <figcaption class="home-label">{credit}</figcaption>
               </figure>
+            ))
+          }
+        </div>
+      </HomeSection>
+    </div>
+
+    <div class="rescue-band">
+      <HomeSection name="faq" title={copy("Common questions", "Preguntas frecuentes")}>
+        <div class="rescue-faq">
+          {
+            faqs.map(({ question, answer }) => (
+              <details class="rescue-faq-item">
+                <summary class="rescue-faq-summary">
+                  <span>{question}</span>
+                  <span class="rescue-faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <p class="rescue-faq-answer">{answer}</p>
+              </details>
             ))
           }
         </div>
@@ -407,13 +491,13 @@ const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
       {copy(" or ", " o ")}
       <a
         class:list={["text-ink", underlineClass]}
-        href={BOOK_CALL_URL}
+        href={APP_RESCUE_CALL_URL}
         target="_blank"
         rel="noopener noreferrer"
         data-track-event="book_call_clicked"
         data-track-location="app_rescue_contact"
       >
-        {copy("book a call", "agendar una llamada")}
+        {copy("book a 20-minute app rescue call", "agendar una llamada de 20 minutos")}
       </a>.
     </p>
   </section>
@@ -514,6 +598,51 @@ const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
 
   .rescue-page [data-section="options"] .home-label {
     margin-bottom: 0.5rem;
+  }
+
+  .rescue-faq {
+    display: grid;
+    gap: 2rem;
+    max-width: 48rem;
+  }
+
+  .rescue-faq-summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-editorial);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    line-height: 1.2;
+    color: var(--color-ink);
+  }
+
+  .rescue-faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .rescue-faq-icon {
+    flex-shrink: 0;
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--color-ink-muted);
+    transition: transform 150ms ease;
+  }
+
+  .rescue-faq-item[open] .rescue-faq-icon {
+    transform: rotate(45deg);
+    color: var(--color-ink);
+  }
+
+  .rescue-faq-answer {
+    max-width: 44rem;
+    margin-top: 0.875rem;
+    margin-bottom: 0;
+    color: var(--color-ink-muted);
   }
 
   @media (min-width: 64rem) {
