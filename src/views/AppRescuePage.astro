@@ -1,0 +1,247 @@
+---
+import { BOOK_CALL_URL, EMAIL_URL } from "../consts";
+import { testimonials } from "../data/testimonials";
+import { getDictionary, getLocale, localizedPath } from "../i18n";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  closingActionsClass,
+  closingButtonClass,
+  closingClass,
+  closingLinkClass,
+  closingTitleClass,
+  itemTitleClass,
+  metaClass,
+  pageTitleClass,
+  sectionHeadingClass,
+  shellClass,
+  underlineClass,
+} from "../lib/ui";
+
+const locale = getLocale(Astro.currentLocale);
+const { action } = getDictionary(locale);
+const genruptTestimonial = testimonials.find(({ name }) => name === "Michael Shackelford")!;
+const palabrunoTestimonial = testimonials.find(({ name }) => name === "Valentin Zach")!;
+const genruptQuote = locale === "es" ? genruptTestimonial.es : genruptTestimonial;
+const palabrunoQuote = locale === "es" ? palabrunoTestimonial.es : palabrunoTestimonial;
+
+const copy = {
+  en: {
+    seoTitle: "Fix and finish your web or mobile app | Hanif Carroll",
+    description:
+      "Fixed-price engineering to fix, finish, and harden web and mobile apps built with Lovable, Bolt, Replit, Cursor, or earlier developers.",
+    title: "Fix and finish your web or mobile app",
+    intro:
+      "If your app works in a preview or demo but breaks when real customers sign up, pay, or use it every day, I find the cause in your code and fix it. I work directly with business owners and founders inside your existing repository, without rewriting your app from scratch.",
+    problemsHeading: "What I fix and finish",
+    problems: [
+      "Sign-up, login, OAuth, and user-permission bugs that block real accounts",
+      "Supabase and PostgreSQL row-level security rules that expose data or reject valid writes",
+      "Stripe and payment-gateway checkouts, subscriptions, credits, and webhooks",
+      "CRM, calendar, and third-party API integrations that fail silently",
+      "Build failures, mobile TestFlight or Google Play blockers, and broken production deploys",
+      "Automated tests for critical paths so future edits do not break what already works",
+    ],
+    optionsHeading: "Fixed-price options",
+    optionsIntro: "Every engagement starts with a clear written scope and fixed price before I write code.",
+    options: [
+      {
+        name: "Production audit and fix plan — $450 (48 hours)",
+        detail:
+          "I inspect your repository, permissions, payment flows, and deploy setup, then send a plain-English fix plan with three priced build options. The full $450 credits toward a sprint if you start within 14 days.",
+      },
+      {
+        name: "1-week ship sprint — $2,500 (5 business days)",
+        detail:
+          "I fix and deploy the core blocker holding up launch, add automated tests for the critical paths, and send a screen recording plus handoff notes so you can keep building afterward.",
+      },
+      {
+        name: "Full hardening and 30 days of support — $4,500",
+        detail:
+          "Everything in the 1-week sprint across multiple workflows or web plus mobile, followed by 30 days of post-launch bug fixes and release checks. Ongoing engineering support is available at $2,000 a month.",
+      },
+    ],
+    workHeading: "Recent client work",
+    workItems: [
+      {
+        label: "Genrupt",
+        href: localizedPath("/projects/genrupt/", locale),
+        text: "Built organization accounts, subscriptions, atomic PostgreSQL credit reservations, and recoverable generation jobs. Helped Genrupt support its first 200 paying customers.",
+      },
+      {
+        label: "Palabruno",
+        href: localizedPath("/projects/palabruno/", locale),
+        text: "Took a React web workspace and React Native mobile app using Supabase and Stripe from an early prototype to launch on the App Store, Google Play, and the web.",
+      },
+      {
+        label: "JIEC Labs",
+        href: localizedPath("/projects/jiec-labs/", locale),
+        text: "Built a guided skincare assessment and upgraded a Shopify store after a focused shopper audit.",
+      },
+      {
+        label: "Production apps and Lovable fixes",
+        href: undefined,
+        text: "Hardened a production Firebase and Hono coaching platform with automated end-to-end CI tests, built mobile merchant payment flows for a payments founder, and stepped into a live Lovable site to ship an interactive insurance calculator and CRM lead routing.",
+      },
+    ],
+    hours:
+      "I have been building software since 2017 and operate independently through HC Studio LLC in U.S. Eastern hours.",
+    closing: "Have an app stuck before launch?",
+  },
+  es: {
+    seoTitle: "Arreglá y terminá tu aplicación web o móvil | Hanif Carroll",
+    description:
+      "Ingeniería a precio fijo para arreglar, terminar y dejar listas para producción aplicaciones creadas con Lovable, Bolt, Replit, Cursor o desarrolladores anteriores.",
+    title: "Arreglá y terminá tu aplicación web o móvil",
+    intro:
+      "Si tu aplicación anda en una demo pero falla cuando clientes reales se registran, pagan o la usan todos los días, busco la causa en tu código y la arreglo. Trabajo directo con dueños de negocios y fundadores dentro de tu propio repositorio, sin reescribir la aplicación desde cero.",
+    problemsHeading: "Qué arreglo y termino",
+    problems: [
+      "Errores de registro, inicio de sesión, OAuth y permisos que bloquean cuentas reales",
+      "Reglas de seguridad en Supabase y PostgreSQL que exponen datos o rechazan operaciones válidas",
+      "Cobros con Stripe o pasarelas de pago, suscripciones, créditos y webhooks",
+      "Integraciones con CRM, calendarios y APIs externas que fallan sin avisar",
+      "Errores de compilación, bloqueos en TestFlight o Google Play y despliegues rotos",
+      "Pruebas automatizadas en los flujos clave para que futuros cambios no rompan lo que ya anda",
+    ],
+    optionsHeading: "Opciones a precio fijo",
+    optionsIntro: "Cada trabajo empieza con un alcance escrito y un precio fijo antes de tocar el código.",
+    options: [
+      {
+        name: "Auditoría de producción y plan de arreglos — US$450 (48 horas)",
+        detail:
+          "Reviso tu repositorio, permisos, pagos y despliegue, y te entrego un plan claro con tres opciones de precio fijo. Los US$450 se descuentan por completo si avanzás con un sprint dentro de los 14 días.",
+      },
+      {
+        name: "Sprint de lanzamiento de 1 semana — US$2.500 (5 días hábiles)",
+        detail:
+          "Arreglo y publico el bloqueo principal que frena el lanzamiento, agrego pruebas automatizadas en los flujos críticos y te entrego un video del funcionamiento con notas claras para seguir desarrollando después.",
+      },
+      {
+        name: "Puesta a punto completa y 30 días de soporte — US$4.500",
+        detail:
+          "Incluye el sprint de 1 semana para varios flujos o web y móvil juntos, más 30 días de soporte técnico tras el lanzamiento. También ofrezco soporte continuo a US$2.000 por mes.",
+      },
+    ],
+    workHeading: "Trabajos recientes con clientes",
+    workItems: [
+      {
+        label: "Genrupt",
+        href: localizedPath("/projects/genrupt/", locale),
+        text: "Desarrollé cuentas de organización, suscripciones, reservas atómicas de créditos en PostgreSQL y trabajos recuperables. Ayudó a Genrupt a atender a sus primeros 200 clientes pagos.",
+      },
+      {
+        label: "Palabruno",
+        href: localizedPath("/projects/palabruno/", locale),
+        text: "Llevé un espacio web en React y una app móvil en React Native con Supabase y Stripe desde un prototipo inicial hasta su publicación en App Store, Google Play y la web.",
+      },
+      {
+        label: "JIEC Labs",
+        href: localizedPath("/projects/jiec-labs/", locale),
+        text: "Construí una evaluación guiada de cuidado de la piel y mejoré una tienda Shopify a partir de una auditoría del recorrido de compra.",
+      },
+      {
+        label: "Aplicaciones en producción y arreglos en Lovable",
+        href: undefined,
+        text: "Fortalecí una plataforma en producción con Firebase, Hono y pruebas end-to-end en CI, desarrollé flujos móviles de cobro para un fundador de pagos y trabajé en un sitio creado con Lovable para publicar una calculadora interactiva y el enrutamiento de consultas al CRM.",
+      },
+    ],
+    hours:
+      "Desarrollo software desde 2017 y trabajo de forma independiente a través de HC Studio LLC en el horario de la costa este de Estados Unidos.",
+    closing: "¿Tenés una aplicación trabada antes de lanzar?",
+  },
+}[locale];
+---
+
+<BaseLayout title={copy.seoTitle} description={copy.description} showFooterCta={false}>
+  <div class:list={[shellClass, "pt-12 pb-[clamp(6rem,12vw,10rem)] lg:pt-20"]}>
+    <article class="text-[clamp(1.125rem,2vw,1.25rem)] leading-[1.55] text-ink-muted [&>:is(p,ul)]:max-w-[42rem]">
+      <h1 class={pageTitleClass}>{copy.title}</h1>
+      <p class="mt-6 mb-0">{copy.intro}</p>
+
+      <h2 class:list={[sectionHeadingClass, "mt-[clamp(4rem,8vw,6rem)]"]}>{copy.problemsHeading}</h2>
+      <ul class="mt-6 mb-0 list-disc space-y-2.5 pl-5">
+        {copy.problems.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <h2 class:list={[sectionHeadingClass, "mt-[clamp(4rem,8vw,6rem)]"]}>{copy.optionsHeading}</h2>
+      <p class="mt-6 mb-0">{copy.optionsIntro}</p>
+      <ul class="mt-8 mb-0 list-none space-y-8 pl-0">
+        {
+          copy.options.map((option) => (
+            <li>
+              <h3 class={itemTitleClass}>
+                {option.name}
+              </h3>
+              <p class="mt-2.5 mb-0">{option.detail}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2 class:list={[sectionHeadingClass, "mt-[clamp(4rem,8vw,6rem)]"]}>{copy.workHeading}</h2>
+      <ul class="mt-6 mb-0 list-none space-y-6 pl-0">
+        {
+          copy.workItems.map((item) => (
+            <li>
+              <p class="m-0">
+                {item.href ? (
+                  <a class:list={["font-medium text-ink", underlineClass]} href={item.href}>
+                    {item.label}
+                  </a>
+                ) : (
+                  <strong class="font-medium text-ink">{item.label}</strong>
+                )}
+                {" — "}
+                {item.text}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-8 mb-0">{copy.hours}</p>
+
+      <blockquote class="mx-0 mt-[clamp(4rem,8vw,6rem)] mb-0 max-w-[48rem]">
+        <p class="m-0 font-editorial text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.25] text-ink">
+          “{genruptQuote.quote}”
+        </p>
+        <footer class="mt-4">
+          <cite class:list={[metaClass, "block not-italic"]}>
+            {genruptTestimonial.name} · {genruptQuote.role}
+          </cite>
+        </footer>
+      </blockquote>
+
+      <blockquote class="mx-0 mt-12 mb-0 max-w-[48rem]">
+        <p class="m-0 font-editorial text-[clamp(1.25rem,2vw,1.5rem)] leading-[1.35] text-ink">
+          “{palabrunoQuote.quote}”
+        </p>
+        <footer class="mt-4">
+          <cite class:list={[metaClass, "block not-italic"]}>
+            {palabrunoTestimonial.name} · {palabrunoQuote.role}
+          </cite>
+        </footer>
+      </blockquote>
+    </article>
+  </div>
+
+  <section class={closingClass} data-section="closing-cta" aria-labelledby="closing-cta-title">
+    <div class={shellClass}>
+      <h2 id="closing-cta-title" class={closingTitleClass}>{copy.closing}</h2>
+      <div class={closingActionsClass}>
+        <a class={closingButtonClass} href={EMAIL_URL} data-track-event="email_clicked" data-track-location="app-rescue">
+          {action.emailMe}
+        </a>
+        <a
+          class={closingLinkClass}
+          href={BOOK_CALL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-event="book_call_clicked"
+          data-track-location="app-rescue"
+        >
+          {action.bookCall}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
