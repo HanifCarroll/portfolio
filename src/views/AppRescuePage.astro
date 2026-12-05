@@ -404,7 +404,7 @@ const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
         <a
           class="ar-header-cta"
           href="#contact"
-          data-track-event="email_clicked"
+          data-track-event="contact_page_clicked"
           data-track-location="app_rescue_header"
         >
           {copy("Tell me what’s stuck", "Contame qué está trabado")}
@@ -457,7 +457,7 @@ const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
         <a
           class="ar-btn-primary"
           href="#contact"
-          data-track-event="email_clicked"
+          data-track-event="contact_page_clicked"
           data-track-location="app_rescue_hero"
         >
           {copy("Tell me what’s stuck", "Contame qué está trabado")}
@@ -1062,7 +1062,7 @@ const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
                 <a
                   class="ar-btn-primary"
                   href="#contact"
-                  data-track-event="email_clicked"
+                  data-track-event="contact_page_clicked"
                   data-track-location="app_rescue_pricing"
                 >
                   {cta}
@@ -1200,7 +1200,11 @@ const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
           </ul>
           <p class="ar-closing-alt">
             {copy("Prefer email or a quick call? Write to ", "¿Preferís correo o una llamada corta? Escribime a ")}
-            <a href={EMAIL_URL}>{EMAIL}</a>
+            <a
+              href={EMAIL_URL}
+              data-track-event="mailto_clicked"
+              data-track-location="app_rescue_contact"
+            >{EMAIL}</a>
             {copy(" or ", " o ")}
             <a
               href={APP_RESCUE_CALL_URL}
@@ -1362,6 +1366,7 @@ const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
   import { TURNSTILE_FIELD } from "../lib/contact-fields";
   import { resetContactVerification } from "../lib/contact-verification-client";
   import { validateContact, type ContactErrors, type ContactField } from "../lib/contact";
+  import { readFirstTouch } from "../lib/analytics/client";
 
   const locale = getLocale(document.documentElement.lang);
   const { contact } = getDictionary(locale);
@@ -1405,6 +1410,10 @@ const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
       failure.textContent = contact.failure;
 
       const data = new FormData(form);
+      const firstTouch = readFirstTouch();
+      for (const [key, value] of Object.entries(firstTouch)) {
+        if (value) data.set(key, value);
+      }
       const check = validateContact(data, locale);
       if (!check.ok) {
         showErrors(check.errors);
