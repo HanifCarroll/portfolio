@@ -42,6 +42,7 @@ describe("portfolio analytics", () => {
         $referrer: "https://chatgpt.com/c/private-thread",
         $initial_referrer: "https://www.linkedin.com/in/someone/?trk=abc",
         $current_url: "https://www.hanifcarroll.com/work?token=secret&utm_campaign=launch",
+        link_url: "https://www.hanifcarroll.com/app-rescue/?email=secret#contact",
       },
     } as never);
     expect(cleaned?.properties?.$referrer).toBe("https://chatgpt.com/");
@@ -49,6 +50,7 @@ describe("portfolio analytics", () => {
     expect(cleaned?.properties?.$current_url).toBe(
       "https://www.hanifcarroll.com/work?utm_campaign=launch",
     );
+    expect(cleaned?.properties?.link_url).toBe("https://www.hanifcarroll.com/app-rescue/");
   });
 
   it("enforces host, webdriver, DNT, GPC, and internal guards", () => {

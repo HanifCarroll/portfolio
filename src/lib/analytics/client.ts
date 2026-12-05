@@ -39,11 +39,14 @@ export function extractReferringDomain(referrer: string, ownHosts = ANALYTICS_HO
 }
 
 const ALLOWED_QUERY_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
-const URL_KEYS = ["$current_url", "$session_entry_url", "url"] as const;
+const URL_KEYS = ["$current_url", "$session_entry_url", "url", "link_url"] as const;
 
 export function sanitizePageUrl(value: string): string {
   try {
     const parsed = new URL(value);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return `${parsed.protocol}//` === "mailto://" ? "mailto:" : parsed.protocol;
+    }
     const clean = new URL(parsed.pathname, parsed.origin);
     for (const key of ALLOWED_QUERY_PARAMS) {
       const param = parsed.searchParams.get(key);
@@ -162,6 +165,8 @@ export function initPortfolioAnalytics(token?: string): void {
       disable_session_recording: true,
       disable_surveys: true,
       disable_capture_url_hashes: true,
+      advanced_disable_feature_flags: true,
+      advanced_disable_feature_flags_on_first_load: true,
       save_referrer: true,
       save_campaign_params: true,
       respect_dnt: true,
@@ -189,7 +194,7 @@ export function initPortfolioAnalytics(token?: string): void {
 
       window.hcTrackEvent?.(eventName, {
         event_location: link.dataset.trackLocation || "unknown",
-        link_url: link.href,
+        link_url: sanitizePageUrl(link.href),
       });
     });
   }
