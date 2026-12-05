@@ -8,17 +8,21 @@
 @theme static {
   --breakpoint-2xl: 1400px;
   --color-canvas: #ffffff;
-  --color-ink: #282828;
-  --color-ink-muted: #504945;
-  --color-line: #e0e2dc;
-  --color-rule: color-mix(in srgb, #282828 12%, transparent);
+  --color-surface-tint: #f8f7f4;
+  --color-ink: #111827;
+  --color-ink-muted: #4b5563;
+  --color-ink-subtle: #6b7280;
+  --color-line: #e5e7eb;
+  --color-line-strong: #d1d5db;
+  --color-rule: color-mix(in srgb, #111827 12%, transparent);
   --color-accent: #f8d651;
+  --color-accent-soft: #fef9c3;
   --color-accent-ink: #725a00;
-  --color-surface-warm: color-mix(in srgb, #f8d651 5%, #ffffff);
-  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-editorial: "EB Garamond", Georgia, serif;
+  --color-surface-warm: #f8f7f4;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-editorial: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: Georgia, Cambria, "Times New Roman", serif;
   --container-reading: 44rem;
   --container-measure: 52rem;
@@ -191,7 +195,7 @@
   h3,
   h4 {
     color: var(--hc-text);
-    font-family: var(--hc-font-sans);
+    font-family: var(--hc-font-display);
     font-weight: 700;
     line-height: var(--hc-line-height-tight);
     text-wrap: balance;
@@ -257,6 +261,8 @@ body:has(dialog[open]) {
   z-index: 100;
   padding: var(--hc-space-2) var(--hc-space-3);
   transform: translateY(-200%);
+  opacity: 0;
+  pointer-events: none;
   border-radius: var(--hc-radius-control);
   background: var(--hc-accent);
   color: var(--hc-text);
@@ -267,6 +273,8 @@ body:has(dialog[open]) {
 
 .skip-link:focus {
   transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .hc-main {

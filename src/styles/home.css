@@ -1,7 +1,7 @@
 .home {
-  --home-gap: clamp(6rem, 12vw, 10rem);
+  --home-gap: clamp(4.5rem, 7.5vw, 6.25rem);
   color: var(--color-ink);
-  font: 400 clamp(1.125rem, 2vw, 1.25rem) / 1.55 var(--font-sans);
+  font: 400 1.0625rem / 1.65 var(--font-sans);
 }
 
 /* The same box as the header and footer rows, so the grid's edges line up with them. */
@@ -12,20 +12,34 @@
   padding-inline: 1.5rem;
 }
 
-.home :is(h1, h2, h3, blockquote, .home-step) {
+.home :is(h1, h2, h3, blockquote) {
   color: var(--color-ink);
-  font-family: var(--font-editorial);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
 .home :is(h1, h2) {
-  letter-spacing: -0.042em;
-  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
 }
 
 .home h1 {
-  font-size: clamp(3rem, 7.5vw, 6.75rem);
-  letter-spacing: -0.05em;
+  font-size: clamp(2.5rem, 5vw, 3.85rem);
+  text-wrap: balance;
+}
+
+.home h1 em {
+  font-style: normal;
+  color: var(--color-ink);
+  background: linear-gradient(
+    180deg,
+    transparent 62%,
+    var(--color-accent) 62%,
+    var(--color-accent) 92%,
+    transparent 92%
+  );
+  padding-inline: 0.08em;
 }
 
 /* The fixed two-line break only fits from the desktop grid up. */
@@ -34,26 +48,28 @@
 }
 
 .home h2 {
-  font-size: clamp(2.75rem, 5.55vw, 5.25rem);
-  text-wrap: wrap;
+  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
-.home :is(h3, blockquote) {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  line-height: 1.18;
+.home h3 {
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
   text-wrap: wrap;
 }
 
 .home p {
-  max-width: 36rem;
-}
-
-.home :is(.home-label, time, .home-actions) {
-  font-size: 1rem;
+  max-width: 38rem;
+  color: var(--color-ink-muted);
 }
 
 .home :is(.home-label, time) {
-  color: var(--color-ink-muted);
+  color: var(--color-ink-subtle);
+  font-size: 0.8125rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -63,12 +79,13 @@
   text-transform: uppercase;
 }
 
-.home :is(.home-deck, .home-heading > p, li p) {
-  color: var(--color-ink-muted);
+.home .home-actions {
+  font-size: 1rem;
 }
 
 .home-hero {
-  padding-block: clamp(2rem, 3.2vw, 2.875rem) var(--home-gap);
+  background: var(--color-canvas);
+  padding-block: clamp(2rem, 4vw, 3.25rem) var(--home-gap);
   text-align: center;
 }
 
@@ -78,9 +95,10 @@
 }
 
 .home-portrait {
-  width: clamp(6rem, 9.2vw, 8.25rem);
+  width: 112px;
   aspect-ratio: 4 / 5;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
+  border-radius: 6px;
   object-fit: cover;
 }
 
@@ -89,8 +107,10 @@
 }
 
 .home .home-deck {
-  max-width: 38rem;
-  margin-top: 1.75rem;
+  max-width: 42rem;
+  margin-top: 1.35rem;
+  font-size: clamp(1.0625rem, 1.5vw, 1.15625rem);
+  line-height: 1.6;
   text-wrap: balance;
 }
 
@@ -100,33 +120,39 @@
   align-items: center;
   justify-content: center;
   gap: 0.75rem 1.5rem;
-  margin-top: 2rem;
+  margin-top: 1.85rem;
 }
 
 .home-primary {
   display: inline-flex;
-  min-height: 3.25rem;
+  min-height: 3.15rem;
   align-items: center;
   justify-content: center;
   border-radius: 0.5rem;
   background: var(--color-ink);
   padding: 0.75rem 1.625rem;
   color: var(--color-canvas);
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
+  transition: background-color 150ms ease;
 }
 
 .home-primary:is(:hover, :focus-visible) {
-  background: var(--color-ink-muted);
+  background: #1f2937;
 }
 
-/* Dark gold reads as a link on white; the bright yellow is the hover state. */
+/* Dark gold reads as a link on white; warm gold highlights on hover. */
 .home-link,
 .home :is(.home-projects, .home-writing) a:is(:hover, :focus-visible) h3 {
   text-decoration: underline;
   text-decoration-color: var(--color-accent-ink);
   text-decoration-thickness: 2px;
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.2em;
+}
+
+.home-link {
+  color: var(--color-ink);
+  font-weight: 500;
 }
 
 .home-link:is(:hover, :focus-visible),
@@ -134,31 +160,39 @@
   text-decoration-color: var(--color-accent);
 }
 
+/* Alternating crisp white & soft warm tint bands. Project imagery always sits on pure white. */
 .home-section {
   scroll-margin-top: 5rem;
+  background: var(--color-canvas);
+}
+
+.home-section:is([data-section="help"], [data-section="feedback"], [data-section="about"]) {
+  background: var(--color-surface-tint);
 }
 
 .home-section .home-shell {
-  padding-bottom: var(--home-gap);
+  padding-block: var(--home-gap);
 }
 
 .home-heading {
-  margin-bottom: clamp(2rem, 5vw, 3.5rem);
-  padding-top: clamp(2rem, 4vw, 4rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
 .home-heading > p {
-  margin-top: 1rem;
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .home .home-points > li > .home-label {
   display: block;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
 }
 
 .home :is(.home-points, .home-projects, .home-feedback) {
   display: grid;
-  gap: 2rem;
+  gap: 2.25rem;
 }
 
 .home :is(.home-points p, .home-projects p.home-label) {
@@ -166,15 +200,22 @@
 }
 
 .home-step {
-  display: block;
-  margin-bottom: 0.5rem;
-  color: var(--color-ink-muted);
-  font-size: clamp(4.5rem, 8vw, 7rem);
-  line-height: 0.9;
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  margin-bottom: 1rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .home .home-projects {
-  row-gap: 4rem;
+  row-gap: 3.75rem;
 }
 
 .home :is(.home-projects, .home-writing) a {
@@ -190,50 +231,63 @@
 }
 
 .home-projects h3 {
-  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-size: 1.375rem;
 }
 
 .home .home-feedback {
-  gap: 4rem 3rem;
+  gap: 2.75rem 3rem;
+}
+
+.home-feedback figure {
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--color-accent);
 }
 
 .home-feedback blockquote {
-  font-size: clamp(1.375rem, 1.6vw, 1.5rem);
-  line-height: 1.35;
+  margin: 0;
+  font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.home-feedback blockquote p {
+  color: var(--color-ink);
 }
 
 .home-feedback figure:first-child blockquote {
-  font-size: clamp(1.625rem, 2.6vw, 2.5rem);
-  line-height: 1.2;
+  font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .home .home-feedback figcaption {
-  margin-top: 1.25rem;
+  margin-top: 0.85rem;
 }
 
 .home .home-feedback figure:first-child figcaption {
-  margin-top: 1.5rem;
+  margin-top: 1rem;
 }
 
-/* The lead quote runs the full content width; it overrides the 36rem `.home p` measure. */
+/* The lead quote runs the full content width; it overrides the 38rem `.home p` measure. */
 .home .home-feedback figure:first-child p {
   max-width: none;
   text-wrap: pretty;
 }
 
 .home-writing a {
-  padding-block: 1.25rem;
+  padding-block: 1rem;
 }
 
 .home-writing h3 {
-  font-size: 1.75rem;
+  font-size: 1.25rem;
 }
 
 .home-more {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1.5rem;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
 }
 
 @media (max-width: 39.99rem) {
@@ -262,11 +316,12 @@
 
   .home .home-points {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
   }
 
   .home .home-projects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 5.5rem;
+    gap: 4rem 3rem;
   }
 
   .home .home-feedback {
@@ -360,5 +415,5 @@
 }
 
 .home :is([data-section="help"], [data-section="process"]) .home-more {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
 }

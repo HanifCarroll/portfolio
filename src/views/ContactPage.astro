@@ -10,11 +10,11 @@ import { getDictionary, getLocale, localizedPath } from '../i18n';
 const locale = getLocale(Astro.currentLocale);
 const { contact, price, action } = getDictionary(locale);
 
-const labelClass = 'block text-base font-medium leading-[1.3] text-ink';
-// Form controls keep a border so they read as fields (DESIGN.md exceptions). Focus is an ink outline, never yellow.
+const labelClass = 'block text-[0.9375rem] font-semibold leading-[1.3] text-ink';
+// Crisp white fields inside a warm-tinted card, matching /app-rescue/#contact.
 const controlClass =
-	'mt-2 block w-full rounded-lg border border-ink-muted bg-canvas px-4 py-3 font-sans text-[1.125rem] leading-[1.5] text-ink focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-invalid:border-ink';
-const errorClass = 'mt-2 mb-0 text-base leading-[1.4] font-medium text-ink empty:hidden';
+	'mt-2 block w-full rounded-lg border border-line-strong bg-canvas px-4 py-3 font-sans text-[1rem] leading-[1.5] text-ink focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-invalid:border-ink';
+const errorClass = 'mt-2 mb-0 text-[0.9375rem] leading-[1.4] font-medium text-ink empty:hidden';
 ---
 
 <BaseLayout title={contact.title} description={contact.description} showFooterCta={false}>
@@ -28,7 +28,7 @@ const errorClass = 'mt-2 mb-0 text-base leading-[1.4] font-medium text-ink empty
 		<p class:list={[deckClass, 'mt-6 lg:col-start-1 lg:row-start-2 lg:mt-8']} data-motion-deck>{contact.intro}</p>
 		<p class='mt-4 mb-0 max-w-[38rem] text-[clamp(1.125rem,2vw,1.25rem)] leading-[1.55] text-ink text-pretty lg:col-start-1 lg:row-start-3 lg:mt-5' data-motion-intro-item>{price}</p>
 
-		<div class='mt-10 max-w-[36rem] lg:col-start-2 lg:max-w-none lg:row-span-4 lg:row-start-1 lg:mt-3' data-contact-root data-motion-intro-item>
+		<div class='mt-10 max-w-[36rem] rounded-2xl border border-line bg-surface-tint p-6 sm:p-8 lg:col-start-2 lg:mt-0 lg:max-w-none lg:row-span-4 lg:row-start-1' data-contact-root data-motion-intro-item>
 			{/* Let the Pages Function validate the Spanish form when JS is off so messages don't depend on the browser's language. */}
 			<form method='post' action={contactAction(locale)} novalidate={locale === 'es'} class='grid gap-7' data-contact-form data-contact-sent={locale === 'es' ? localizedPath(SENT_PATH, locale) : undefined}>
 				{CONTACT_FIELDS.map(({ name, type, autocomplete, required }) => (

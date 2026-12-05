@@ -11,7 +11,7 @@ const { title } = Astro.props;
 const copyClass = [
 	// Buttons and links placed straight in the copy keep their own width instead of stretching across the grid.
 	'grid min-w-0 gap-[1.4rem] [&>a]:justify-self-start',
-	'[&>:is(p,ul)]:m-0 [&>:is(p,ul)]:max-w-[65ch] [&>:is(p,ul)]:font-editorial [&>:is(p,ul)]:text-[clamp(1.2rem,1.08rem+0.25vw,1.35rem)] [&>:is(p,ul)]:leading-[1.48] [&>:is(p,ul)]:text-ink-muted [&>:is(p,ul)]:text-pretty',
+	'[&>:is(p,ul)]:m-0 [&>:is(p,ul)]:max-w-[65ch] [&>:is(p,ul)]:font-sans [&>:is(p,ul)]:text-[1.0625rem] [&>:is(p,ul)]:leading-[1.7] [&>:is(p,ul)]:text-ink-muted [&>:is(p,ul)]:text-pretty',
 	'[&>ul]:list-disc [&>ul]:space-y-2 [&>ul]:pl-6',
 	// Only plain text links: a link with its own class (a button, a text link) keeps its own colours.
 	'[&_a:not([class])]:text-ink [&_a:not([class])]:underline [&_a:not([class])]:decoration-accent-ink [&_a:not([class])]:decoration-2 [&_a:not([class])]:underline-offset-[0.18em] [&_a:not([class]):is(:hover,:focus-visible)]:decoration-accent',
@@ -21,7 +21,7 @@ const copyClass = [
 ---
 
 <section class='grid gap-6 pt-[clamp(3.5rem,7vw,5.5rem)] pb-6 first:pt-6'>
-	<h2 class='m-0 max-w-[46rem] font-editorial text-[clamp(2rem,3.6vw,3rem)] font-normal leading-[1.02] tracking-[-0.035em] text-ink text-balance'>{title}</h2>
+	<h2 class='m-0 max-w-[46rem] font-display text-[clamp(1.65rem,2.8vw,2.25rem)] font-extrabold leading-[1.15] tracking-[-0.03em] text-ink text-balance'>{title}</h2>
 	<div class:list={copyClass}>
 		<slot />
 	</div>
