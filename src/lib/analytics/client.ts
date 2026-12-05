@@ -38,12 +38,34 @@ export function extractReferringDomain(referrer: string, ownHosts = ANALYTICS_HO
   }
 }
 
+const ALLOWED_QUERY_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
+const URL_KEYS = ["$current_url", "$session_entry_url", "url"] as const;
+
+export function sanitizePageUrl(value: string): string {
+  try {
+    const parsed = new URL(value);
+    const clean = new URL(parsed.pathname, parsed.origin);
+    for (const key of ALLOWED_QUERY_PARAMS) {
+      const param = parsed.searchParams.get(key);
+      if (param) clean.searchParams.set(key, param);
+    }
+    return clean.href;
+  } catch {
+    return value;
+  }
+}
+
 export function sanitizeReferrers(record?: Record<string, unknown>): Record<string, unknown> | undefined {
   if (!record) return record;
   const next = { ...record };
   for (const key of REFERRER_KEYS) {
     if (key in next) {
       next[key] = toOriginOnly(next[key]);
+    }
+  }
+  for (const key of URL_KEYS) {
+    if (typeof next[key] === "string") {
+      next[key] = sanitizePageUrl(next[key] as string);
     }
   }
   return next;
@@ -95,6 +117,7 @@ function readBrowserEnv(): BrowserPrivacyEnv {
 
 export function readFirstTouch(): FirstTouchAttribution {
   if (typeof window === "undefined") return {};
+  if (!isAnalyticsAllowed(readBrowserEnv())) return {};
   try {
     const raw = window.sessionStorage.getItem(FIRST_TOUCH_KEY);
     if (raw) return JSON.parse(raw) as FirstTouchAttribution;
@@ -121,12 +144,14 @@ let initialized = false;
 
 export function initPortfolioAnalytics(token?: string): void {
   if (typeof window === "undefined") return;
-  readFirstTouch();
+  const envAllowed = isAnalyticsAllowed(readBrowserEnv());
+  if (envAllowed) readFirstTouch();
 
-  const allowed = Boolean(token) && isAnalyticsAllowed(readBrowserEnv());
+  const allowed = Boolean(token) && envAllowed;
   if (allowed && !initialized) {
     initialized = true;
     posthog.init(token!, {
+      get_current_url: () => sanitizePageUrl(window.location.href),
       api_host: "/_m",
       ui_host: "https://us.posthog.com",
       cookieless_mode: "always",

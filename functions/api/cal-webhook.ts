@@ -41,7 +41,7 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
     const uid = parsed.payload?.uid || crypto.randomUUID();
     const meta = parsed.payload?.metadata ?? {};
     const str = (key: string) => (typeof meta[key] === "string" ? (meta[key] as string).slice(0, 120) : undefined);
-    await captureServerEvent(
+    const recorded = await captureServerEvent(
       env,
       "cal_booking_created",
       `cal:${uid}`,
@@ -55,9 +55,19 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
       },
       `cal-booking:${uid}`,
     );
+    if (!recorded) {
+      return new Response(JSON.stringify({ ok: false, error: "analytics_capture_failed" }), {
+        status: 502,
+        headers: { "Content-Type": "application/json; charset=utf-8" },
+      });
+    }
+    return new Response(JSON.stringify({ ok: true, recorded: true }), {
+      status: 200,
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+    });
   }
 
-  return new Response(JSON.stringify({ ok: true }), {
+  return new Response(JSON.stringify({ ok: true, ignored: true }), {
     status: 200,
     headers: { "Content-Type": "application/json; charset=utf-8" },
   });

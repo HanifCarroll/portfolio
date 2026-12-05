@@ -5,10 +5,11 @@ const STRIPPED_REQUEST_HEADERS = new Set([
   "cookie",
   "host",
   "origin",
+  "referer",
   "x-forwarded-host",
 ]);
 
-export function resolvePosthogUpstream(pathname: string, search: string): string | null {
+export function resolvePosthogUpstream(pathname: string, search = ""): string | null {
   if (pathname !== PROXY_PREFIX && !pathname.startsWith(`${PROXY_PREFIX}/`)) {
     return null;
   }

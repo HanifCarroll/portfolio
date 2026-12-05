@@ -92,7 +92,7 @@ export function Mirror({ locale }: { locale: Locale }) {
           <a
             className="t4-cta__secondary"
             href={EMAIL_URL}
-            data-track-event="contact_page_clicked"
+            data-track-event="mailto_clicked"
             data-track-location="one_tuesday_mirror"
           >
             {copy.mirror.email}

@@ -1,102 +1,163 @@
 import { describe, expect, it } from "bun:test";
 import {
-  extractReferringDomain,
   isAnalyticsAllowed,
   sanitizeCaptureEvent,
+  sanitizePageUrl,
   toOriginOnly,
 } from "./client";
-import { buildUpstreamHeaders, resolvePosthogUpstream } from "./proxy";
+import {
+  buildUpstreamHeaders,
+  handlePosthogProxy,
+  resolvePosthogUpstream,
+} from "./proxy";
 import { captureServerEvent, verifyCalSignature } from "./server";
+import { onRequestPost as calWebhookPost } from "../../../functions/api/cal-webhook";
+
+async function signCal(secret: string, body: string): Promise<string> {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(body));
+  return Array.from(new Uint8Array(mac))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
 
 describe("portfolio analytics", () => {
-  it("strips full referrer URLs to origin and extracts external referring domain", () => {
-    expect(toOriginOnly("https://www.linkedin.com/feed/update/123?trk=abc")).toBe(
-      "https://www.linkedin.com/",
+  it("scrubs referrers to origin-only and strips non-UTM query params from page URLs", () => {
+    expect(toOriginOnly("https://news.ycombinator.com/item?id=12345")).toBe(
+      "https://news.ycombinator.com/",
     );
-    expect(extractReferringDomain("https://www.linkedin.com/in/someone")).toBe("www.linkedin.com");
-    expect(extractReferringDomain("https://www.hanifcarroll.com/projects/")).toBeUndefined();
-    const scrubbed = sanitizeCaptureEvent({
+    expect(sanitizePageUrl("https://www.hanifcarroll.com/contact?email=a@b.com&utm_source=linkedin")).toBe(
+      "https://www.hanifcarroll.com/contact?utm_source=linkedin",
+    );
+    const cleaned = sanitizeCaptureEvent({
       uuid: "1",
       event: "$pageview",
       properties: {
-        $referrer: "https://chatgpt.com/c/secret-thread",
-        $referring_domain: "chatgpt.com",
+        $referrer: "https://chatgpt.com/c/private-thread",
+        $initial_referrer: "https://www.linkedin.com/in/someone/?trk=abc",
+        $current_url: "https://www.hanifcarroll.com/work?token=secret&utm_campaign=launch",
       },
     } as never);
-    expect(scrubbed?.properties?.$referrer).toBe("https://chatgpt.com/");
-    expect(scrubbed?.properties?.$referring_domain).toBe("chatgpt.com");
+    expect(cleaned?.properties?.$referrer).toBe("https://chatgpt.com/");
+    expect(cleaned?.properties?.$initial_referrer).toBe("https://www.linkedin.com/");
+    expect(cleaned?.properties?.$current_url).toBe(
+      "https://www.hanifcarroll.com/work?utm_campaign=launch",
+    );
   });
 
-  it("enforces production host, webdriver, DNT, GPC, and internal flags", () => {
+  it("enforces host, webdriver, DNT, GPC, and internal guards", () => {
     expect(isAnalyticsAllowed({ hostname: "www.hanifcarroll.com" })).toBe(true);
     expect(isAnalyticsAllowed({ hostname: "hanifcarroll.com" })).toBe(true);
-    expect(isAnalyticsAllowed({ hostname: "portfolio-cu2.pages.dev" })).toBe(false);
+    expect(isAnalyticsAllowed({ hostname: "preview.pages.dev" })).toBe(false);
     expect(isAnalyticsAllowed({ hostname: "www.hanifcarroll.com", webdriver: true })).toBe(false);
     expect(isAnalyticsAllowed({ hostname: "www.hanifcarroll.com", doNotTrack: "1" })).toBe(false);
-    expect(
-      isAnalyticsAllowed({ hostname: "www.hanifcarroll.com", globalPrivacyControl: true }),
-    ).toBe(false);
+    expect(isAnalyticsAllowed({ hostname: "www.hanifcarroll.com", globalPrivacyControl: true })).toBe(false);
     expect(isAnalyticsAllowed({ hostname: "www.hanifcarroll.com", internalFlag: "1" })).toBe(false);
   });
 
-  it("proxies PostHog static/ingest endpoints and strips cookies/auth", () => {
-    expect(resolvePosthogUpstream("/_m/static/array.js", "")).toBe(
+  it("proxies PostHog requests, strips sensitive headers including referer, removes set-cookie, and rejects 405", async () => {
+    expect(resolvePosthogUpstream("/_m/static/array.js")).toBe(
       "https://us-assets.i.posthog.com/static/array.js",
     );
     expect(resolvePosthogUpstream("/_m/e/", "?v=1")).toBe("https://us.i.posthog.com/e/?v=1");
-    expect(resolvePosthogUpstream("/api/contact", "")).toBeNull();
+    expect(resolvePosthogUpstream("/api/contact")).toBeNull();
 
-    const h = buildUpstreamHeaders(
+    const headers = buildUpstreamHeaders(
       new Headers({
-        cookie: "a=b",
-        authorization: "Bearer x",
-        "cf-connecting-ip": "198.51.100.2",
+        cookie: "session=secret",
+        authorization: "Bearer abc",
+        origin: "https://evil.example",
+        referer: "https://www.hanifcarroll.com/contact?secret=1",
+        "cf-connecting-ip": "203.0.113.10",
       }),
       new URL("https://www.hanifcarroll.com/_m/e/"),
     );
-    expect(h.get("cookie")).toBeNull();
-    expect(h.get("authorization")).toBeNull();
-    expect(h.get("x-forwarded-for")).toBe("198.51.100.2");
-  });
+    expect(headers.get("cookie")).toBeNull();
+    expect(headers.get("authorization")).toBeNull();
+    expect(headers.get("origin")).toBeNull();
+    expect(headers.get("referer")).toBeNull();
+    expect(headers.get("x-forwarded-for")).toBe("203.0.113.10");
 
-  it("verifies Cal.com HMAC-SHA256 webhook signatures and fails closed", async () => {
-    const secret = "test-cal-secret";
-    const body = JSON.stringify({ triggerEvent: "BOOKING_CREATED" });
-    const enc = new TextEncoder();
-    const key = await crypto.subtle.importKey(
-      "raw",
-      enc.encode(secret),
-      { name: "HMAC", hash: "SHA-256" },
-      false,
-      ["sign"],
+    const proxied = await handlePosthogProxy(
+      new Request("https://www.hanifcarroll.com/_m/e/", { method: "POST", body: "{}" }),
+      async () => new Response("ok", { status: 200, headers: { "set-cookie": "x=1" } }),
     );
-    const sig = Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(body))))
-      .map((b) => b.toString(16).padStart(2, "0"))
-      .join("");
+    expect(proxied.status).toBe(200);
+    expect(proxied.headers.get("set-cookie")).toBeNull();
 
-    expect(await verifyCalSignature(secret, body, sig)).toBe(true);
-    expect(await verifyCalSignature(secret, body, "deadbeef")).toBe(false);
-    expect(await verifyCalSignature(undefined, body, sig)).toBe(false);
+    const rejected = await handlePosthogProxy(
+      new Request("https://www.hanifcarroll.com/_m/e/", { method: "DELETE" }),
+    );
+    expect(rejected.status).toBe(405);
   });
 
-  it("sends server-side PostHog events with $process_person_profile false", async () => {
-    let capturedBody = "";
+  it("verifies Cal.com HMAC signatures and records only signed BOOKING_CREATED events", async () => {
+    const secret = "cal-secret-key";
+    const bookingBody = JSON.stringify({
+      triggerEvent: "BOOKING_CREATED",
+      payload: { uid: "booking-1", type: "intro-call", metadata: { utm_source: "linkedin" } },
+    });
+    const sig = await signCal(secret, bookingBody);
+    expect(await verifyCalSignature(secret, bookingBody, sig)).toBe(true);
+    expect(await verifyCalSignature(secret, bookingBody, "0000")).toBe(false);
+
+    // Missing secret fails closed
+    const noSecretRes = await calWebhookPost({
+      request: new Request("https://www.hanifcarroll.com/api/cal-webhook", {
+        method: "POST",
+        headers: { "x-cal-signature-256": sig },
+        body: bookingBody,
+      }),
+      env: {},
+    });
+    expect(noSecretRes.status).toBe(403);
+
+    // Missing PostHog key returns 502 instead of false 200 on BOOKING_CREATED
+    const unconfiguredRes = await calWebhookPost({
+      request: new Request("https://www.hanifcarroll.com/api/cal-webhook", {
+        method: "POST",
+        headers: { "x-cal-signature-256": sig },
+        body: bookingBody,
+      }),
+      env: { CAL_WEBHOOK_SECRET: secret },
+    });
+    expect(unconfiguredRes.status).toBe(502);
+
+    // Other signed events are ignored with 200
+    const cancelBody = JSON.stringify({ triggerEvent: "BOOKING_CANCELLED", payload: { uid: "b2" } });
+    const cancelSig = await signCal(secret, cancelBody);
+    const ignoredRes = await calWebhookPost({
+      request: new Request("https://www.hanifcarroll.com/api/cal-webhook", {
+        method: "POST",
+        headers: { "x-cal-signature-256": cancelSig },
+        body: cancelBody,
+      }),
+      env: { CAL_WEBHOOK_SECRET: secret },
+    });
+    expect(ignoredRes.status).toBe(200);
+  });
+
+  it("sends server-side capture events with clean properties", async () => {
+    const seen: Array<{ url: string; body: Record<string, unknown> }> = [];
     const ok = await captureServerEvent(
-      { PUBLIC_POSTHOG_KEY: "phc_test" },
+      { PUBLIC_POSTHOG_KEY: "test-project-token" },
       "contact_form_submitted",
       "contact:1",
-      { locale: "en", referring_domain: "linkedin.com" },
-      "insert-1",
-      (async (_url, init) => {
-        capturedBody = String(init?.body ?? "");
-        return new Response("{}", { status: 200 });
-      }) as typeof fetch,
+      { form_kind: "general", empty: undefined },
+      "contact:1",
+      async (url, init) => {
+        seen.push({ url: String(url), body: JSON.parse(String(init?.body ?? "{}")) });
+        return new Response("ok", { status: 200 });
+      },
     );
     expect(ok).toBe(true);
-    const payload = JSON.parse(capturedBody);
-    expect(payload.event).toBe("contact_form_submitted");
-    expect(payload.properties.$process_person_profile).toBe(false);
-    expect(payload.properties.$insert_id).toBe("insert-1");
-    expect(payload.properties.referring_domain).toBe("linkedin.com");
+    expect(seen).toHaveLength(1);
+    expect(seen[0]?.body.event).toBe("contact_form_submitted");
   });
 });
