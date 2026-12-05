@@ -2,7 +2,6 @@
 
 interface Window {
   dataLayer: unknown[];
-  gtag: (...args: unknown[]) => void;
   hcAnalyticsClickTrackingReady?: boolean;
   hcTrackEvent: (
     eventName: string,

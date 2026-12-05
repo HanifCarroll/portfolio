@@ -82,12 +82,13 @@ const errorClass = 'mt-2 mb-0 text-base leading-[1.4] font-medium text-ink empty
 		</div>
 
 		<p class='mt-8 mb-0 max-w-[36rem] text-base leading-[1.55] text-ink-muted lg:col-start-1 lg:row-start-4 lg:mt-10 lg:self-start' data-motion-intro-item>
-			{contact.directEmail}{' '}<a class:list={['text-ink', underlineClass]} href={EMAIL_URL} data-track-event='email_clicked' data-track-location='contact_page'>{EMAIL}</a>{' '}{contact.or}{' '}<a class:list={['text-ink', underlineClass]} href={BOOK_CALL_URL} target='_blank' rel='noopener noreferrer' data-track-event='book_call_clicked' data-track-location='contact_page'>{action.bookCallInline}</a>.
+			{contact.directEmail}{' '}<a class:list={['text-ink', underlineClass]} href={EMAIL_URL} data-track-event='mailto_clicked' data-track-location='contact_page'>{EMAIL}</a>{' '}{contact.or}{' '}<a class:list={['text-ink', underlineClass]} href={BOOK_CALL_URL} target='_blank' rel='noopener noreferrer' data-track-event='book_call_clicked' data-track-location='contact_page'>{action.bookCallInline}</a>.
 		</p>
 	</section>
 </BaseLayout>
 
 <script>
+	import { readFirstTouch } from '../lib/analytics/client';
 	import { validateContact, type ContactErrors, type ContactField } from '../lib/contact';
 	import { getDictionary, getLocale } from '../i18n';
 	import { TURNSTILE_FIELD } from '../lib/contact-fields';
@@ -143,6 +144,10 @@ const errorClass = 'mt-2 mb-0 text-base leading-[1.4] font-medium text-ink empty
 		failure.textContent = contact.failure;
 
 		const data = new FormData(form);
+		const firstTouch = readFirstTouch();
+		for (const [k, v] of Object.entries(firstTouch)) {
+			if (v && !data.has(k)) data.set(k, v);
+		}
 		const check = validateContact(data, locale);
 		if (!check.ok) {
 			showErrors(check.errors);
@@ -162,7 +167,6 @@ const errorClass = 'mt-2 mb-0 text-base leading-[1.4] font-medium text-ink empty
 			const body = (await response.json().catch(() => ({}))) as { ok?: boolean; errors?: ContactErrors };
 			if (response.ok && body.ok) {
 				accepted = true;
-				window.hcTrackEvent?.('contact_form_submitted', { event_location: 'contact_page', page_source: source.value || undefined });
 				if (sentPath) window.location.assign(sentPath);
 				else if (success) {
 					form.hidden = true;

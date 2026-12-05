@@ -18,12 +18,19 @@ import {
   type FallbackPage,
 } from "../../src/lib/contact-fallback";
 
+import {
+  captureServerEvent,
+  readAttributionFields,
+  type ServerAnalyticsEnv,
+} from "../../src/lib/analytics/server";
 import { TURNSTILE_FIELD } from "../../src/lib/contact-fields";
 import { verifyContact } from "../../src/lib/contact-verification";
 
 interface PagesContext {
   request: Request;
-  env: ContactEnv & { PUBLIC_TURNSTILE_SITE_KEY?: string; TURNSTILE_SECRET?: string };
+  env: ContactEnv &
+    ServerAnalyticsEnv & { PUBLIC_TURNSTILE_SITE_KEY?: string; TURNSTILE_SECRET?: string };
+  waitUntil?: (promise: Promise<unknown>) => void;
 }
 
 const wantsJson = (request: Request) =>
@@ -67,7 +74,7 @@ const sent = (request: Request, locale: Locale) =>
         headers: { Location: new URL(localizedPath(SENT_PATH, locale), request.url).toString() },
       });
 
-export const onRequestPost = async ({ request, env }: PagesContext) => {
+export const onRequestPost = async ({ request, env, waitUntil }: PagesContext) => {
   // The form sets the locale in its action, so even an unreadable body gets the right language.
   const url = new URL(request.url);
   const locale = getLocale(url.searchParams.get("locale"));
@@ -117,6 +124,21 @@ export const onRequestPost = async ({ request, env }: PagesContext) => {
     console.error(`contact form: delivery failed (${detail})`);
     return failed(request, { status: 502, locale, values: submittedValues(fields), siteKey });
   }
+
+  const eventId = crypto.randomUUID();
+  const track = captureServerEvent(
+    env,
+    "contact_form_submitted",
+    `contact:${eventId}`,
+    {
+      locale,
+      delivery_mode: wantsJson(request) ? "json" : "form",
+      ...readAttributionFields(fields),
+    },
+    `contact:${eventId}`,
+  );
+  if (waitUntil) waitUntil(track);
+  else await track;
 
   return sent(request, locale);
 };

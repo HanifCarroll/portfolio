@@ -44,37 +44,9 @@ const footerLinks = [
 <html lang={locale}>
 	<head>
 		<BaseHead title={title} description={description} socialTitle={socialTitle} socialDescription={socialDescription} image={image} jsonLd={jsonLd} ogType={ogType} robots={robots} />
-		<script is:inline>
-			window.dataLayer = window.dataLayer || [];
-			window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
-
-			window.hcTrackEvent = (eventName, properties = {}) => {
-				if (!eventName) return;
-				const gaProperties = {
-					...properties,
-					page_title: document.title,
-					page_path: window.location.pathname,
-					locale: document.documentElement.lang
-				};
-				window.gtag('event', eventName, { ...gaProperties, transport_type: 'beacon' });
-			};
-
-			if (!window.hcAnalyticsClickTrackingReady) {
-				window.hcAnalyticsClickTrackingReady = true;
-				document.addEventListener('click', (event) => {
-					if (!(event.target instanceof Element) || !(event instanceof MouseEvent)) return;
-					const link = event.target.closest('a[data-track-event]');
-					if (!(link instanceof HTMLAnchorElement)) return;
-					const eventName = link.dataset.trackEvent;
-					if (!eventName) return;
-
-					window.hcTrackEvent(eventName, {
-						event_location: link.dataset.trackLocation || 'unknown',
-						link_text: (link.textContent || '').replace(/\s+/g, ' ').trim(),
-						link_url: link.href
-					});
-				});
-			}
+		<script>
+			import { initPortfolioAnalytics } from '../lib/analytics/client';
+			initPortfolioAnalytics(import.meta.env.PUBLIC_POSTHOG_KEY);
 		</script>
 	</head>
 	<body class={bodyClass}>
