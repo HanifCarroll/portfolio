@@ -16,6 +16,7 @@ const {
 	robots,
 	showHeader = true,
 	showFooterCta = true,
+	hasClosingBand = showFooterCta,
 	showFooter = true,
 	footerCtaTitle,
 	footerCtaBody,
@@ -79,7 +80,7 @@ const { nav } = getDictionary(locale);
 			)
 		}
 
-		{showFooter ? <Footer hasClosingBand={showFooterCta} /> : <slot name="footer" />}
+		{showFooter ? <Footer hasClosingBand={hasClosingBand} /> : <slot name="footer" />}
 
 		<script>
 			import "../scripts/motion";

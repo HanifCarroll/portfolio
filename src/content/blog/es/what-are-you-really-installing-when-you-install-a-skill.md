@@ -3,7 +3,7 @@ title: "¿Qué instalás realmente cuando instalás una habilidad de agente?"
 seoTitle: "¿Qué instalás realmente cuando instalás una habilidad de agente?"
 pubDate: "2026-09-02"
 description: "Las habilidades de agente combinan capacidades prácticas con supuestos sobre qué es un buen trabajo. Deberías poder ver la doctrina de una habilidad antes de instalarla."
-ctaVariant: systemsBuild
+ctaVariant: appRescue
 tags:
   - AI agents
   - developer tools

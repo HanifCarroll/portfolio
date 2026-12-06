@@ -1,7 +1,7 @@
 ---
 title: "Formal specs and verification"
 section: tests
-summary: "Writes down how a flow must behave, then has a checker search every path for a broken rule."
+summary: "Use formal specs and model checkers (Quint, TLA+, and LemmaScript) to check modeled paths up to the limits you set and catch ordering bugs like double charges."
 ---
 
 ## What it is

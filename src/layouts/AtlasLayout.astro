@@ -2,6 +2,7 @@
 // Docs-style shell for Build Atlas. Below lg, the entry list lives in the header's Contents menu instead.
 import BaseLayout from './BaseLayout.astro';
 import AtlasNav from '../components/atlas/AtlasNav.astro';
+import ServiceCallout from '../components/ServiceCallout.astro';
 import { englishPath, getDictionary, getLocale, localizedPath } from '../i18n';
 import '../styles/notes.css';
 
@@ -16,7 +17,7 @@ const { nav } = getDictionary(locale);
 const isIndex = englishPath(Astro.url.pathname) === '/atlas/';
 ---
 
-<BaseLayout title={title} description={description} showFooterCta={false} bodyClass='hc-atlas'>
+<BaseLayout title={title} description={description} showFooterCta={false} hasClosingBand={true} bodyClass='hc-atlas'>
 	<div class='mx-auto grid w-full max-w-page gap-10 px-6 pb-[clamp(6rem,12vw,10rem)] md:px-12 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16'>
 		<aside class='hidden pt-12 lg:block lg:pt-20'>
 			<div class='sticky top-24 max-h-[calc(100svh-8rem)] overflow-y-auto overscroll-contain pb-8 [scrollbar-width:none]'>
@@ -29,4 +30,5 @@ const isIndex = englishPath(Astro.url.pathname) === '/atlas/';
 			<slot />
 		</div>
 	</div>
+	<ServiceCallout variant='appRescue' context='atlas' location='atlas_closing' />
 </BaseLayout>

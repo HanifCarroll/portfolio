@@ -1,7 +1,7 @@
 ---
 title: "Planilla o base de datos: cuándo un negocio en crecimiento necesita una herramienta interna"
-seoTitle: "Planilla o base de datos: cuándo necesitás una herramienta interna"
-description: "Decidí si te conviene seguir con tu planilla, agregar controles, usar un CRM, un sistema de stock o una plataforma de gestión del trabajo, o desarrollar software a medida."
+seoTitle: "Planilla o base de datos y software operativo: cuándo cambiar"
+description: "Decidí cuándo conviene seguir con una planilla, pasar a software operativo o un CRM, o desarrollar una herramienta interna a medida, con señales concretas."
 pubDate: "2026-07-28"
 tags:
   - spreadsheet vs database

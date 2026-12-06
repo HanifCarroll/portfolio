@@ -41,7 +41,8 @@ const problems = guideProblems.filter((problem) => (problem.entries as readonly 
 			>
 				<Content />
 			</Prose>
-			<p class='mt-12 mb-0 font-sans text-base'><a class:list={['text-ink', underlineClass]} href={guidePath}>{copy.allTopics}</a></p>
+			<p class='mt-12 mb-0 font-sans text-base text-ink-muted'>{copy.spreadsheetBefore}<a class:list={['text-ink', underlineClass]} href={localizedPath('/blog/spreadsheet-vs-database-internal-tool/', locale)}>{copy.spreadsheetLink}</a>{copy.spreadsheetAfter}</p>
+			<p class='mt-4 mb-0 font-sans text-base'><a class:list={['text-ink', underlineClass]} href={guidePath}>{copy.allTopics}</a></p>
 			<nav class='mt-[clamp(4rem,8vw,6rem)] grid gap-8 font-sans text-base sm:grid-cols-2' aria-label={copy.pagination}>
 				{prev ? <a class='group no-underline' href={prev.href} hreflang={prev.hreflang}><span class='block text-sm font-medium text-ink-subtle'>{copy.previous}{prev.hreflang && copy.fallback}</span><span class:list={['font-display text-[1.15rem] font-bold leading-[1.3] text-ink', titleHoverClass]}>{prev.title}</span></a> : <span />}
 				{next && <a class='group no-underline sm:text-right' href={next.href} hreflang={next.hreflang}><span class='block text-sm font-medium text-ink-subtle'>{copy.next}{next.hreflang && copy.fallback}</span><span class:list={['font-display text-[1.15rem] font-bold leading-[1.3] text-ink', titleHoverClass]}>{next.title}</span></a>}

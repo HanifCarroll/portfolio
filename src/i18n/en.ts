@@ -129,6 +129,7 @@ export const en = {
     emailMe: "Email me",
     emailProblem: "Email me about a problem",
     seeProjects: "See projects",
+    seeAppRescue: "See app rescue",
   },
   closing: {
     title: "Need a website, tool, or automation for your business?",
@@ -143,6 +144,9 @@ export const en = {
     systemsBody:
       "I work with small businesses from the first conversation through launch and handoff. I’m taking on new projects now.",
     caseTitle: "Need something like this for your business?",
+    appRescueTitle: "Building an app with AI tools and stuck before launch?",
+    appRescueBody:
+      "When each edit breaks another page, or authentication, payments, and data aren’t safe to ship yet, I fix the root cause for a fixed price—without rebuilding from scratch.",
   },
   price: "Projects start at $500, and I quote a fixed price before I start.",
   date: { lastUpdated: "Last updated" },

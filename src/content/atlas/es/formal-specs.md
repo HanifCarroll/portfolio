@@ -1,7 +1,7 @@
 ---
 title: "Especificaciones formales y verificación"
 section: tests
-summary: "Definen por escrito cómo debe comportarse un flujo. Después, un verificador recorre todos los caminos en busca de reglas que no se cumplen."
+summary: "Usá especificaciones formales y verificadores de modelos (Quint, TLA+ y LemmaScript) para recorrer los caminos modelados hasta el límite que definas y detectar errores de orden o cobros duplicados."
 ---
 
 ## Qué son <!-- heading-id: what-it-is -->

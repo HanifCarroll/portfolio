@@ -3,7 +3,7 @@ title: "What are you really installing when you install a skill?"
 seoTitle: "What are you really installing when you install a skill?"
 pubDate: "2026-09-02"
 description: "Agent skills bundle practical capabilities with assumptions about good work. The doctrine behind a skill should be visible before installation."
-ctaVariant: systemsBuild
+ctaVariant: appRescue
 tags:
   - AI agents
   - developer tools
