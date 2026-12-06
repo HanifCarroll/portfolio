@@ -14,6 +14,7 @@ export const es = {
     agencies: "Agencias",
     appRescue: "Rescate de apps",
     atlas: "Build Atlas",
+    contact: "Contacto",
     email: "Correo",
     homeLabel: "Inicio de Hanif Carroll",
     primary: "Navegación principal",
@@ -31,6 +32,12 @@ export const es = {
     close: "Cerrar",
     chapters: "Capítulos",
     englishFallback: " (en inglés)",
+  },
+  footer: {
+    summary: "Sitios web, herramientas y automatizaciones para negocios chicos.",
+    explore: "Explorar",
+    services: "Servicios",
+    connect: "Redes",
   },
   atlas: {
     indexTitle: "Build Atlas | Componentes de software | Hanif Carroll",

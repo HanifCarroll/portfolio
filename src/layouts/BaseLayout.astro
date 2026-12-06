@@ -1,9 +1,9 @@
 ---
-import BaseHead from './components/BaseHead.astro';
-import Header from './components/Header.astro';
-import PageClosingCta from '../components/PageClosingCta.astro';
-import { EMAIL_URL } from '../consts';
-import { getDictionary, getLocale, localizedPath } from '../i18n';
+import BaseHead from "./components/BaseHead.astro";
+import Footer from "./components/Footer.astro";
+import Header from "./components/Header.astro";
+import PageClosingCta from "../components/PageClosingCta.astro";
+import { getDictionary, getLocale } from "../i18n";
 
 const {
 	title,
@@ -20,76 +20,63 @@ const {
 	footerCtaTitle,
 	footerCtaBody,
 	footerCtaPrimaryLabel,
-	footerCtaLocation = 'footer_cta',
-	bodyClass = ''
+	footerCtaLocation = "footer_cta",
+	bodyClass = "",
 } = Astro.props;
 
 const locale = getLocale(Astro.currentLocale);
-const { nav, locale: localeCopy } = getDictionary(locale);
-const currentYear = new Date().getFullYear().toLocaleString(localeCopy.format, { useGrouping: false });
-const atlasHref = localizedPath('/atlas/', locale);
-const atlasFallback = locale === 'es' && atlasHref === '/atlas/';
-const footerLinks = [
-	{ href: localizedPath('/agencies/', locale), label: nav.agencies, external: false },
-	{ href: localizedPath('/app-rescue/', locale), label: nav.appRescue, external: false },
-	{ href: atlasHref, label: nav.atlas + (atlasFallback ? nav.englishFallback : ''), external: false, hreflang: atlasFallback ? 'en' : undefined },
-	{ href: EMAIL_URL, label: nav.email, external: false },
-	{ href: 'https://linkedin.com/in/hanifcarroll', label: 'LinkedIn', external: true },
-	{ href: 'https://github.com/hanifcarroll', label: 'GitHub', external: true },
-	{ href: 'https://x.com/hanifcarroll', label: 'X', external: true },
-	{ href: 'https://www.threads.com/@hanifcarroll', label: 'Threads', external: true },
-];
+const { nav } = getDictionary(locale);
 ---
 
 <!doctype html>
 <html lang={locale}>
 	<head>
-		<BaseHead title={title} description={description} socialTitle={socialTitle} socialDescription={socialDescription} image={image} jsonLd={jsonLd} ogType={ogType} robots={robots} />
+		<BaseHead
+			title={title}
+			description={description}
+			socialTitle={socialTitle}
+			socialDescription={socialDescription}
+			image={image}
+			jsonLd={jsonLd}
+			ogType={ogType}
+			robots={robots}
+		/>
 		<script>
-			import { initPortfolioAnalytics } from '../lib/analytics/client';
+			import { initPortfolioAnalytics } from "../lib/analytics/client";
 			initPortfolioAnalytics(import.meta.env.PUBLIC_POSTHOG_KEY);
 		</script>
-		<script
-			is:inline
-			defer
-			src='https://static.cloudflareinsights.com/beacon.min.js'
-			data-cf-beacon='{"token":"7565d69fc83c4832a83ed9bae7297126"}'
-		></script>
 	</head>
 	<body class={bodyClass}>
-		<a class='skip-link' href='#main'>{nav.skip}</a>
-		{showHeader ? <Header isNotes={bodyClass.split(/\s+/).includes('hc-notes')} isAtlas={bodyClass.split(/\s+/).includes('hc-atlas')} /> : <slot name='header' />}
-		<main id='main' class='hc-main' data-motion-page>
+		<a class="skip-link" href="#main">{nav.skip}</a>
+		{
+			showHeader ? (
+				<Header
+					isNotes={bodyClass.split(/\s+/).includes("hc-notes")}
+					isAtlas={bodyClass.split(/\s+/).includes("hc-atlas")}
+				/>
+			) : (
+				<slot name="header" />
+			)
+		}
+		<main id="main" class="hc-main" data-motion-page>
 			<slot />
 		</main>
 
-		{showFooterCta && <PageClosingCta title={footerCtaTitle} body={footerCtaBody} primaryLabel={footerCtaPrimaryLabel} location={footerCtaLocation} />}
+		{
+			showFooterCta && (
+				<PageClosingCta
+					title={footerCtaTitle}
+					body={footerCtaBody}
+					primaryLabel={footerCtaPrimaryLabel}
+					location={footerCtaLocation}
+				/>
+			)
+		}
 
-		{/* The light warm-tinted footer pairs seamlessly with the closing band. Alone, it gets extra padding. */}
-		{showFooter ? (
-		<footer class='hc-footer bg-surface-tint pb-[env(safe-area-inset-bottom)] text-[0.9375rem] text-ink-muted' aria-label={nav.footer}>
-			<div class:list={['mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 md:px-12 max-sm:flex-col-reverse max-sm:gap-y-4', showFooterCta ? 'py-7 max-sm:py-8' : 'py-10 md:py-12 [main:has(>[data-section=closing-cta])+footer_&]:py-7 max-sm:[main:has(>[data-section=closing-cta])+footer_&]:py-8']}>
-				<span>&copy; {currentYear} Hanif Carroll</span>
-				{/* Phones: two even rows of three links instead of five and one. */}
-				<nav class='flex flex-wrap items-center gap-x-5 gap-y-2 max-sm:grid max-sm:grid-cols-[repeat(3,auto)] max-sm:justify-center max-sm:justify-items-center' aria-label={nav.footerNav}>
-					{footerLinks.map((link) => (
-						<a
-							class='text-inherit no-underline transition-colors hover:text-ink focus-visible:text-ink'
-							href={link.href}
-							hreflang={link.hreflang}
-							target={link.external ? '_blank' : undefined}
-							rel={link.external ? 'noopener noreferrer' : undefined}
-						>
-							{link.label}
-						</a>
-					))}
-				</nav>
-			</div>
-		</footer>
-		) : <slot name='footer' />}
+		{showFooter ? <Footer hasClosingBand={showFooterCta} /> : <slot name="footer" />}
 
 		<script>
-			import '../scripts/motion';
+			import "../scripts/motion";
 		</script>
 	</body>
 </html>

@@ -1,0 +1,188 @@
+---
+import { EMAIL, EMAIL_URL, SITE_TITLE } from "../../consts";
+import { getDictionary, getLocale, localizedPath, pairedPaths } from "../../i18n";
+import { closingUnderlineClass } from "../../lib/ui";
+
+interface Props {
+	hasClosingBand?: boolean;
+}
+
+interface FooterLink {
+	href: string;
+	label: string;
+	external?: boolean;
+	hreflang?: string;
+	trackEvent?: string;
+}
+
+interface FooterColumn {
+	id: string;
+	heading: string;
+	links: FooterLink[];
+}
+
+const { hasClosingBand = false } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const { nav, footer, locale: localeCopy } = getDictionary(locale);
+const currentYear = new Date().getFullYear().toLocaleString(localeCopy.format, { useGrouping: false });
+const atlasHref = localizedPath("/atlas/", locale);
+const atlasFallback = locale === "es" && atlasHref === "/atlas/";
+
+const alternates = pairedPaths(Astro.url.pathname);
+const otherLocale = locale === "en" ? "es" : "en";
+const languageLink = alternates && {
+	href: alternates[otherLocale],
+	hreflang: otherLocale,
+	lang: otherLocale,
+};
+const languageLabel = getDictionary(otherLocale).locale.label;
+
+const columns: FooterColumn[] = [
+	{
+		id: "explore",
+		heading: footer.explore,
+		links: [
+			{ href: localizedPath("/projects/", locale), label: nav.projects },
+			{ href: localizedPath("/how-i-work/", locale), label: nav.work },
+			{ href: localizedPath("/guide/", locale), label: nav.guide },
+			{ href: localizedPath("/blog/", locale), label: nav.blog },
+			{ href: localizedPath("/notes/", locale), label: nav.notes },
+		],
+	},
+	{
+		id: "services",
+		heading: footer.services,
+		links: [
+			{ href: localizedPath("/app-rescue/", locale), label: nav.appRescue },
+			{ href: localizedPath("/agencies/", locale), label: nav.agencies },
+			{
+				href: atlasHref,
+				label: nav.atlas + (atlasFallback ? nav.englishFallback : ""),
+				hreflang: atlasFallback ? "en" : undefined,
+			},
+			{
+				href: localizedPath("/contact/", locale),
+				label: nav.contact,
+				trackEvent: "contact_page_clicked",
+			},
+		],
+	},
+	{
+		id: "connect",
+		heading: footer.connect,
+		links: [
+			{ href: "https://linkedin.com/in/hanifcarroll", label: "LinkedIn", external: true },
+			{ href: "https://github.com/hanifcarroll", label: "GitHub", external: true },
+			{ href: "https://x.com/hanifcarroll", label: "X", external: true },
+			{ href: "https://www.threads.com/@hanifcarroll", label: "Threads", external: true },
+		],
+	},
+];
+---
+
+<footer
+	class:list={[
+		"hc-footer border-t border-line pb-[env(safe-area-inset-bottom)] text-base text-ink-muted",
+		hasClosingBand
+			? "bg-canvas"
+			: "bg-surface-tint [main:has([data-section=closing-cta])+&]:bg-canvas",
+	]}
+	aria-label={nav.footer}
+>
+	<div class="mx-auto w-full max-w-page px-6 pt-14 pb-10 md:px-12 md:pt-16 md:pb-12">
+		<div class="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,3fr)] lg:gap-12">
+			<div class="flex flex-col items-start">
+				<a
+					href={localizedPath("/", locale)}
+					class="inline-flex items-center font-display text-lg font-extrabold tracking-[-0.025em] text-ink no-underline transition-colors hover:text-accent-ink focus-visible:text-accent-ink"
+				>
+					{SITE_TITLE}
+				</a>
+				<p class="mt-3 mb-0 max-w-[28ch] text-base leading-[1.6] text-ink-muted">
+					{footer.summary}
+				</p>
+				<a
+					href={EMAIL_URL}
+					class:list={[
+						"mt-4 inline-flex min-h-11 items-center text-base font-medium text-ink transition-colors lg:min-h-0 lg:py-1",
+						closingUnderlineClass,
+					]}
+					data-track-event="mailto_clicked"
+					data-track-location="footer"
+				>
+					{EMAIL}
+				</a>
+			</div>
+
+			<nav
+				class="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 sm:gap-x-8 lg:gap-10"
+				aria-label={nav.footerNav}
+			>
+				{
+					columns.map((column) => (
+						<div class:list={["min-w-0", column.id === "connect" && "max-sm:col-span-2"]}>
+							<p
+								id={`footer-group-${column.id}`}
+								class="m-0 mb-3 font-display text-[0.875rem] font-bold tracking-[-0.01em] text-ink"
+							>
+								{column.heading}
+							</p>
+							<ul
+								class:list={[
+									"m-0 list-none p-0",
+									column.id === "connect"
+										? "grid grid-cols-2 gap-x-6 sm:flex sm:flex-col"
+										: "flex flex-col",
+								]}
+								aria-labelledby={`footer-group-${column.id}`}
+							>
+								{column.links.map((link) => (
+									<li>
+										<a
+											class="group inline-flex min-h-11 items-center gap-1.5 py-2 text-base leading-snug text-ink-muted no-underline transition-colors hover:text-ink hover:underline hover:decoration-accent-ink hover:decoration-2 hover:underline-offset-[0.2em] focus-visible:text-ink focus-visible:underline focus-visible:decoration-accent-ink focus-visible:decoration-2 focus-visible:underline-offset-[0.2em] lg:min-h-0 lg:py-1.5"
+											href={link.href}
+											hreflang={link.hreflang}
+											target={link.external ? "_blank" : undefined}
+											rel={link.external ? "noopener noreferrer" : undefined}
+											data-track-event={link.trackEvent}
+											data-track-location={link.trackEvent ? "footer" : undefined}
+										>
+											<span>{link.label}</span>
+											{link.external && (
+												<svg
+													class="size-3 shrink-0 fill-none stroke-current stroke-[1.5] text-ink-subtle transition-colors group-hover:text-ink group-focus-visible:text-ink"
+													aria-hidden="true"
+													viewBox="0 0 16 16"
+													focusable="false"
+												>
+													<path d="M3 13 13 3M6 3h7v7" />
+												</svg>
+											)}
+										</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					))
+				}
+			</nav>
+		</div>
+
+		<div class="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line pt-6 text-[0.9375rem] text-ink-subtle md:mt-12">
+			<span>&copy; {currentYear} {SITE_TITLE}</span>
+			{
+				languageLink && (
+					<a
+						class:list={[
+							"inline-flex min-h-11 items-center text-base font-medium text-ink transition-colors lg:min-h-0 lg:py-1",
+							closingUnderlineClass,
+						]}
+						{...languageLink}
+					>
+						{languageLabel}
+					</a>
+				)
+			}
+		</div>
+	</div>
+</footer>

@@ -13,6 +13,7 @@ export const en = {
     agencies: "Agencies",
     appRescue: "App rescue",
     atlas: "Build Atlas",
+    contact: "Contact",
     email: "Email",
     homeLabel: "Hanif Carroll home",
     primary: "Primary navigation",
@@ -30,6 +31,12 @@ export const en = {
     close: "Close",
     chapters: "Chapters",
     englishFallback: " (in English)",
+  },
+  footer: {
+    summary: "Websites, tools, and automations for small businesses.",
+    explore: "Explore",
+    services: "Services",
+    connect: "Connect",
   },
   atlas: {
     indexTitle: "Build Atlas | Hanif Carroll",
