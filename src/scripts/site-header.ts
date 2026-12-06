@@ -11,6 +11,11 @@ function mountHeader() {
   const toggle = siteHeader?.querySelector<HTMLButtonElement>(".hc-mobile-nav__toggle");
   const panel = siteHeader?.querySelector<HTMLElement>(".hc-mobile-nav__panel");
   const links = panel?.querySelectorAll<HTMLElement>(".hc-mobile-nav__links a");
+  const panelFooter = panel?.querySelector<HTMLElement>(".hc-mobile-nav__footer");
+  const panelItems = panelFooter
+    ? [...Array.from(links ?? []), panelFooter]
+    : Array.from(links ?? []);
+  const panelFocusable = panel?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
   const notesMenu = siteHeader?.querySelector<HTMLDetailsElement>("[data-notes-mobile-menu]");
   const notesSummary = notesMenu?.querySelector<HTMLElement>(":scope > summary");
   const notesPanel = notesMenu?.querySelector<HTMLElement>(":scope > .hc-notes-mobile-menu__panel");
@@ -116,13 +121,13 @@ function mountHeader() {
   };
 
   gsap.set(panel, { autoAlpha: 0, clipPath: "inset(0 0 100% 0)" });
-  gsap.set(links, { y: reduceMotion ? 0 : 28, autoAlpha: 0 });
+  gsap.set(panelItems, { y: reduceMotion ? 0 : 28, autoAlpha: 0 });
 
   const timeline = gsap.timeline({ paused: true, defaults: { ease: "power3.inOut" } });
   timeline
     .to(panel, { autoAlpha: 1, clipPath: "inset(0 0 0% 0)", duration: reduceMotion ? 0 : 0.55 })
     .to(
-      links,
+      panelItems,
       {
         y: 0,
         autoAlpha: 1,
@@ -162,7 +167,7 @@ function mountHeader() {
       if (reduceMotion) {
         timeline.pause(0);
         gsap.set(panel, { autoAlpha: 0, clipPath: "inset(0 0 100% 0)" });
-        gsap.set(links, { y: 0, autoAlpha: 0 });
+        gsap.set(panelItems, { y: 0, autoAlpha: 0 });
         finishClose();
       } else {
         timeline.reverse().eventCallback("onReverseComplete", finishClose);
@@ -355,7 +360,7 @@ function mountHeader() {
         return;
       }
       if (event.key !== "Tab") return;
-      const focusable = [toggle, ...Array.from(links)].filter(
+      const focusable = [toggle, ...Array.from(panelFocusable ?? links)].filter(
         (item) => !item.hasAttribute("disabled"),
       );
       const first = focusable[0];

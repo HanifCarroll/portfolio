@@ -4,6 +4,7 @@ import { BOOK_CALL_URL } from '../../consts';
 import { getPublicNotes } from '../../lib/notes';
 import AtlasNav from '../../components/atlas/AtlasNav.astro';
 import { englishPath, getDictionary, getLocale, localizedPath, pairedPaths } from '../../i18n';
+import { closingUnderlineClass } from '../../lib/ui';
 
 const locale = getLocale(Astro.currentLocale);
 const { nav, action } = getDictionary(locale);
@@ -59,7 +60,7 @@ const languageLabel = getDictionary(otherLocale).locale.label;
 			</a>
 		</nav>
 
-		<div class='hc-mobile-nav flex items-center gap-1 lg:hidden'>
+		<div class='hc-mobile-nav flex items-center gap-3 lg:hidden'>
 			{languageLink && !isNotes && !isAtlas && <HeaderLink {...languageLink}>{languageLabel}</HeaderLink>}
 			{isNotes && <details class='hc-notes-mobile-menu' data-notes-mobile-menu>
 				<summary aria-label={nav.contentsOpen}>
@@ -99,13 +100,13 @@ const languageLabel = getDictionary(otherLocale).locale.label;
 				<nav class='hc-mobile-nav__links' aria-label={nav.mobile}>
 				{
 					mobileNavLinks.map((link) => (
-						<a class:list={['hc-mobile-nav__link', link.href === '/blog/' && 'mt-4']} href={localizedPath(link.href, locale)} aria-current={isActiveLink(link.href) ? 'page' : undefined}>
-							{link.label}
+						<a class='hc-mobile-nav__link' href={localizedPath(link.href, locale)} aria-current={isActiveLink(link.href) ? 'page' : undefined}>
+							<span class='hc-mobile-nav__label'>{link.label}</span>
 						</a>
 					))
 				}
 				<a
-					class='hc-mobile-nav__link hc-mobile-nav__call-link'
+					class='hc-mobile-nav__call-link'
 					href={BOOK_CALL_URL}
 					target='_blank'
 					rel='noopener noreferrer'
@@ -117,9 +118,21 @@ const languageLabel = getDictionary(otherLocale).locale.label;
 						<path d='M3 13 13 3M6 3h7v7' />
 					</svg>
 				</a>
-				{languageLink && (isNotes || isAtlas) && <HeaderLink {...languageLink}>{languageLabel}</HeaderLink>}
 				</nav>
-				<p class='hc-mobile-nav__note'>{nav.job}.</p>
+				<div class='hc-mobile-nav__footer'>
+					<p class='hc-mobile-nav__note'>{nav.job}.</p>
+					{languageLink && (isNotes || isAtlas) && (
+						<a
+							class:list={[
+								'inline-flex min-h-11 items-center text-base font-medium text-ink transition-colors',
+								closingUnderlineClass,
+							]}
+							{...languageLink}
+						>
+							{languageLabel}
+						</a>
+					)}
+				</div>
 			</div>
 		</div>
 	</div>
