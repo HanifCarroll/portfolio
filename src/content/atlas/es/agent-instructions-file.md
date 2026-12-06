@@ -74,7 +74,7 @@ Y al lado, agregá un `CLAUDE.md` que lo apunte:
 
 ## Por qué inflar el archivo raíz empeora la precisión <!-- heading-id: why-bloating-the-root-file-hurts-accuracy -->
 
-Cada línea de `AGENTS.md` se carga en el prompt en cada turno, tanto si el agente está ajustando un margen CSS como escribiendo una migración. Cuando el archivo raíz supera unos cientos de líneas, notas viejas de depuración tapan los comandos reales, preferencias contradictorias se anulan entre sí y los modelos respetan peor cada regla puntual. Recortá notas viejas con regularidad, mové procedimientos específicos a skills y convertí las reglas repetibles en controles automáticos.
+Cada línea de `AGENTS.md` se carga en el prompt en cada turno, tanto si el agente está ajustando un margen CSS como escribiendo una migración. Cuando el archivo raíz supera unos cientos de líneas, las notas viejas de depuración ocultan los comandos reales, las reglas contradictorias entran en conflicto entre sí y los modelos respetan peor cada regla puntual. Recortá notas viejas con regularidad, mové procedimientos específicos a skills y convertí las reglas repetibles en controles automáticos.
 
 ## Qué sale mal cuando los agentes saltean esto <!-- heading-id: what-goes-wrong-when-coding-agents-skip-this -->
 

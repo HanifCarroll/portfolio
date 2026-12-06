@@ -16,7 +16,7 @@ Las pruebas unitarias comunes verifican solo los caminos que una persona o un ag
 - Los bugs vienen del orden de los eventos: reintentos duplicados, dos pedidos concurrentes o un webhook que llega antes de la redirección del navegador.
 - Romper una regla cuesta plata o confianza, como cobrarle dos veces a un cliente, otorgar créditos duplicados, exponer registros privados o perder un pedido.
 
-Los agentes trabajan bien con especificaciones formales. Una especificación es lo bastante corta para que una persona la lea en cinco minutos y, cuando falla un invariante, el verificador le da al agente un contraejemplo concreto para corregir. No hace falta modelar toda la app; alcanza con modelar un flujo riesgoso por vez.
+Las especificaciones formales se complementan bien con agentes de programación. Una especificación es lo bastante corta para que una persona la lea en cinco minutos y, cuando falla un invariante, el verificador imprime una traza de contraejemplo concreta para que el agente corrija el problema. No hace falta modelar toda la app; alcanza con modelar un flujo riesgoso por vez.
 
 ## Cómo se comparan los enfoques principales <!-- heading-id: how-the-main-approaches-compare -->
 
@@ -44,13 +44,15 @@ module payment_webhook {
   var charges: int
   var seenEvents: Set[str]
 
+  val EVENT_IDS = Set("evt_1", "evt_2")
+
   action init = all {
     status' = "pending",
     charges' = 0,
     seenEvents' = Set(),
   }
 
-  action handlePaidWebhook(eventId: str) = all {
+  action handlePaidWebhook(eventId: str): bool = all {
     not(seenEvents.contains(eventId)),
     status == "pending",
     status' = "paid",
@@ -58,18 +60,26 @@ module payment_webhook {
     seenEvents' = seenEvents.union(Set(eventId)),
   }
 
-  action ignoreDuplicate(eventId: str) = all {
+  action ignoreDuplicate(eventId: str): bool = all {
     seenEvents.contains(eventId),
     status' = status,
     charges' = charges,
     seenEvents' = seenEvents,
   }
 
+  action step = {
+    nondet eventId = EVENT_IDS.oneOf()
+    any {
+      handlePaidWebhook(eventId),
+      ignoreDuplicate(eventId),
+    }
+  }
+
   val noDoubleCharge = charges <= 1
 }
 ```
 
-Si sacás el control de `seenEvents` o permitís que `handlePaidWebhook` se ejecute cuando `status == "paid"`, el verificador genera una traza de dos pasos que muestra el cobro duplicado. Cuando el modelo pasa, la misma regla se traduce directo a una restricción única sobre `stripe_event_id` en la base de datos y a un `UPDATE ... WHERE status = 'pending'`.
+Con los dos controles activos, `noDoubleCharge` se cumple en cada camino alcanzable desde `step`. Si sacás `status == "pending"` y dependés solo de `seenEvents`, el verificador encuentra un contraejemplo de dos pasos donde `"evt_1"` y `"evt_2"` ejecutan `handlePaidWebhook` y llevan `charges` a `2`. A la inversa, en un flujo de recarga de créditos donde se permiten varios pagos y `status == "pending"` no bloquea pagos futuros, sacar `seenEvents` deja que un reintento de `"evt_1"` acredite saldo dos veces. Cuando el modelo pasa, esos dos controles se traducen directo a una restricción única sobre `stripe_event_id` en la base de datos y a un `UPDATE ... WHERE status = 'pending'`.
 
 ## Cuándo valen la pena y cuándo sobran <!-- heading-id: when-formal-specs-pay-off-vs-overkill -->
 

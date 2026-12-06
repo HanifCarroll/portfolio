@@ -8,7 +8,7 @@ summary: "Compará gestores de tareas para agentes de programación (planes en a
 
 Un gestor de tareas para agentes guarda el trabajo pendiente en issues estructurados que los agentes de programación pueden crear, tomar, actualizar y cerrar desde la línea de comandos o por MCP. Los buenos gestores registran qué tareas bloquean a cuáles, así que un agente que empieza una sesión nueva puede pedir la siguiente tarea desbloqueada en vez de leer una lista en Markdown de 400 líneas.
 
-Cuando una tarea dura varias sesiones o involucra varios agentes, el historial del chat es el lugar equivocado para guardarla. Las ventanas de contexto se compactan, las terminales se cierran y la sesión siguiente arranca de cero. Un gestor estructurado mantiene los criterios de aceptación, las dependencias y el estado actual fuera del prompt para retomar el trabajo sin volver a explicar todo el proyecto.
+Cuando una tarea dura varias sesiones o involucra varios agentes, el historial del chat es el lugar equivocado para guardarla. Las ventanas de contexto se compactan, las terminales se cierran y la sesión siguiente arranca sin contexto previo. Un gestor estructurado mantiene los criterios de aceptación, las dependencias y el estado actual fuera del prompt para retomar el trabajo sin volver a explicar todo el proyecto.
 
 ## Cuándo lo necesitás <!-- heading-id: when-you-need-it -->
 

@@ -74,7 +74,7 @@ Then add a matching `CLAUDE.md` right beside it:
 
 ## Why bloating the root file hurts accuracy
 
-Every line in `AGENTS.md` loads into the prompt on every turn, whether the agent is fixing a CSS margin or writing a migration. Once a root file grows past a few hundred lines, old debugging notes crowd out the real commands, contradictory preferences cancel each other out, and models follow individual instructions less reliably. Trim stale notes regularly, move task-specific playbooks into skills, and convert repeatable rules into automated checks.
+Every line in `AGENTS.md` loads into the prompt on every turn, whether the agent is fixing a CSS margin or writing a migration. Once a root file grows past a few hundred lines, old debugging notes bury the real commands, contradictory rules conflict with each other, and models follow individual instructions less reliably. Trim stale notes regularly, move task-specific playbooks into skills, and convert repeatable rules into automated checks.
 
 ## What goes wrong when coding agents skip this
 

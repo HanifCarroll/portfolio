@@ -8,7 +8,7 @@ summary: "Compare task trackers for coding agents (file-based plans, GitHub Issu
 
 An agent task tracker stores pending work as structured issues that coding agents can create, claim, update, and close from the command line or MCP. Good trackers record which tasks block which, so an agent starting a fresh session can ask for the next unblocked task instead of scanning a 400-line Markdown checklist.
 
-When a task spans several sessions or multiple agents, chat history is the wrong storage place. Context windows compact, terminals close, and the next session starts with a blank slate. A structured tracker holds acceptance criteria, dependencies, and current status outside the prompt so work resumes without re-explaining the whole project.
+When a task spans several sessions or multiple agents, chat history is the wrong storage place. Context windows compact, terminals close, and the next session starts with no prior context. A structured tracker holds acceptance criteria, dependencies, and current status outside the prompt so work resumes without re-explaining the whole project.
 
 ## When you need it
 

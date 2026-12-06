@@ -84,4 +84,4 @@ With this wrapper in place, callers receive a typed result instead of raw model 
 
 ## What to tell your agent
 
-> Use the [Vercel AI SDK] for all model calls behind a single `src/lib/ai.ts` wrapper. Read the model ID from one environment-backed config value so we can switch providers without touching route handlers. Use structured output with a [Zod](/atlas/schema-validation/) schema whenever the app expects data instead of prose, pass an `AbortSignal.timeout` on every call, and return explicit typed errors for timeouts, schema failures, and provider outages.
+> Use the [Vercel AI SDK] for all model calls behind a single `src/lib/ai.ts` wrapper. Read the model ID from one environment-backed config value so we can switch providers without touching route handlers. Use structured output with a [Zod](/atlas/schema-validation/) schema whenever the code needs structured data instead of prose, pass an `AbortSignal.timeout` on every call, and return explicit typed errors for timeouts, schema failures, and provider outages.

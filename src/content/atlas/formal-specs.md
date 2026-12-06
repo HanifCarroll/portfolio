@@ -16,7 +16,7 @@ Regular unit tests check only the paths a developer or agent thought to write do
 - Bugs come from event ordering: duplicate retries, two concurrent requests, or a webhook arriving before a browser redirect.
 - Breaking one rule costs real money or trust, such as charging a customer twice, granting duplicate credits, exposing private records, or losing an order.
 
-Agents pair well with formal specs. A spec is short enough for a human to read in five minutes, and when an invariant fails, the checker hands the agent a concrete counterexample trace to fix. You do not need to model the whole app; modeling a single risky workflow is enough.
+Formal specs work well alongside coding agents. A spec is short enough for a human to read in five minutes, and when an invariant fails, the checker outputs a concrete counterexample trace for the agent to fix. You do not need to model the whole app; modeling a single risky workflow is enough.
 
 ## How the main approaches compare
 
@@ -31,7 +31,7 @@ Agents pair well with formal specs. A spec is short enough for a human to read i
 
 - **Quint**: A specification language built on TLA+, with typed syntax, a REPL, a random simulator, and a model checker. Practical for modeling app flows alongside TypeScript or Python code.
 - **TLA+**: The established specification language and model checker for concurrent and distributed systems.
-- **Alloy**: A lightweight relational modeling tool that excels at checking data relationships and access-control rules.
+- **Alloy**: A lightweight relational modeling tool that works well for checking data relationships and access-control rules.
 - **LemmaScript**: Contracts for TypeScript written as comments (`requires`, `ensures`, `invariant`) and checked with Dafny, verifying actual functions underneath a high-level spec.
 
 ## Minimal workflow example
@@ -44,13 +44,15 @@ module payment_webhook {
   var charges: int
   var seenEvents: Set[str]
 
+  val EVENT_IDS = Set("evt_1", "evt_2")
+
   action init = all {
     status' = "pending",
     charges' = 0,
     seenEvents' = Set(),
   }
 
-  action handlePaidWebhook(eventId: str) = all {
+  action handlePaidWebhook(eventId: str): bool = all {
     not(seenEvents.contains(eventId)),
     status == "pending",
     status' = "paid",
@@ -58,18 +60,26 @@ module payment_webhook {
     seenEvents' = seenEvents.union(Set(eventId)),
   }
 
-  action ignoreDuplicate(eventId: str) = all {
+  action ignoreDuplicate(eventId: str): bool = all {
     seenEvents.contains(eventId),
     status' = status,
     charges' = charges,
     seenEvents' = seenEvents,
   }
 
+  action step = {
+    nondet eventId = EVENT_IDS.oneOf()
+    any {
+      handlePaidWebhook(eventId),
+      ignoreDuplicate(eventId),
+    }
+  }
+
   val noDoubleCharge = charges <= 1
 }
 ```
 
-If you remove the `seenEvents` guard or allow `handlePaidWebhook` to fire when `status == "paid"`, the checker produces a two-step trace showing the duplicate charge. Once the model passes, the same guard translates directly into a unique database constraint on `stripe_event_id` and a conditional `UPDATE ... WHERE status = 'pending'`.
+With both guards in place, `noDoubleCharge` holds across every reachable path from `step`. If you remove `status == "pending"` and rely only on `seenEvents`, the checker finds a two-step counterexample where `"evt_1"` and `"evt_2"` both run `handlePaidWebhook`, pushing `charges` to `2`. Conversely, in a multi-payment credit top-up flow where `status == "pending"` does not block later payments, removing `seenEvents` lets a retried `"evt_1"` add credits twice. Once the model passes, those two guards map directly to a unique database constraint on `stripe_event_id` and a conditional `UPDATE ... WHERE status = 'pending'`.
 
 ## When formal specs pay off vs. overkill
 

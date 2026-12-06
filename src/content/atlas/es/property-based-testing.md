@@ -8,7 +8,7 @@ summary: "Pruebas basadas en propiedades en TypeScript con fast-check (y Hypothe
 
 Una prueba unitaria común verifica un ejemplo elegido a mano: `sort([3, 1, 2])` devuelve `[1, 2, 3]`. Las pruebas basadas en propiedades definen un invariante que tiene que cumplirse con cualquier entrada válida, como «la salida está ordenada y contiene los mismos elementos que la entrada». La biblioteca genera cientos de entradas aleatorias para intentar romper esa regla. Cuando una entrada falla, la reduce de forma automática al contraejemplo más chico que reproduce el bug.
 
-En TypeScript, `fast-check` funciona dentro de Vitest o Jest sin necesidad de otro ejecutor de pruebas. En vez de adivinar casos borde como cadenas vacías, descuentos de cero centavos, caracteres Unicode o enteros gigantes, describís los generadores de entrada (`arbitraries`) y dejás que el ejecutor busque fallas en los límites.
+En TypeScript, `fast-check` funciona dentro de Vitest o Jest sin necesidad de otro ejecutor de pruebas. En vez de adivinar casos borde como cadenas vacías, descuentos de cero centavos, caracteres Unicode o enteros gigantes, describís los generadores de entrada (`arbitraries`) y el ejecutor genera entradas que rompen el invariante.
 
 ## Cuándo las necesitás <!-- heading-id: when-you-need-it -->
 
@@ -16,7 +16,7 @@ En TypeScript, `fast-check` funciona dentro de Vitest o Jest sin necesidad de ot
 - Siguen apareciendo bugs en casos borde que nadie anotó en un archivo de pruebas, como listas vacías, espacios al final, emojis, años bisiestos o redondeos con coma flotante.
 - Querés un contrato de comportamiento que siga sirviendo después de refactorizaciones o reescrituras con agentes.
 
-Esto importa todavía más con agentes de programación. Un agente escribe pruebas de ejemplo para los casos felices que ya tuvo en mente al escribir la función. Las pruebas de propiedades desafían la función con entradas que ni vos ni el agente imaginaron.
+Esto importa todavía más con agentes de programación. Un agente escribe pruebas de ejemplo para los casos habituales que ya estaban en el prompt. Las pruebas de propiedades pasan entradas generadas a la función, con casos que ni vos ni el agente escribieron a mano.
 
 ## Cómo se comparan los enfoques de prueba <!-- heading-id: how-testing-approaches-compare -->
 
@@ -35,7 +35,7 @@ Esto importa todavía más con agentes de programación. Un agente escribe prueb
 
 ## Ejemplo mínimo en TypeScript con fast-check <!-- heading-id: minimal-typescript-example-with-fast-check -->
 
-Acá tenés una prueba en Vitest con `fast-check` que verifica dos propiedades concretas: un descuento nunca baja de cero ni supera el subtotal original, y un codificador/decodificador de parámetros de URL devuelve el mismo objeto para cualquier texto de búsqueda:
+Acá tenés una prueba en Vitest con `fast-check` que verifica dos propiedades concretas: cualquier porcentaje de descuento mantiene el total entre `0` y el subtotal original, y un codificador/decodificador de parámetros de URL devuelve el mismo objeto para cualquier filtro:
 
 ```ts
 import { describe, expect, it } from "vitest";
@@ -84,7 +84,7 @@ describe("pricing and URL properties", () => {
 });
 ```
 
-Cuando `fast-check` encuentra una falla, imprime la semilla y el caso más chico que falla, por ejemplo `{ q: "&", page: 1 }`, para que puedas guardarlo como prueba de regresión permanente.
+Si `encodeFilters` hubiera concatenado `` `q=${filters.q}&page=${filters.page}` `` a mano en vez de usar `URLSearchParams`, esta prueba fallaría enseguida y `fast-check` reduciría el contraejemplo a `{ q: "&", page: 1 }`—la entrada más chica donde un `&` sin escapar vacía `q`—junto con una semilla que podés guardar como prueba de regresión fija.
 
 ## Buenas propiedades para apps web y con IA <!-- heading-id: good-properties-for-web-and-ai-apps -->
 

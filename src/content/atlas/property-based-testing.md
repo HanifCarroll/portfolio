@@ -8,7 +8,7 @@ summary: "Property-based testing in TypeScript with fast-check (and Hypothesis i
 
 A regular unit test checks one hand-picked example: `sort([3, 1, 2])` returns `[1, 2, 3]`. Property-based testing states an invariant that must hold for every valid input—such as "the output is sorted and contains the same items as the input." The testing library then generates hundreds of randomized inputs to try to break that rule. When an input fails, the library shrinks it automatically to the smallest counterexample that still reproduces the bug.
 
-In TypeScript, `fast-check` runs inside Vitest or Jest with zero separate test runner. Instead of guessing edge cases like empty strings, zero-cent discounts, Unicode characters, or huge integers, you describe the input generators (`arbitraries`) and let the runner hunt for boundary failures.
+In TypeScript, `fast-check` runs inside Vitest or Jest with zero separate test runner. Instead of guessing edge cases like empty strings, zero-cent discounts, Unicode characters, or huge integers, you describe the input generators (`arbitraries`), and the test runner generates inputs that break the invariant.
 
 ## When you need it
 
@@ -16,7 +16,7 @@ In TypeScript, `fast-check` runs inside Vitest or Jest with zero separate test r
 - Bugs keep showing up on edge cases nobody typed into a test file, such as empty arrays, trailing whitespace, emoji, leap-day dates, or floating-point rounding.
 - You want a behavioral contract that survives refactors and AI-assisted rewrites.
 
-This matters even more with coding agents. An agent writes example tests for the happy cases it already imagined when writing the function. Property tests challenge the function with inputs neither you nor the agent pictured.
+This matters even more with coding agents. An agent writes example tests for the standard cases already in the prompt. Property tests pass generated inputs to the function—cases neither you nor the agent typed into a test file.
 
 ## How testing approaches compare
 
@@ -35,7 +35,7 @@ This matters even more with coding agents. An agent writes example tests for the
 
 ## Minimal TypeScript example with fast-check
 
-Here is a Vitest + `fast-check` test checking two real-world properties: a coupon discount is idempotent (applying the same percentage cap logic twice never drops below zero or exceeds the subtotal), and a URL query encoder/decoder round-trips arbitrary filter objects:
+Here is a Vitest and `fast-check` test verifying two properties: any discount percentage keeps the discounted total between `0` and the original subtotal, and a URL query encoder and decoder round-trips arbitrary filter objects:
 
 ```ts
 import { describe, expect, it } from "vitest";
@@ -84,7 +84,7 @@ describe("pricing and URL properties", () => {
 });
 ```
 
-When `fast-check` finds a failure, it prints a seed and the smallest failing input—for example `{ q: "&", page: 1 }`—so you can paste that exact case into a permanent regression test.
+If `encodeFilters` had concatenated `` `q=${filters.q}&page=${filters.page}` `` by hand instead of using `URLSearchParams`, this round-trip test would fail immediately and `fast-check` would shrink the counterexample to `{ q: "&", page: 1 }`—the smallest input where an unescaped `&` truncates `q` to an empty string—along with a seed you can save as a permanent regression test.
 
 ## Good properties for web and AI apps
 
@@ -95,7 +95,7 @@ When `fast-check` finds a failure, it prints a seed and the smallest failing inp
 
 ## What goes wrong when coding agents skip this
 
-- **Tests that echo the bug**: An agent writes `expect(calcPrice(100, 10)).toBe(90)` using the exact assumptions it just coded, missing negative percentages, `0`, `NaN`, or cent-rounding drift.
+- **Tests that mirror the same flawed assumptions**: An agent writes `expect(calcPrice(100, 10)).toBe(90)` using the same sample values it had in mind when writing the function, missing negative percentages, `0`, `NaN`, or cent-rounding drift.
 - **Fragile string handling**: Agents test `"hello world"` and ship code that breaks on `&`, `%`, quotes, empty strings, or multi-byte characters in customer names.
 - **Hidden regressions during refactors**: When another session rewrites a module, hand-written example tests pass on two tidy fixtures while subtle edge cases silently break in production.
 

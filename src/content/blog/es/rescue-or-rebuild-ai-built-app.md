@@ -13,17 +13,17 @@ ctaVariant: appRescue
 
 Cuando una app hecha con Lovable, Bolt, Replit o Cursor se traba antes de lanzar, casi siempre escuchás dos respuestas extremas. La comunidad de la herramienta te dice que sigas probando prompts hasta que funcione, y una agencia te dice que tires todo y pagues tres meses para rehacerla desde cero.
 
-La mayoría de las veces, ninguno de los dos extremos conviene. Casi todas las apps creadas con IA ya tienen una interfaz que funciona, flujos validados y una base tecnológica utilizable. Los bloqueos reales suelen concentrarse en pocas capas: permisos en la base de datos, webhooks de pagos, lógica de servidor duplicada y despliegue.
+La mayoría de las veces, ninguno de los dos extremos conviene. Muchas apps creadas con IA ya tienen una interfaz que funciona, flujos validados y una base tecnológica utilizable. Los bloqueos reales suelen concentrarse en pocas capas: permisos en la base de datos, webhooks de pagos, lógica de servidor duplicada y despliegue.
 
 ## Tres caminos comparados <!-- heading-id: three-paths-compared -->
 
-| Opción | Plazo habitual | Costo habitual | Qué se conserva | Cuándo conviene |
+| Opción | Plazo habitual | Modelo de precio | Qué se conserva | Cuándo conviene |
 | --- | --- | --- | --- | --- |
-| **Sprint de rescate** | 5 días hábiles (después de una auditoría de 48 horas) | Auditoría de US$450 (se descuenta de un sprint de US$2.500 a alcance fijo) | Tu repositorio, interfaz, cuentas de hosting y flujos que ya funcionan | Apps con usuarios reales o fecha de lanzamiento donde los bloqueos están en permisos, pagos, datos o despliegue |
-| **Refactorización puntual** | 2–4 semanas | Presupuesto fijo de unos pocos miles de dólares o hitos por etapa | Tus pantallas, marca y funciones sanas mientras se reemplaza un subsistema roto | Productos donde una sola capa—como cobros, permisos o el esquema—necesita reescribirse bien |
-| **Rehacer desde cero** | 4–12+ semanas | De varios miles a decenas de miles de dólares, según el alcance | El aprendizaje del producto y el feedback de usuarios; código y base arrancan de nuevo | Modelos de datos irrecuperables, encierro severo de plataforma o prototipos tempranos sin usuarios reales |
+| **Sprint de rescate** | 5 días hábiles (después de una auditoría de 48 horas) | Auditoría de US$450 (se descuenta de un sprint de una semana de US$2.500 a alcance fijo) | Tu repositorio, interfaz, cuentas de hosting y flujos que ya funcionan | Apps con usuarios reales o fecha de lanzamiento donde los bloqueos están en permisos, pagos, datos o despliegue |
+| **Refactorización puntual** | 2–4 semanas | Presupuesto por hito semanal | Tus pantallas, marca y funciones sanas mientras se reemplaza un subsistema roto | Productos donde una sola capa—como cobros, permisos o el esquema—necesita reescribirse por completo |
+| **Rehacer desde cero** | 4–12+ semanas | Presupuesto de proyecto a medida | El aprendizaje del producto y el feedback de usuarios; código y base arrancan de nuevo | Modelos de datos irrecuperables, encierro severo de plataforma o prototipos tempranos sin usuarios reales |
 
-Un sprint de rescate no busca reescribir cada archivo para que parezca de manual. Su objetivo es cerrar huecos de seguridad, estabilizar pagos y datos, agregar pruebas automáticas en los flujos clave y dejarte un repositorio desde el cual vos o tus herramientas de IA puedan seguir publicando con seguridad.
+Un sprint de rescate no busca reescribir cada archivo por estilo. Su objetivo es cerrar huecos de seguridad, estabilizar pagos y datos, agregar pruebas automáticas en los flujos clave y dejarte un repositorio desde el cual vos o tus herramientas de IA puedan seguir publicando con seguridad.
 
 ## Señales claras de que conviene rescatar tu app <!-- heading-id: clear-signs-your-app-is-worth-rescuing -->
 
@@ -34,11 +34,11 @@ Arreglar el repositorio que ya tenés casi siempre es la mejor decisión cuando 
 - **La interfaz y los flujos principales ya funcionan.** Los clientes entienden las pantallas y el diseño refleja lo que querés lanzar.
 - **Las fallas están aisladas en capas de ingeniería de producción.** Webhooks rotos de Stripe, tablas abiertas en Supabase, claves expuestas, falta de entorno de pruebas y lógica duplicada se pueden corregir dentro del mismo repositorio sin descartar la interfaz.
 
-Construyo productos web y móviles en producción desde 2017—incluidos [Palabruno](/es/projects/palabruno/), [Genrupt](/es/projects/genrupt/), [Casamo](/es/projects/casamo/) y [BA Eventos](/es/projects/ba-eventos/)—y en la práctica la mayoría de las apps que llegan a este punto necesitan una estabilización enfocada, no empezar en blanco.
+Construyo productos web y móviles en producción desde 2017—incluidos [Palabruno](/es/projects/palabruno/), [Genrupt](/es/projects/genrupt/), [Casamo](/es/projects/casamo/) y [BA Eventos](/es/projects/ba-eventos/). Cuando un repositorio ya tiene pantallas que funcionan y un esquema razonable, corregir fallas aisladas de permisos, cobros o despliegue sobre ese código casi siempre es más rápido que rehacerlo desde cero.
 
 ## Señales claras de que una refactorización puntual supera a ambas <!-- heading-id: clear-signs-a-targeted-refactor-beats-both -->
 
-A veces la app tiene demasiado valor para descartarla, pero un subsistema está demasiado enredado para arreglarlo en cinco días. Algunos casos habituales:
+A veces la app tiene demasiado valor para descartarla, pero un subsistema tiene demasiado código duplicado o roto para arreglarlo en cinco días. Algunos casos habituales:
 
 - Una capa de facturación repartida en diez rutas que necesita un único módulo central para suscripciones y webhooks.
 - Una base de datos donde una entidad clave se guardó en una columna JSON sin estructura y necesita una tabla relacional propia con una migración única de datos.
@@ -46,12 +46,12 @@ A veces la app tiene demasiado valor para descartarla, pero un subsistema está 
 
 En esos casos, conservar el producto que ya funciona mientras reemplazás solo el subsistema roto evita el costo y la demora de rehacer todo, sin dejar la causa de fondo sin resolver.
 
-## Señales claras de que conviene rehacer desde cero <!-- heading-id: clear-signs-you-should-rebuild-instead -->
+## Cuándo recomiendo rehacer en vez de un sprint de rescate <!-- heading-id: when-i-recommend-rebuilding-instead-of-a-rescue-sprint -->
 
-Rechazo un sprint de rescate y recomiendo rehacer cuando el código actual genera más trabajo que empezar una versión nueva:
+Rehacer conviene más que un sprint de rescate cuando arreglar el código actual lleva más trabajo que escribir una primera versión enfocada:
 
-- **El modelo de datos no puede representar el negocio.** Cada cambio exige parches incómodos porque usuarios, equipos, permisos o transacciones se modelaron al revés desde el primer día, y no hay datos reales de clientes que valga la pena migrar.
-- **Es un prototipo enredado sin usuarios reales.** Si todavía nadie usa la app y el código generado mezcla experimentos a medio terminar en tres frameworks, escribir una primera versión chica y enfocada suele ser más rápido y más barato que limpiar código muerto.
+- **El modelo de datos no puede representar el negocio.** Cada cambio exige parches incómodos porque usuarios, equipos, permisos o transacciones se modelaron de forma inconsistente desde el inicio, y no hay datos reales de clientes que valga la pena migrar.
+- **Es un prototipo que no se puede lanzar y sin usuarios reales.** Si todavía nadie usa la app y el código generado mezcla experimentos a medio terminar en varios frameworks, escribir una primera versión chica y enfocada suele ser más rápido y más barato que limpiar código sin usar.
 - **El encierro de plataforma bloquea requisitos clave.** Algunos constructores cerrados impiden usar secretos solo en servidor, tareas en segundo plano, dominios propios o funciones móviles nativas. A veces migrar el repositorio a GitHub y hosting estándar lo resuelve en una semana; cuando la plataforma no exporta código utilizable, rehacer es el único camino.
 - **No existe separación entre interfaz, seguridad y lógica de negocio.** Si el navegador maneja precios, permisos y claves externas en cada pantalla sin una capa real de servidor, armar una primera versión chica con backend propio puede llevar menos tiempo que arreglarla pieza por pieza.
 
@@ -60,9 +60,9 @@ Rechazo un sprint de rescate y recomiendo rehacer cuando el código actual gener
 Podés reunir casi toda la información necesaria en 15 minutos antes de pagar un sprint o un desarrollo nuevo:
 
 1. **Propiedad del repositorio y las cuentas:** ¿Podés descargar el código completo a tu propio repositorio de GitHub y publicarlo sin depender del constructor original?
-2. **Estructura de la base de datos:** ¿Los registros principales están en tablas separadas con relaciones claras, o volcados en campos JSON genéricos?
+2. **Estructura de la base de datos:** ¿Los registros principales están en tablas separadas con relaciones claras, o guardados dentro de campos JSON sin estructura?
 3. **Prueba con segunda cuenta:** Si entrás con una cuenta nueva de prueba, ¿podés leer o editar registros de otra cuenta cambiando un ID en la URL o en la solicitud?
-4. **Alcance de cada cambio:** Cuando modificás una regla de precio o un estado, ¿editás un solo archivo compartido o tenés que buscar en seis componentes distintos?
+4. **Cuántos archivos toca un cambio chico:** Cuando modificás una regla de precio o un estado, ¿editás un solo archivo compartido o tenés que buscar en seis componentes distintos?
 5. **Urgencia de usuarios:** ¿Tenés clientes reales esperando arreglos esta semana, o todavía estás validando si alguien quiere usar el producto?
 
 Si sos dueño del código, las tablas principales tienen sentido y tenés usuarios esperando, rescatar el repositorio casi siempre gana en costo y velocidad.
