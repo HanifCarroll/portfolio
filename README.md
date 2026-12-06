@@ -48,7 +48,7 @@ Secrets stay out of Git and browser-exposed `PUBLIC_*` variables.
 
 ### Analytics & Verification Env Vars
 
-Set these in your hosting environment (and optionally local `.env`). The site uses cookieless PostHog analytics proxied through `/_m` (plus Cloudflare Web Analytics at the zone level).
+Set these in your hosting environment (and optionally local `.env`). The site uses PostHog analytics proxied through `/_m` with default-on masked session replay (`maskAllInputs: true`, passwords masked, no consent banner), plus Cloudflare Web Analytics at the zone level.
 
 - `PUBLIC_POSTHOG_KEY` – PostHog project token used by the browser SDK and server-side conversion functions
 - `CAL_WEBHOOK_SECRET` – Optional HMAC-SHA256 signing secret for `POST /api/cal-webhook` (`BOOKING_CREATED` → `cal_booking_created`)
