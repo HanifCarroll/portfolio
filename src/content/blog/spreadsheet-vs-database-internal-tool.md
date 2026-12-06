@@ -3,6 +3,7 @@ title: "Spreadsheet vs. database: When a growing business needs an internal tool
 seoTitle: "Spreadsheet vs. Database & Operations Software: When to Switch"
 description: "Decide when to keep a spreadsheet, move to operations software or a CRM, or build a custom internal tool—with concrete signs and a decision checklist."
 pubDate: "2026-07-28"
+updatedDate: "2026-12-06"
 tags:
   - spreadsheet vs database
   - internal tools
@@ -14,6 +15,16 @@ ctaVariant: general
 Keep the spreadsheet when one person or a small team can maintain it, the work fits one main list, and mistakes are easy to catch. Add controls when the main problems are inconsistent entries, unclear ownership, or accidental edits. Move the work into existing software, such as a CRM, inventory system, work-management platform, or field-service app, when several people need linked records, permissions, history, and different views of the same information. Build custom software only when the workflow is stable, specific, and costly enough that existing products keep forcing people into workarounds.
 
 Row count alone doesn't decide this. A large analysis sheet can remain a good spreadsheet, while a 200-row job tracker can fail if the real approval sits in chat, the current owner lives in someone's memory, and different roles should not see or change the same fields.
+
+## Quick comparison
+
+| Option | Typical monthly cost | Setup time | Best fit | Breaking point |
+| --- | --- | --- | --- | --- |
+| **Keep the spreadsheet** | $0–$20/user (already inside Google Workspace or Microsoft 365) | Hours to 2 days | 1–5 people managing one main list or analysis sheet | Approvals sit in chat, formulas break, or two people overwrite rows |
+| **Off-the-shelf CRM or ops software** | $15–$100/user (more with add-ons and seat tiers) | 1–3 weeks | Standard sales, inventory, scheduling, or ticketing workflows | Your team keeps exporting to side spreadsheets to handle real exceptions |
+| **Custom internal tool** | Low hosting cost ($0–$50/month) after a one-time build | 1–4 weeks for a focused v1 | Stable, business-specific workflows where each role needs a clear screen | The workflow is still changing weekly, or no one owns ongoing updates |
+
+For most small businesses, cost and timeline follow the same order. Tightening an existing spreadsheet costs almost nothing and takes an afternoon. Adopting off-the-shelf software is fast when your process matches how the tool works, though per-seat subscriptions add up as a team grows. A focused custom tool involves a fixed upfront build—projects start at $500, and larger multi-role operational apps are quoted at a fixed price before work starts—with low monthly hosting afterward.
 
 ## A database and an internal tool solve different problems
 

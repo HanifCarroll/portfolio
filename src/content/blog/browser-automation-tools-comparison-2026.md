@@ -16,16 +16,13 @@ The direct recommendation:
 - Use **agent-browser** for repeatable scripts that must run on their own in a separate browser.
 - Use **Playwriter** when an agent needs deeper control over the Chrome session you are already using.
 
-## Decision table
+## Benchmark and fit summary <!-- heading-id: decision-table -->
 
-| Decision                          | ChatGPT Chrome Extension                                             | Playwriter                                                                                              | agent-browser                                                                             |
-| --------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| **Time for the full task**        | 1.95s                                                                | 9.96s; 7.61s was waiting for Wikipedia to load                                                          | 3.49s; 2.37s was starting its browser and opening Wikipedia                               |
-| **Did it finish?**                | Yes                                                                  | Yes                                                                                                     | Yes                                                                                       |
-| **Signed-in sites**               | Uses your existing Chrome tabs and sign-ins                          | Uses your Chrome by default; it can also run in a separate or cloud browser                             | Uses a separate browser by default; reusing a Chrome profile or saved sign-in is optional |
-| **Scripts that run on their own** | Poor fit: built for conversation, not scripts that run by themselves | Good when a script needs detailed control over Chrome; requires an extension and a connection to Chrome | Best fit: designed for scripts, separate browsers, and running several steps together     |
-| **How the agent uses it**         | Directly inside ChatGPT or Codex                                     | By writing and running code that controls Chrome                                                        | By sending browser commands from a script or terminal                                     |
-| **What it reads and captures**    | Page text and controls, plus a screenshot                            | Page text and controls, plus a screenshot that includes the Playwriter toolbar                          | Page text and controls, plus a screenshot; it can also add numbered labels                |
+| Tool | Measured run time (Wikipedia task) | Auth and signed-in support | Repeatability | Best use case |
+| --- | --- | --- | --- | --- |
+| **ChatGPT Chrome Extension** | **1.95s** (completed; fastest overall) | Uses your existing Chrome tabs and active sign-ins | Low: built for interactive chats inside ChatGPT or Codex, not unattended scripts | One-off interactive tasks on sites where you are already signed in |
+| **Playwriter** | **9.96s** (completed; 7.61s spent waiting for Wikipedia to load) | Uses your Chrome by default; also supports a separate or cloud browser | Medium: runs Playwright code against Chrome, though it needs the extension connected | Scripts that need fine-grained Playwright control inside an existing Chrome session |
+| **Vercel agent-browser** | **3.49s** (completed; 2.37s starting browser and opening Wikipedia) | Uses a separate clean browser by default; optional Chrome profile or saved sign-in | High: built for CLI scripts, isolated browsers, and multi-step unattended runs | Repeatable automation, CI checks, and multi-step scripts running on their own |
 
 The tools measured time differently. Chrome and Playwriter timed their own actions, while I timed agent-browser from the command line. Playwriter spent most of its run waiting for Wikipedia to load. agent-browser spent most of its run starting its browser and opening the page.
 

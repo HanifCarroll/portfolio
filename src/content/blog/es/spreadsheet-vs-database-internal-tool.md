@@ -3,6 +3,7 @@ title: "Planilla o base de datos: cuándo un negocio en crecimiento necesita una
 seoTitle: "Planilla o base de datos y software operativo: cuándo cambiar"
 description: "Decidí cuándo conviene seguir con una planilla, pasar a software operativo o un CRM, o desarrollar una herramienta interna a medida, con señales concretas."
 pubDate: "2026-07-28"
+updatedDate: "2026-12-06"
 tags:
   - spreadsheet vs database
   - internal tools
@@ -14,6 +15,16 @@ ctaVariant: general
 Seguí con la planilla si una persona o un equipo chico puede mantenerla, el trabajo se puede organizar en una lista principal y los errores son fáciles de detectar. Agregá controles si los problemas principales son los datos cargados de forma inconsistente, la falta de responsables claros o los cambios por accidente. Pasá el trabajo a un programa que ya exista, como un CRM, un sistema de stock, una plataforma de gestión del trabajo o una aplicación para gestionar trabajos en terreno, cuando varias personas necesiten registros vinculados, permisos, historial y distintas vistas de los mismos datos. Desarrollá software a medida solo cuando el flujo sea lo bastante estable, específico y costoso como para que los productos que ya existen obliguen al equipo a trabajar de otra manera para compensar sus limitaciones.
 
 La cantidad de filas no basta para decidir. Una planilla grande puede seguir sirviendo para hacer análisis, mientras que una planilla de 200 filas para seguir trabajos puede fallar si la aprobación real está en un chat, solo alguien se acuerda de quién está a cargo y no todos los roles deberían ver o cambiar los mismos campos.
+
+## Comparación rápida <!-- heading-id: quick-comparison -->
+
+| Opción | Costo mensual habitual | Tiempo de puesta en marcha | Mejor uso | Punto de quiebre |
+| --- | --- | --- | --- | --- |
+| **Seguir con la planilla** | US$0–US$20/usuario (ya incluido en Google Workspace o Microsoft 365) | Horas a 2 días | 1–5 personas trabajando sobre una lista principal o una hoja de análisis | Las aprobaciones quedan en chats, se rompen fórmulas o dos personas pisan filas |
+| **CRM o software operativo existente** | US$15–US$100/usuario (más complementos y planes por asiento) | 1–3 semanas | Flujos estándar de ventas, stock, agenda o soporte | El equipo termina exportando a planillas paralelas para manejar excepciones reales |
+| **Herramienta interna a medida** | Hosting bajo (US$0–US$50/mes) después de un desarrollo inicial | 1–4 semanas para una primera versión enfocada | Flujos estables y propios del negocio donde cada rol necesita una pantalla clara | El flujo cambia todas las semanas o nadie queda a cargo de los ajustes |
+
+Para la mayoría de las pymes, el costo y el plazo siguen el mismo orden. Ordenar una planilla que ya usás casi no cuesta plata y lleva una tarde. Adoptar un programa existente es rápido cuando tu proceso coincide con cómo trabaja esa herramienta, aunque los abonos por usuario crecen con el equipo. Una herramienta a medida tiene un desarrollo inicial a precio fijo—los proyectos arrancan en US$500, y las apps operativas más grandes con varios roles se cotizan a precio fijo antes de empezar—con un gasto mensual bajo de hosting después.
 
 ## Una base de datos y una herramienta interna resuelven problemas distintos <!-- heading-id: a-database-and-an-internal-tool-solve-different-problems -->
 

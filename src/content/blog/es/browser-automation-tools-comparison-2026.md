@@ -16,16 +16,13 @@ Mi recomendación:
 - Usá **agent-browser** para scripts que tenés que ejecutar más de una vez y que tienen que correr solos en otro navegador.
 - Usá **Playwriter** cuando un agente necesita controlar con más detalle la sesión de Chrome que ya estás usando.
 
-## Tabla para elegir una herramienta <!-- heading-id: decision-table -->
+## Resumen de tiempos y mejor uso <!-- heading-id: decision-table -->
 
-| Criterio | ChatGPT Chrome Extension | Playwriter | agent-browser |
-| --- | --- | --- | --- |
-| **Tiempo para la tarea completa** | 1,95 s | 9,96 s, de los cuales 7,61 s fueron de espera mientras cargaba Wikipedia | 3,49 s, de los cuales 2,37 s fueron para iniciar el navegador y abrir Wikipedia |
-| **¿Terminó la tarea?** | Sí | Sí | Sí |
-| **Sitios donde ya iniciaste sesión** | Usa las pestañas y sesiones que ya tenés abiertas en Chrome | Usa tu Chrome de manera predeterminada. También puede usar otro navegador o uno en la nube | Usa otro navegador de manera predeterminada. Podés reutilizar un perfil de Chrome o una sesión guardada |
-| **Scripts que se ejecutan solos** | Poco adecuado: está hecho para conversaciones, no para scripts que corren solos | Sirve cuando un script necesita controlar Chrome con detalle. Requiere una extensión y una conexión con Chrome | La opción más adecuada: está hecho para ejecutar scripts, usar otros navegadores y correr varios pasos juntos |
-| **Cómo lo usa el agente** | Directamente en ChatGPT o Codex | Escribe y ejecuta código que controla Chrome | Envía comandos al navegador desde un script o una terminal |
-| **Qué lee y qué captura** | El texto y los controles de la página, más una captura | El texto y los controles de la página, más una captura que incluye la barra de Playwriter | El texto y los controles de la página, más una captura. También puede agregar etiquetas numeradas |
+| Herramienta | Tiempo medido (tarea en Wikipedia) | Soporte para sesiones iniciadas | Repetibilidad | Mejor uso |
+| --- | --- | --- | --- | --- |
+| **ChatGPT Chrome Extension** | **1,95 s** (completó la tarea; la más rápida) | Usa las pestañas y sesiones que ya tenés abiertas en Chrome | Baja: está hecha para conversaciones en ChatGPT o Codex, no para scripts solos | Tareas puntuales en conversación sobre sitios donde ya iniciaste sesión |
+| **Playwriter** | **9,96 s** (completó la tarea; 7,61 s esperando a que cargara Wikipedia) | Usa tu Chrome por defecto; también admite otro navegador o uno en la nube | Media: ejecuta código Playwright sobre Chrome, pero requiere la extensión conectada | Scripts que necesitan control detallado con Playwright dentro de tu Chrome |
+| **Vercel agent-browser** | **3,49 s** (completó la tarea; 2,37 s iniciando el navegador y abriendo Wikipedia) | Abre un navegador separado por defecto; reutilizar un perfil o sesión es opcional | Alta: pensada para CLI, navegadores aislados y ejecuciones automáticas de varios pasos | Automatizaciones repetibles, chequeos de CI y scripts que corren solos |
 
 Los tiempos se midieron de distintas maneras. Chrome y Playwriter midieron cuánto tardaron sus propias acciones. Yo medí agent-browser desde la terminal. En Playwriter, la mayor parte del tiempo correspondió a la espera mientras cargaba Wikipedia. En agent-browser, la mayor parte del tiempo correspondió al inicio del navegador y la apertura de la página.
 
