@@ -1,7 +1,7 @@
 ---
 title: "LLM SDK"
 section: ai
-summary: "One API for calling different AI models, with tool calling and structured output built in."
+summary: "Compare LLM SDKs (Vercel AI SDK, OpenAI, Anthropic, and Google): one API for streaming, tool calling, structured JSON output, and agent loops."
 ---
 
 ## What it is

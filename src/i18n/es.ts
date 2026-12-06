@@ -132,6 +132,7 @@ export const es = {
     emailMe: "Escribime",
     emailProblem: "Contame qué problema tenés",
     seeProjects: "Ver proyectos",
+    seeAppRescue: "Ver rescate de aplicaciones",
   },
   closing: {
     title: "¿Necesitás un sitio web, una herramienta o una automatización para tu negocio?",
@@ -146,6 +147,9 @@ export const es = {
     systemsBody:
       "Trabajo con negocios chicos desde la primera charla hasta que el equipo puede usar el software que desarrollé o configuré. Tengo disponibilidad para proyectos nuevos.",
     caseTitle: "¿Necesitás algo parecido para tu negocio?",
+    appRescueTitle: "¿Estás desarrollando una aplicación con IA y te trabaste antes de lanzarla?",
+    appRescueBody:
+      "Cuando cada cambio rompe otra pantalla o el inicio de sesión, los pagos y los datos todavía no están listos para producción, corrijo la causa de raíz con precio fijo y sin rehacer todo desde cero.",
   },
   price: "El precio mínimo de un proyecto es de USD 500. Te doy un precio fijo antes de empezar.",
   date: { lastUpdated: "Última actualización" },

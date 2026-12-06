@@ -1,7 +1,7 @@
 ---
 title: "Formal specs and verification"
 section: tests
-summary: "Writes down how a flow must behave, then has a checker search every path for a broken rule."
+summary: "Use formal specifications and model checkers (TLA+, Alloy, Quint) to test every state transition and catch race conditions or billing bugs before shipping."
 ---
 
 ## What it is

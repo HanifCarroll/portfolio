@@ -1,7 +1,7 @@
 ---
 title: "SDK para LLM"
 section: ai
-summary: "Una sola API para llamar a distintos modelos de IA, con tool calling y salida estructurada incluidos."
+summary: "Compará SDKs para LLM (Vercel AI SDK, OpenAI, Anthropic y Google): una sola API para streaming, llamadas a herramientas, JSON estructurado y loops de agentes."
 ---
 
 ## Qué es <!-- heading-id: what-it-is -->

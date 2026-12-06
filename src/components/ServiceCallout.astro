@@ -3,8 +3,8 @@ import { BOOK_CALL_URL } from '../consts';
 import { getDictionary, getLocale, localizedPath } from '../i18n';
 import { closingActionsClass, closingBodyClass, closingButtonClass, closingClass, closingLinkClass, closingTitleClass, shellClass } from '../lib/ui';
 
-type Variant = 'general' | 'systemsBuild';
-type Context = 'blog' | 'case-study';
+type Variant = 'general' | 'systemsBuild' | 'appRescue';
+type Context = 'blog' | 'case-study' | 'atlas';
 
 interface Props {
 	variant?: Variant;
@@ -18,11 +18,24 @@ const { variant = 'general', context = 'blog', location, class: className = '' }
 const locale = getLocale(Astro.currentLocale);
 const { closing, service, action } = getDictionary(locale);
 const isCaseStudy = context === 'case-study';
-const offer = variant === 'systemsBuild'
-	? { title: service.systemsTitle, body: service.systemsBody }
+const isAppRescue = variant === 'appRescue';
+const offer = isAppRescue
+	? { title: service.appRescueTitle, body: service.appRescueBody }
+	: variant === 'systemsBuild'
+		? { title: service.systemsTitle, body: service.systemsBody }
+		: isCaseStudy
+			? { title: service.caseTitle, body: service.systemsBody }
+			: { title: closing.title, body: service.general };
+const primary = isAppRescue
+	? { href: localizedPath('/app-rescue/', locale), label: action.seeAppRescue, event: 'service_page_clicked', external: false }
 	: isCaseStudy
-		? { title: service.caseTitle, body: service.systemsBody }
-		: { title: closing.title, body: service.general };
+		? { href: localizedPath('/contact/', locale), label: action.emailProblem, event: 'contact_page_clicked', external: false }
+		: { href: BOOK_CALL_URL, label: action.bookCall, event: 'book_call_clicked', external: true };
+const secondary = isAppRescue
+	? { href: localizedPath('/contact/', locale), label: action.emailProblem, event: 'contact_page_clicked', external: false }
+	: isCaseStudy
+		? { href: BOOK_CALL_URL, label: action.bookCall, event: 'book_call_clicked', external: true }
+		: { href: localizedPath('/projects/', locale), label: action.seeProjects, event: 'service_page_clicked', external: false };
 ---
 
 <section class:list={[closingClass, className]} data-section='closing-cta' aria-labelledby='service-callout-title' data-motion-group>
@@ -32,23 +45,23 @@ const offer = variant === 'systemsBuild'
 		<div class={closingActionsClass}>
 			<a
 				class={closingButtonClass}
-				href={isCaseStudy ? localizedPath('/contact/', locale) : BOOK_CALL_URL}
-				target={isCaseStudy ? undefined : '_blank'}
-				rel={isCaseStudy ? undefined : 'noopener noreferrer'}
-				data-track-event={isCaseStudy ? 'contact_page_clicked' : 'book_call_clicked'}
+				href={primary.href}
+				target={primary.external ? '_blank' : undefined}
+				rel={primary.external ? 'noopener noreferrer' : undefined}
+				data-track-event={primary.event}
 				data-track-location={`${location}_primary`}
 			>
-				{isCaseStudy ? action.emailProblem : action.bookCall}
+				{primary.label}
 			</a>
 			<a
 				class={closingLinkClass}
-				href={isCaseStudy ? BOOK_CALL_URL : localizedPath('/projects/', locale)}
-				target={isCaseStudy ? '_blank' : undefined}
-				rel={isCaseStudy ? 'noopener noreferrer' : undefined}
-				data-track-event={isCaseStudy ? 'book_call_clicked' : 'service_page_clicked'}
+				href={secondary.href}
+				target={secondary.external ? '_blank' : undefined}
+				rel={secondary.external ? 'noopener noreferrer' : undefined}
+				data-track-event={secondary.event}
 				data-track-location={`${location}_secondary`}
 			>
-				{isCaseStudy ? action.bookCall : action.seeProjects}
+				{secondary.label}
 			</a>
 		</div>
 	</div>

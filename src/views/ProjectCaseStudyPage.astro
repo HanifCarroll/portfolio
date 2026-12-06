@@ -28,15 +28,25 @@ const testimonialsBySlug: Record<string, (typeof testimonials)[number] | undefin
 };
 const testimonial = testimonialsBySlug[project.slug];
 const clientTestimonial = testimonial && (locale === 'es' ? testimonial.es : testimonial);
+const appRescueSlugs = [
+	'codex-telegram-bridge',
+	'genrupt',
+	'palabruno',
+	'casamo',
+	'ba-eventos',
+];
 const developerToolSlugs = [
 	'acquire',
 	'agent-recall',
 	'apartment-finder',
-	'codex-telegram-bridge',
 	'job-application-assistant',
 	'linkedin-tools',
 ];
-const caseStudyVariant = developerToolSlugs.includes(project.slug) ? 'systemsBuild' : 'general';
+const caseStudyVariant = appRescueSlugs.includes(project.slug)
+	? 'appRescue'
+	: developerToolSlugs.includes(project.slug)
+		? 'systemsBuild'
+		: 'general';
 const { Content } = await render(caseStudy);
 const heroImage = getProjectImage(project, 'hero');
 const heroWidths = [640, 960, 1280, 1600, 2000].filter((width) => width < heroImage.width);
