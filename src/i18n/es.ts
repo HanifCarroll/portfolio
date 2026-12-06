@@ -10,6 +10,7 @@ export const es = {
     work: "Cómo trabajo",
     blog: "Blog",
     guide: "Guía de herramientas",
+    siteCheck: "Revisión de sitio",
     notes: "Notas",
     agencies: "Agencias",
     appRescue: "Rescate de apps",
@@ -42,8 +43,10 @@ export const es = {
   atlas: {
     indexTitle: "Build Atlas | Componentes de software | Hanif Carroll",
     entryTitleSuffix: "Build Atlas en español",
-    description: "Un vocabulario de los componentes que necesita un proyecto de software, desde el producto y el código hasta los agentes que lo desarrollan. Qué es cada componente, cuándo lo necesitás, cuáles son las opciones populares y qué pedirle a tu agente.",
-    intro: "En el diseño de sistemas usamos palabras en común, como base de datos, cola y caché. Para desarrollar con IA necesitamos un vocabulario así para todo lo demás, para que puedas nombrar lo que necesitás y pedirle a un agente que lo desarrolle. En cada entrada te cuento qué es el componente, cuándo lo necesitás, cuáles son las opciones populares y qué pedirle a tu agente.",
+    description:
+      "Un vocabulario de los componentes que necesita un proyecto de software, desde el producto y el código hasta los agentes que lo desarrollan. Qué es cada componente, cuándo lo necesitás, cuáles son las opciones populares y qué pedirle a tu agente.",
+    intro:
+      "En el diseño de sistemas usamos palabras en común, como base de datos, cola y caché. Para desarrollar con IA necesitamos un vocabulario así para todo lo demás, para que puedas nombrar lo que necesitás y pedirle a un agente que lo desarrolle. En cada entrada te cuento qué es el componente, cuándo lo necesitás, cuáles son las opciones populares y qué pedirle a tu agente.",
     problems: "¿Qué querés hacer?",
     searchLabel: "Buscar componentes y herramientas",
     searchPlaceholder: "Buscá componentes o herramientas…",
@@ -60,7 +63,8 @@ export const es = {
     updated: "Actualizado",
     read: "min de lectura",
     author: "Sobre el autor",
-    authorBio: "Hanif es ingeniero de software independiente y tiene más de 9 años de experiencia. Arma sitios web, herramientas y automatizaciones para negocios chicos.",
+    authorBio:
+      "Hanif es ingeniero de software independiente y tiene más de 9 años de experiencia. Arma sitios web, herramientas y automatizaciones para negocios chicos.",
   },
   projectArchive: {
     description:
@@ -122,8 +126,7 @@ export const es = {
   },
   seo: {
     defaultImage: "/img/social-card-small-businesses-2026-es.jpg",
-    defaultImageAlt:
-      "Retrato de Hanif Carroll junto al texto Ingeniero de software independiente.",
+    defaultImageAlt: "Retrato de Hanif Carroll junto al texto Ingeniero de software independiente.",
     previewImage: "Imagen de vista previa",
   },
   action: {
@@ -181,8 +184,10 @@ export const es = {
     },
     successHeading: "Mensaje enviado",
     successBody: "Gracias. Recibí tu mensaje y te voy a responder por correo.",
-    verificationNoScript: "Para usar este formulario, activá JavaScript. También podés escribirme por correo.",
-    verificationFailure: "La verificación de seguridad no se completó. Probá de nuevo o escribime por correo.",
+    verificationNoScript:
+      "Para usar este formulario, activá JavaScript. También podés escribirme por correo.",
+    verificationFailure:
+      "La verificación de seguridad no se completó. Probá de nuevo o escribime por correo.",
     failure: `No se pudo enviar tu mensaje. Intentá de nuevo o escribime a ${EMAIL}.`,
     invalidHeading: "Revisá el formulario",
     failedHeading: "No se pudo enviar tu mensaje",
