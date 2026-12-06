@@ -36,7 +36,7 @@ Formal specs work well alongside coding agents. A spec is short enough for a hum
 
 ## Minimal workflow example
 
-Below is a small Quint spec for a payment webhook handler. Without tracking processed event IDs, a retried Stripe webhook can debit or grant credits twice. The invariant `noDoubleCharge` catches that bug immediately:
+Below is a small Quint spec for a payment webhook handler. The invariant `noDoubleCharge` catches any transition path where a payment webhook charges the same order twice:
 
 ```text
 module payment_webhook {

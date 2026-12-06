@@ -50,7 +50,7 @@ Ese registro de cinco líneas evita que la sesión siguiente tenga que leer todo
 
 ## Qué sale mal cuando los agentes saltean esto <!-- heading-id: what-goes-wrong-when-coding-agents-skip-this -->
 
-- **Pendientes perdidos tras la compactación**: un agente detecta un bug secundario mientras resuelve una función, lo menciona en el chat y nunca crea un issue. Cuando termina la sesión, nadie lo arregla hasta que lo reporta un usuario.
+- **Pendientes perdidos tras la compactación**: un agente encuentra un bug secundario mientras resuelve una función, lo informa en el chat y nunca crea un issue. Cuando termina la sesión, nadie lo arregla hasta que lo reporta un usuario.
 - **Agentes en paralelo pisándose el trabajo**: dos sesiones leen el mismo prompt ambiguo o un `TODO.md` viejo, las dos editan el mismo handler de ruta y una pisa el arreglo de la otra.
 - **Tareas marcadas como terminadas antes de tiempo**: sin criterios de aceptación ni una línea de verificación en el ticket, un agente frena apenas termina de editar código sin correr pruebas, migraciones ni el build.
 - **Listas viejas que confunden a sesiones futuras**: una casilla sin marcar en `TODO.md` parece pendiente aunque alguien la publicó la semana pasada, y hace que un agente reescriba código que ya funcionaba.

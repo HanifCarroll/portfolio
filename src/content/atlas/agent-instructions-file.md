@@ -78,7 +78,7 @@ Every line in `AGENTS.md` loads into the prompt on every turn, whether the agent
 
 ## What goes wrong when coding agents skip this
 
-- **Wrong package manager and test commands**: The agent guesses `npm run test` in a Bun or pnpm repo, installs conflicting lockfiles, or skips type-checking because it did not run the real build script.
+- **Wrong package manager and test commands**: The agent runs `npm run test` in a Bun or pnpm repo, installs conflicting lockfiles, or skips type-checking because it did not run the real build script.
 - **Duplicate helpers and inconsistent patterns**: Without a short repo map, each session invents a new date formatter, auth wrapper, or fetch helper instead of reusing the existing module.
 - **Edits to generated or mirror folders**: Agents edit build artifacts, generated types, or install-only directories that get overwritten on the next deploy.
 

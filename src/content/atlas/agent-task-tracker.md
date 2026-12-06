@@ -50,7 +50,7 @@ That five-line record saves the next session from reading every changed file jus
 
 ## What goes wrong when coding agents skip this
 
-- **Dropped follow-ups after compaction**: An agent notices a secondary bug while fixing a feature, mentions it in chat, and never files an issue. After the session ends, nobody fixes it until a user reports it.
+- **Dropped follow-ups after compaction**: An agent finds a secondary bug while fixing a feature, reports it in chat, and never files an issue. After the session ends, nobody fixes it until a user reports it.
 - **Parallel agents colliding on the same work**: Two sessions read the same vague prompt or outdated `TODO.md`, both edit the same route handler, and one overwrites the other's fix.
 - **Premature "done" claims**: Without explicit acceptance criteria and a verification line on the ticket, an agent stops right after editing code without running tests, migrations, or build checks.
 - **Stale checklists misleading future sessions**: An unchecked box in `TODO.md` looks unfinished even though someone shipped it last week, causing an agent to rewrite working code.

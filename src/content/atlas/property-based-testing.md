@@ -84,7 +84,7 @@ describe("pricing and URL properties", () => {
 });
 ```
 
-If `encodeFilters` had concatenated `` `q=${filters.q}&page=${filters.page}` `` by hand instead of using `URLSearchParams`, this round-trip test would fail immediately and `fast-check` would shrink the counterexample to `{ q: "&", page: 1 }`—the smallest input where an unescaped `&` truncates `q` to an empty string—along with a seed you can save as a permanent regression test.
+If `encodeFilters` had concatenated `` `q=${filters.q}&page=${filters.page}` `` by hand instead of using `URLSearchParams`, this round-trip test would fail immediately and `fast-check` would shrink the failure to a minimal counterexample such as `{ q: "&", page: 1 }` or `{ q: "+", page: 1 }`, along with a seed you can save as a permanent regression test.
 
 ## Good properties for web and AI apps
 
@@ -95,7 +95,7 @@ If `encodeFilters` had concatenated `` `q=${filters.q}&page=${filters.page}` `` 
 
 ## What goes wrong when coding agents skip this
 
-- **Tests that mirror the same flawed assumptions**: An agent writes `expect(calcPrice(100, 10)).toBe(90)` using the same sample values it had in mind when writing the function, missing negative percentages, `0`, `NaN`, or cent-rounding drift.
+- **Tests that mirror the same flawed assumptions**: An agent writes `expect(calcPrice(100, 10)).toBe(90)` using the same values the implementation was written against, missing negative percentages, `0`, `NaN`, or cent-rounding drift.
 - **Fragile string handling**: Agents test `"hello world"` and ship code that breaks on `&`, `%`, quotes, empty strings, or multi-byte characters in customer names.
 - **Hidden regressions during refactors**: When another session rewrites a module, hand-written example tests pass on two tidy fixtures while subtle edge cases silently break in production.
 

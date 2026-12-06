@@ -84,7 +84,7 @@ describe("pricing and URL properties", () => {
 });
 ```
 
-Si `encodeFilters` hubiera concatenado `` `q=${filters.q}&page=${filters.page}` `` a mano en vez de usar `URLSearchParams`, esta prueba fallaría enseguida y `fast-check` reduciría el contraejemplo a `{ q: "&", page: 1 }`—la entrada más chica donde un `&` sin escapar vacía `q`—junto con una semilla que podés guardar como prueba de regresión fija.
+Si `encodeFilters` hubiera concatenado `` `q=${filters.q}&page=${filters.page}` `` a mano en vez de usar `URLSearchParams`, esta prueba fallaría enseguida y `fast-check` reduciría la falla a un contraejemplo mínimo como `{ q: "&", page: 1 }` o `{ q: "+", page: 1 }`, junto con una semilla que podés guardar como prueba de regresión fija.
 
 ## Buenas propiedades para apps web y con IA <!-- heading-id: good-properties-for-web-and-ai-apps -->
 
@@ -95,7 +95,7 @@ Si `encodeFilters` hubiera concatenado `` `q=${filters.q}&page=${filters.page}` 
 
 ## Qué sale mal cuando los agentes saltean esto <!-- heading-id: what-goes-wrong-when-coding-agents-skip-this -->
 
-- **Pruebas que repiten el bug**: un agente escribe `expect(calcPrice(100, 10)).toBe(90)` con los mismos supuestos que acaba de programar, sin probar porcentajes negativos, `0`, `NaN` ni redondeos en centavos.
+- **Pruebas que repiten los mismos supuestos erróneos**: un agente escribe `expect(calcPrice(100, 10)).toBe(90)` con los mismos valores para los que escribió la implementación, sin probar porcentajes negativos, `0`, `NaN` ni redondeos en centavos.
 - **Manejo frágil de texto**: los agentes prueban `"hello world"` y publican código que se rompe con `&`, `%`, comillas, cadenas vacías o caracteres multibyte en nombres de clientes.
 - **Regresiones ocultas al refactorizar**: cuando otra sesión reescribe un módulo, dos ejemplos prolijos siguen pasando mientras casos reales fallan en producción.
 

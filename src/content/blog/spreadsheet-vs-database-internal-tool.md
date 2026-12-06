@@ -24,7 +24,7 @@ Row count alone doesn't decide this. A large analysis sheet can remain a good sp
 | **Off-the-shelf CRM or ops software** | $15–$100/user (more with add-ons and seat tiers) | 1–3 weeks | Standard sales, inventory, scheduling, or ticketing workflows | Your team keeps exporting to side spreadsheets to handle real exceptions |
 | **Custom internal tool** | Low hosting cost ($0–$50/month) after a one-time build | 1–4 weeks for a focused v1 | Stable, business-specific workflows where each role needs a clear screen | The workflow is still changing weekly, or no one owns ongoing updates |
 
-For most small businesses, cost and timeline follow the same ladder. Tightening an existing spreadsheet costs almost nothing and takes an afternoon. Adopting off-the-shelf software is fast when your process matches how the tool works, though per-seat subscriptions add up as a team grows. A focused custom tool usually involves a fixed upfront build—small single-workflow tools start around $500, while multi-role operational apps run a few thousand dollars—and then low monthly hosting afterward.
+For most small businesses, cost and timeline follow the same order. Tightening an existing spreadsheet costs almost nothing and takes an afternoon. Adopting off-the-shelf software is fast when your process matches how the tool works, though per-seat subscriptions add up as a team grows. A focused custom tool involves a fixed upfront build—projects start at $500, and larger multi-role operational apps are quoted at a fixed price before work starts—with low monthly hosting afterward.
 
 ## A database and an internal tool solve different problems
 

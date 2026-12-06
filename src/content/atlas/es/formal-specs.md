@@ -36,7 +36,7 @@ Las especificaciones formales se complementan bien con agentes de programación.
 
 ## Ejemplo mínimo de flujo <!-- heading-id: minimal-workflow-example -->
 
-Acá tenés una especificación chica en Quint para un handler de webhooks de pago. Si no registrás los identificadores de eventos procesados, un reintento de Stripe puede cobrar o acreditar saldo dos veces. El invariante `noDoubleCharge` detecta ese bug de inmediato:
+Acá tenés una especificación chica en Quint para un handler de webhooks de pago. El invariante `noDoubleCharge` detecta cualquier secuencia de transiciones donde un webhook de pago cobra dos veces el mismo pedido:
 
 ```text
 module payment_webhook {

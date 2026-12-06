@@ -78,7 +78,7 @@ Cada línea de `AGENTS.md` se carga en el prompt en cada turno, tanto si el agen
 
 ## Qué sale mal cuando los agentes saltean esto <!-- heading-id: what-goes-wrong-when-coding-agents-skip-this -->
 
-- **Gestor de paquetes y comandos de prueba equivocados**: el agente prueba `npm run test` en un repositorio con Bun o pnpm, genera lockfiles incompatibles o saltea la verificación de tipos porque no ejecuta el script real de build.
+- **Gestor de paquetes y comandos de prueba equivocados**: el agente ejecuta `npm run test` en un repositorio con Bun o pnpm, genera lockfiles incompatibles o saltea la verificación de tipos porque no ejecuta el script real de build.
 - **Funciones auxiliares duplicadas y patrones inconsistentes**: sin un mapa breve del repositorio, cada sesión inventa otro formateador de fechas, otro wrapper de autenticación o otro cliente HTTP en vez de reutilizar el módulo que ya existe.
 - **Cambios en carpetas generadas o copias espejo**: los agentes editan salidas de compilación, tipos generados o directorios de instalación que se sobrescriben en el despliegue siguiente.
 
