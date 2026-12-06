@@ -25,21 +25,48 @@
 }
 
 .home h1 {
+  isolation: isolate;
   font-size: clamp(2.5rem, 5vw, 3.85rem);
+  line-height: 1.14;
   text-wrap: balance;
 }
 
-.home h1 em {
+.home-hl {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
   font-style: normal;
   color: var(--color-ink);
-  background: linear-gradient(
-    180deg,
-    transparent 62%,
-    var(--color-accent) 62%,
-    var(--color-accent) 92%,
-    transparent 92%
-  );
-  padding-inline: 0.08em;
+  white-space: nowrap;
+}
+
+.home-hl::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+}
+
+/* Hand-highlighted paper strokes: three distinct shapes, slight organic tilts, and layered ink density. */
+.home-hl--1::before {
+  inset: 0.14em -0.13em -0.06em -0.12em;
+  transform: rotate(-0.8deg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 48' preserveAspectRatio='none'%3E%3Cpath d='M6 15 C38 8, 96 13, 154 9 C190 7, 218 11, 237 13 L230 39 C192 41, 134 36, 74 41 C38 43, 16 39, 1 37 Z' fill='%23ffc6a4' fill-opacity='0.78'/%3E%3Cpath d='M10 25 C58 20, 126 24, 194 19 C212 18, 224 20, 234 21 L228 37 C176 39, 108 35, 38 39 C20 40, 10 38, 4 36 Z' fill='%23ffa87a' fill-opacity='0.34'/%3E%3Cpath d='M5 16 C12 13, 22 14, 18 37 C11 39, 4 38, 1 36 Z' fill='%23ff9e6d' fill-opacity='0.3'/%3E%3Cpath d='M221 12 C228 11, 234 12, 237 14 L230 39 C225 39, 220 38, 219 36 Z' fill='%23ff9e6d' fill-opacity='0.22'/%3E%3C/svg%3E");
+}
+
+.home-hl--2::before {
+  inset: 0.1em -0.12em -0.07em -0.12em;
+  transform: rotate(1.35deg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 48' preserveAspectRatio='none'%3E%3Cpath d='M7 13 C38 17, 84 8, 134 12 C154 13, 167 10, 178 15 L171 40 C138 36, 92 43, 42 38 C22 36, 9 39, 2 35 Z' fill='%23f8d651' fill-opacity='0.84'/%3E%3Cpath d='M5 23 C48 18, 104 25, 175 20 L170 38 C124 41, 64 35, 4 37 Z' fill='%23f2c122' fill-opacity='0.34'/%3E%3Cpath d='M160 12 C168 11, 174 12, 178 15 L171 40 C166 40, 161 38, 159 36 Z' fill='%23e8b312' fill-opacity='0.28'/%3E%3C/svg%3E");
+}
+
+.home-hl--3::before {
+  inset: 0.15em -0.13em -0.06em -0.11em;
+  transform: rotate(-1.05deg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 48' preserveAspectRatio='none'%3E%3Cpath d='M4 16 C46 10, 102 16, 158 10 C186 7, 206 12, 218 15 L210 40 C168 43, 114 35, 56 40 C28 42, 11 38, 1 36 Z' fill='%23b9dfff' fill-opacity='0.85'/%3E%3Cpath d='M9 26 C58 21, 128 18, 214 23 L209 38 C154 41, 80 36, 6 38 Z' fill='%238ec7ff' fill-opacity='0.34'/%3E%3Cpath d='M4 16 C11 14, 18 14, 15 37 C9 38, 4 38, 1 36 Z' fill='%237cbdff' fill-opacity='0.28'/%3E%3C/svg%3E");
 }
 
 /* The fixed two-line break only fits from the desktop grid up. */
@@ -290,11 +317,13 @@
   margin-top: 2rem;
 }
 
-@media (max-width: 39.99rem) {
+@media (max-width: 47.99rem) {
   .home h1 {
-    text-wrap: wrap;
+    font-size: clamp(1.45rem, 7.4vw, 2.5rem);
   }
+}
 
+@media (max-width: 39.99rem) {
   .home-actions {
     width: 100%;
     flex-direction: column;
