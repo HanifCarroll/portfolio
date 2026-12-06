@@ -9,6 +9,7 @@ export const en = {
     work: "How I work",
     blog: "Blog",
     guide: "Tools guide",
+    siteCheck: "Website check",
     notes: "Notes",
     agencies: "Agencies",
     appRescue: "App rescue",
@@ -41,8 +42,10 @@ export const en = {
   atlas: {
     indexTitle: "Build Atlas | Hanif Carroll",
     entryTitleSuffix: "Build Atlas",
-    description: "A vocabulary of the components a software project needs, from product to code to the agents that build it. Each entry says what a component is, when you need it, popular choices, and what to tell your agent.",
-    intro: "System design has shared words like database, queue and cache. Building with AI needs the same kind of words for everything else, so you can name what you need and tell an agent to build it. Each entry says what a component is, when you need it, the popular choices, and what to tell your agent.",
+    description:
+      "A vocabulary of the components a software project needs, from product to code to the agents that build it. Each entry says what a component is, when you need it, popular choices, and what to tell your agent.",
+    intro:
+      "System design has shared words like database, queue and cache. Building with AI needs the same kind of words for everything else, so you can name what you need and tell an agent to build it. Each entry says what a component is, when you need it, the popular choices, and what to tell your agent.",
     problems: "What are you trying to do?",
     searchLabel: "Search components and tools",
     searchPlaceholder: "Search components or tools…",
@@ -59,7 +62,8 @@ export const en = {
     updated: "Updated",
     read: "min read",
     author: "About the author",
-    authorBio: "Hanif is a freelance software engineer with 9+ years of experience. He builds websites, tools, and automations for small businesses.",
+    authorBio:
+      "Hanif is a freelance software engineer with 9+ years of experience. He builds websites, tools, and automations for small businesses.",
   },
   projectArchive: {
     description:
