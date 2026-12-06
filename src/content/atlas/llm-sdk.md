@@ -1,7 +1,7 @@
 ---
 title: "LLM SDK"
 section: ai
-summary: "Compare LLM SDKs (Vercel AI SDK, OpenAI, Anthropic, and Google): one API for streaming, tool calling, structured JSON output, and agent loops."
+summary: "Compare LLM SDKs (Vercel AI SDK, OpenAI Agents SDK, Mastra, and LiteLLM): one API for streaming, tool calling, structured JSON output, and agent loops."
 ---
 
 ## What it is

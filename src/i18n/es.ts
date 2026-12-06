@@ -149,7 +149,7 @@ export const es = {
     caseTitle: "¿Necesitás algo parecido para tu negocio?",
     appRescueTitle: "¿Estás desarrollando una aplicación con IA y te trabaste antes de lanzarla?",
     appRescueBody:
-      "Cuando cada cambio rompe otra pantalla o el inicio de sesión, los pagos y los datos todavía no están listos para producción, corrijo la causa de raíz con precio fijo y sin rehacer todo desde cero.",
+      "Cuando cada cambio rompe otra pantalla, o cuando el inicio de sesión, los pagos y los datos todavía no están listos para producción, corrijo la causa de raíz con precio fijo y sin rehacer todo desde cero.",
   },
   price: "El precio mínimo de un proyecto es de USD 500. Te doy un precio fijo antes de empezar.",
   date: { lastUpdated: "Última actualización" },

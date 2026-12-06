@@ -146,7 +146,7 @@ export const en = {
     caseTitle: "Need something like this for your business?",
     appRescueTitle: "Building an app with AI tools and stuck before launch?",
     appRescueBody:
-      "When edits break other pages or authentication, payments, and data aren’t safe to ship, I fix the root cause for a fixed price—without rebuilding from scratch.",
+      "When each edit breaks another page, or authentication, payments, and data aren’t safe to ship yet, I fix the root cause for a fixed price—without rebuilding from scratch.",
   },
   price: "Projects start at $500, and I quote a fixed price before I start.",
   date: { lastUpdated: "Last updated" },

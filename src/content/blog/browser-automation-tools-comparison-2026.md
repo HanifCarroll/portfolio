@@ -1,7 +1,7 @@
 ---
 title: "Browser automation for AI agents: ChatGPT Chrome vs. Playwriter vs. agent-browser"
 seoTitle: "AI Browser Automation Compared (2026): ChatGPT Chrome vs Playwriter vs agent-browser"
-description: "Hands-on 2026 test comparing ChatGPT Chrome Extension, Playwriter, and Vercel agent-browser on real signed-in tasks, scripts, speed, and reliability."
+description: "Hands-on 2026 Wikipedia search test comparing ChatGPT Chrome Extension, Playwriter, and Vercel agent-browser on completion time, plus when to use each for signed-in work or repeatable scripts."
 pubDate: 2026-01-16
 updatedDate: 2026-07-27
 tags: ["ai", "browser-automation", "tools", "comparison", "playwright"]

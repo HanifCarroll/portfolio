@@ -1,7 +1,7 @@
 ---
 title: "Especificaciones formales y verificación"
 section: tests
-summary: "Usá especificaciones formales y verificadores de modelos (TLA+, Alloy, Quint) para revisar todas las transiciones de estado y detectar errores de concurrencia o cobros antes de publicar."
+summary: "Usá especificaciones formales y verificadores de modelos (Quint, TLA+ y LemmaScript) para recorrer los caminos modelados hasta el límite que definas y detectar errores de orden o cobros duplicados."
 ---
 
 ## Qué son <!-- heading-id: what-it-is -->

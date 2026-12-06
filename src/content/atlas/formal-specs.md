@@ -1,7 +1,7 @@
 ---
 title: "Formal specs and verification"
 section: tests
-summary: "Use formal specifications and model checkers (TLA+, Alloy, Quint) to test every state transition and catch race conditions or billing bugs before shipping."
+summary: "Use formal specs and model checkers (Quint, TLA+, and LemmaScript) to check modeled paths up to the limits you set and catch ordering bugs like double charges."
 ---
 
 ## What it is
