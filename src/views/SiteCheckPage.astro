@@ -1,0 +1,534 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceCallout from '../components/ServiceCallout.astro';
+import { getLocale, localizedPath } from '../i18n';
+import {
+	buttonClass,
+	deckClass,
+	itemTitleClass,
+	metaClass,
+	pageTitleClass,
+	sectionHeadingClass,
+	shellClass,
+	underlineClass,
+} from '../lib/ui';
+
+const locale = getLocale(Astro.currentLocale);
+const isEs = locale === 'es';
+
+const title = isEs
+	? 'Revisión gratuita de Google y ChatGPT para tu sitio web | Hanif Carroll'
+	: 'Free Google and ChatGPT website check | Hanif Carroll';
+const description = isEs
+	? 'Pegá la dirección de tu sitio web y mirá en segundos qué leen Google y ChatGPT, qué está frenando tus consultas y las 3 mejoras para hacer primero.'
+	: 'Paste your website address to see what Google and ChatGPT actually read on your page, what slows down inquiries, and the top 3 fixes to make first.';
+
+const heading = isEs
+	? 'Mirá qué leen Google y ChatGPT en tu sitio web'
+	: 'See what Google and ChatGPT read on your website';
+const intro = isEs
+	? 'Pegá la dirección de tu página principal o de un servicio. En unos segundos revisamos 7 puntos básicos en lenguaje simple, sin jerga técnica y sin pedirte el correo.'
+	: 'Paste your homepage or main service page. In a few seconds, this tool checks 7 practical basics in plain English with zero jargon and no email required.';
+
+const formCopy = {
+	label: isEs ? 'Dirección de tu sitio web' : 'Your website address',
+	placeholder: isEs ? 'ejemplo: tunegocio.com' : 'example: yourbusiness.com',
+	submit: isEs ? 'Revisar sitio' : 'Check website',
+	checking: isEs ? 'Revisando tu sitio…' : 'Checking your site…',
+	helper: isEs
+		? 'Gratis y sin registro. Solo lee páginas públicas.'
+		: 'Free, no signup required. Checks public pages only.',
+	tryExample: isEs ? 'Probar con hanifcarroll.com' : 'Try hanifcarroll.com',
+};
+
+const clientCopy = {
+	checking: formCopy.checking,
+	submit: formCopy.submit,
+	emptyError: isEs
+		? 'Pegá la dirección de un sitio web para revisarlo.'
+		: 'Enter a website address to check.',
+	networkError: isEs
+		? 'No se pudo completar la revisión. Probá de nuevo en unos segundos.'
+		: 'Could not complete the check. Try again in a few seconds.',
+	topFixesHeading: isEs ? 'Las correcciones para hacer primero' : 'Fixes to do first',
+	noFixesNote: isEs
+		? 'Los 7 controles básicos aprobaron. El paso siguiente suele ser publicar páginas claras por cada servicio y pregunta frecuente.'
+		: 'All 7 basics passed. Your next step is usually adding dedicated pages for each service and common customer question.',
+	previewHeading: isEs ? 'Qué leen Google y ChatGPT primero' : 'What Google and ChatGPT read first',
+	previewTitle: isEs ? 'Título en Google' : 'Google page title',
+	previewDescription: isEs ? 'Descripción en Google' : 'Search description',
+	previewH1: isEs ? 'Titular principal (H1)' : 'Main headline (H1)',
+	previewSnippet: isEs ? 'Primer texto legible' : 'First readable text',
+	missingValue: isEs ? '(Falta)' : '(Missing)',
+	allChecksHeading: isEs ? 'Los 7 controles en detalle' : 'All 7 checks in detail',
+	fixPrefix: isEs ? 'Qué hacer:' : 'What to fix:',
+	checkedPrefix: isEs ? 'Dirección revisada:' : 'Checked address:',
+	ctaHeading: isEs ? '¿Querés que arregle esto en tu sitio?' : 'Want me to fix these on your site?',
+	ctaBody: isEs
+		? 'Mandame tu dirección por el formulario de contacto y te respondo con los cambios concretos y un precio fijo.'
+		: 'Send me your URL through the contact form and I will reply with the exact changes and a fixed price.',
+	ctaButton: isEs ? 'Enviar mi sitio por consulta' : 'Send me your site',
+	ctaHref: localizedPath('/contact/', locale),
+};
+
+const overviewItems = isEs
+	? [
+			{
+				title: 'Acceso para Google y ChatGPT',
+				body: 'Verifica si noindex o robots.txt están bloqueando a Google, ChatGPT o Perplexity.',
+			},
+			{
+				title: 'Título y descripción en resultados',
+				body: 'Muestra el enlace y el resumen que aparecen cuando alguien te busca en Google.',
+			},
+			{
+				title: 'Titular principal (prueba de 5 segundos)',
+				body: 'Controla si el titular dice rápido qué hacés y para quién, o si solo dice "Inicio" o "Bienvenidos".',
+			},
+			{
+				title: 'Texto legible frente a imágenes',
+				body: 'Detecta páginas con poco texto real o texto atrapado dentro de gráficos que la IA no lee.',
+			},
+			{
+				title: 'Estructura y datos del negocio',
+				body: 'Busca subtítulos claros y datos estructurados (JSON-LD) que identifican tu negocio.',
+			},
+			{
+				title: 'Celular y HTTPS',
+				body: 'Revisa cifrado HTTPS, configuración móvil y dirección canonical.',
+			},
+			{
+				title: 'Camino claro para contactarte',
+				body: 'Verifica si el visitante encuentra un formulario, correo, teléfono, WhatsApp o reserva sin buscar.',
+			},
+		]
+	: [
+			{
+				title: 'Google and ChatGPT access',
+				body: 'Checks whether noindex tags or robots.txt are accidentally blocking Google, ChatGPT, or Perplexity.',
+			},
+			{
+				title: 'Page title and search description',
+				body: 'Shows the exact link title and summary Google displays when someone searches for your business.',
+			},
+			{
+				title: 'Main headline (5-second test)',
+				body: 'Checks whether your main heading explains what you offer, instead of saying "Home" or "Welcome".',
+			},
+			{
+				title: 'Readable text vs. images',
+				body: 'Flags pages with very little real text or key details locked inside graphics and flyers.',
+			},
+			{
+				title: 'Page structure and business info',
+				body: 'Looks for clear section headings and JSON-LD structured data identifying your business.',
+			},
+			{
+				title: 'Mobile setup and HTTPS',
+				body: 'Checks HTTPS security, mobile viewport setup, and canonical URL hygiene.',
+			},
+			{
+				title: 'Obvious way to contact or book',
+				body: 'Checks whether visitors can spot a form, email, phone number, WhatsApp link, or booking button.',
+			},
+		];
+
+const relatedGuides = isEs
+	? [
+			{
+				href: localizedPath('/blog/show-up-on-chatgpt-and-google-without-learning-seo/', locale),
+				title: 'Cómo aparecer en ChatGPT y Google sin estudiar SEO',
+			},
+			{
+				href: localizedPath('/blog/why-your-website-isnt-showing-up-on-google/', locale),
+				title: 'Por qué tu sitio web no aparece en Google: 6 correcciones comunes',
+			},
+			{
+				href: localizedPath('/blog/five-second-website-test-small-businesses/', locale),
+				title: 'La prueba de los 5 segundos para sitios de negocios chicos y freelancers',
+			},
+		]
+	: [
+			{
+				href: localizedPath('/blog/show-up-on-chatgpt-and-google-without-learning-seo/', locale),
+				title: 'How to show up on ChatGPT and Google without learning SEO',
+			},
+			{
+				href: localizedPath('/blog/why-your-website-isnt-showing-up-on-google/', locale),
+				title: 'Why your website is not showing up on Google: 6 common fixes',
+			},
+			{
+				href: localizedPath('/blog/five-second-website-test-small-businesses/', locale),
+				title: 'The 5-second website test for small businesses and freelancers',
+			},
+		];
+
+const canonicalUrl = new URL(localizedPath('/tools/site-check/', locale), Astro.site).toString();
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'WebApplication',
+	name: heading,
+	description,
+	url: canonicalUrl,
+	applicationCategory: 'BusinessApplication',
+	operatingSystem: 'Any',
+	offers: {
+		'@type': 'Offer',
+		price: '0',
+		priceCurrency: 'USD',
+	},
+	...(isEs ? { inLanguage: 'es' } : {}),
+	author: {
+		'@type': 'Person',
+		name: 'Hanif Carroll',
+		url: 'https://www.hanifcarroll.com/',
+	},
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} showFooterCta={false}>
+	<div class:list={[shellClass, 'pt-12 pb-[clamp(5rem,10vw,8rem)] lg:pt-20']}>
+		<header class='max-w-[52rem]' data-motion-intro>
+			<p class={metaClass}>{isEs ? 'Herramienta gratuita' : 'Free tool'}</p>
+			<h1 class:list={[pageTitleClass, 'mt-4']} data-motion='headline'>{heading}</h1>
+			<p class:list={[deckClass, 'mt-6']} data-motion-deck>{intro}</p>
+		</header>
+
+		<section
+			class='mt-10 max-w-[48rem] rounded-2xl border border-line bg-surface-tint p-6 sm:p-8'
+			aria-label={formCopy.label}
+			data-site-check-root
+			data-locale={locale}
+			data-copy={JSON.stringify(clientCopy)}
+		>
+			<form class='grid gap-4' data-site-check-form novalidate>
+				<div>
+					<label class='block text-[0.9375rem] font-semibold leading-[1.3] text-ink' for='site-check-url'>
+						{formCopy.label}
+					</label>
+					<div class='mt-2 flex flex-col gap-3 sm:flex-row sm:items-stretch'>
+						<input
+							id='site-check-url'
+							name='url'
+							type='url'
+							inputmode='url'
+							autocomplete='url'
+							placeholder={formCopy.placeholder}
+							required
+							class='block min-w-0 flex-1 rounded-lg border border-line-strong bg-canvas px-4 py-3 font-sans text-base leading-[1.5] text-ink focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink'
+							data-site-check-input
+						/>
+						<button
+							type='submit'
+							class:list={[
+								buttonClass(),
+								'cursor-pointer border-0 font-sans whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
+							]}
+							data-site-check-submit
+						>
+							{formCopy.submit}
+						</button>
+					</div>
+				</div>
+
+				<div class='flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[0.9375rem] text-ink-muted'>
+					<p class='m-0'>{formCopy.helper}</p>
+					<button
+						type='button'
+						class:list={['cursor-pointer border-0 bg-transparent p-0 font-sans text-[0.9375rem] font-medium text-ink', underlineClass]}
+						data-site-check-example='https://www.hanifcarroll.com/'
+					>
+						{formCopy.tryExample}
+					</button>
+				</div>
+
+				<p
+					class='m-0 text-base font-medium leading-[1.5] text-ink'
+					role='alert'
+					aria-live='polite'
+					hidden
+					data-site-check-error
+				></p>
+			</form>
+		</section>
+
+		<section
+			class='mt-12 max-w-[56rem]'
+			aria-live='polite'
+			tabindex='-1'
+			hidden
+			data-site-check-results
+		></section>
+
+		<section class='mt-16 max-w-[56rem] lg:mt-20' aria-labelledby='what-it-checks-title'>
+			<h2 id='what-it-checks-title' class={sectionHeadingClass}>
+				{isEs ? 'Qué revisa esta herramienta' : 'What this check looks at'}
+			</h2>
+			<div class='mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2'>
+				{
+					overviewItems.map((item) => (
+						<div>
+							<h3 class={itemTitleClass}>{item.title}</h3>
+							<p class='mt-2 mb-0 text-base leading-[1.65] text-ink-muted'>{item.body}</p>
+						</div>
+					))
+				}
+			</div>
+		</section>
+
+		<section class='mt-16 max-w-[48rem] lg:mt-20' aria-labelledby='related-guides-title'>
+			<h2 id='related-guides-title' class={sectionHeadingClass}>
+				{isEs ? 'Guías prácticas para seguir' : 'Plain-English guides to go deeper'}
+			</h2>
+			<ul class='mt-6 m-0 grid list-none gap-4 p-0'>
+				{
+					relatedGuides.map((guide) => (
+						<li>
+							<a class:list={['text-lg font-medium text-ink', underlineClass]} href={guide.href}>
+								{guide.title}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+	</div>
+
+	<ServiceCallout variant='general' context='blog' location='tool_site_check' />
+</BaseLayout>
+
+<script>
+	import type { SiteCheckReport } from '../lib/site-check';
+
+	interface ClientCopy {
+		checking: string;
+		submit: string;
+		emptyError: string;
+		networkError: string;
+		topFixesHeading: string;
+		noFixesNote: string;
+		previewHeading: string;
+		previewTitle: string;
+		previewDescription: string;
+		previewH1: string;
+		previewSnippet: string;
+		missingValue: string;
+		allChecksHeading: string;
+		fixPrefix: string;
+		checkedPrefix: string;
+		ctaHeading: string;
+		ctaBody: string;
+		ctaButton: string;
+		ctaHref: string;
+	}
+
+	const root = document.querySelector<HTMLElement>('[data-site-check-root]');
+	const resultsEl = document.querySelector<HTMLElement>('[data-site-check-results]');
+
+	if (root && resultsEl) {
+		const locale = root.dataset.locale === 'es' ? 'es' : 'en';
+		const copy = JSON.parse(root.dataset.copy ?? '{}') as ClientCopy;
+		const form = root.querySelector<HTMLFormElement>('[data-site-check-form]')!;
+		const input = root.querySelector<HTMLInputElement>('[data-site-check-input]')!;
+		const submitBtn = root.querySelector<HTMLButtonElement>('[data-site-check-submit]')!;
+		const errorEl = root.querySelector<HTMLElement>('[data-site-check-error]')!;
+		const exampleBtn = root.querySelector<HTMLButtonElement>('[data-site-check-example]');
+
+		const el = <K extends keyof HTMLElementTagNameMap>(
+			tag: K,
+			className?: string,
+			text?: string,
+		) => {
+			const node = document.createElement(tag);
+			if (className) node.className = className;
+			if (text !== undefined) node.textContent = text;
+			return node;
+		};
+
+		const badgeClass = (status: 'pass' | 'warn' | 'fail') => {
+			if (status === 'pass') {
+				return 'inline-flex items-center rounded-full border border-emerald-300 bg-emerald-50 px-3 py-0.5 text-sm font-semibold text-emerald-900';
+			}
+			if (status === 'warn') {
+				return 'inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-3 py-0.5 text-sm font-semibold text-amber-950';
+			}
+			return 'inline-flex items-center rounded-full border border-rose-300 bg-rose-50 px-3 py-0.5 text-sm font-semibold text-rose-950';
+		};
+
+		const renderReport = (report: SiteCheckReport) => {
+			resultsEl.replaceChildren();
+
+			// Summary header
+			const summaryCard = el('div', 'rounded-2xl border border-line bg-surface-tint p-6 sm:p-8');
+			summaryCard.append(
+				el('p', 'm-0 text-sm font-semibold text-ink-subtle', `${copy.checkedPrefix} ${report.finalUrl}`),
+				el(
+					'h2',
+					'mt-2 mb-0 font-display text-[clamp(1.6rem,3vw,2.2rem)] font-extrabold leading-[1.15] tracking-[-0.025em] text-ink',
+					report.summaryHeadline,
+				),
+				el('p', 'mt-3 mb-0 max-w-[44rem] text-base leading-[1.65] text-ink-muted', report.summaryBody),
+			);
+
+			// Top fixes block
+			const fixesWrap = el('div', 'mt-6 pt-6 border-t border-line');
+			fixesWrap.append(
+				el('h3', 'm-0 font-display text-lg font-bold text-ink', copy.topFixesHeading),
+			);
+			if (report.topFixes.length === 0) {
+				fixesWrap.append(el('p', 'mt-2 mb-0 text-base leading-[1.6] text-ink-muted', copy.noFixesNote));
+			} else {
+				const list = el('ol', 'mt-3 mb-0 grid gap-3 pl-5 text-base leading-[1.6] text-ink');
+				for (const item of report.topFixes) {
+					const li = el('li');
+					li.append(el('strong', 'font-semibold text-ink', `${item.label}: `), document.createTextNode(item.fix));
+					list.append(li);
+				}
+				fixesWrap.append(list);
+			}
+			summaryCard.append(fixesWrap);
+			resultsEl.append(summaryCard);
+
+			// Preview block ("What Google and ChatGPT read first")
+			const previewSection = el('div', 'mt-10');
+			previewSection.append(
+				el(
+					'h3',
+					'm-0 font-display text-[clamp(1.35rem,2.4vw,1.75rem)] font-extrabold tracking-[-0.02em] text-ink',
+					copy.previewHeading,
+				),
+			);
+			const dl = el('dl', 'mt-4 grid gap-4 rounded-2xl border border-line bg-canvas p-6');
+			const previewRows: Array<[string, string]> = [
+				[copy.previewTitle, report.preview.title],
+				[copy.previewDescription, report.preview.description],
+				[copy.previewH1, report.preview.h1],
+				[copy.previewSnippet, report.preview.snippet],
+			];
+			for (const [label, value] of previewRows) {
+				const row = el('div');
+				row.append(
+					el('dt', 'text-sm font-semibold text-ink-subtle', label),
+					el(
+						'dd',
+						value
+							? 'mt-1 ml-0 text-base leading-[1.6] text-ink break-words'
+							: 'mt-1 ml-0 text-base leading-[1.6] italic text-ink-subtle',
+						value || copy.missingValue,
+					),
+				);
+				dl.append(row);
+			}
+			previewSection.append(dl);
+			resultsEl.append(previewSection);
+
+			// All 7 checks
+			const allSection = el('div', 'mt-10');
+			allSection.append(
+				el(
+					'h3',
+					'm-0 font-display text-[clamp(1.35rem,2.4vw,1.75rem)] font-extrabold tracking-[-0.02em] text-ink',
+					copy.allChecksHeading,
+				),
+			);
+			const grid = el('div', 'mt-5 grid gap-5');
+			for (const check of report.checks) {
+				const card = el('div', 'rounded-xl border border-line bg-canvas p-5 sm:p-6');
+				const header = el('div', 'flex flex-wrap items-center justify-between gap-2');
+				header.append(
+					el('h4', 'm-0 font-display text-lg font-bold text-ink', check.label),
+					el('span', badgeClass(check.status), check.statusLabel),
+				);
+				card.append(header);
+				card.append(el('p', 'mt-3 mb-0 text-base leading-[1.65] text-ink-muted', check.finding));
+				if (check.fix) {
+					const fixP = el('p', 'mt-3 mb-0 text-base leading-[1.6] text-ink');
+					fixP.append(el('strong', 'font-semibold text-ink', `${copy.fixPrefix} `), document.createTextNode(check.fix));
+					card.append(fixP);
+				}
+				grid.append(card);
+			}
+			allSection.append(grid);
+			resultsEl.append(allSection);
+
+			// Quiet next-step CTA
+			const ctaBox = el('div', 'mt-10 rounded-2xl border border-line bg-surface-tint p-6 sm:p-8');
+			ctaBox.append(
+				el('h3', 'm-0 font-display text-xl font-bold text-ink', copy.ctaHeading),
+				el('p', 'mt-2 mb-0 max-w-[40rem] text-base leading-[1.65] text-ink-muted', copy.ctaBody),
+			);
+			const ctaLink = el(
+				'a',
+				'mt-5 inline-flex min-h-[3rem] items-center justify-center rounded-lg bg-ink px-6 py-3 text-base font-semibold text-canvas no-underline transition-colors hover:bg-[#1f2937]',
+				copy.ctaButton,
+			);
+			ctaLink.href = copy.ctaHref;
+			ctaLink.dataset.trackEvent = 'contact_page_clicked';
+			ctaLink.dataset.trackLocation = 'site_check_results';
+			ctaBox.append(ctaLink);
+			resultsEl.append(ctaBox);
+
+			resultsEl.hidden = false;
+			resultsEl.focus();
+		};
+
+		const setBusy = (busy: boolean) => {
+			submitBtn.disabled = busy;
+			submitBtn.textContent = busy ? copy.checking : copy.submit;
+			form.setAttribute('aria-busy', String(busy));
+		};
+
+		const runCheck = async (rawUrl: string) => {
+			const trimmed = rawUrl.trim();
+			errorEl.hidden = true;
+			errorEl.textContent = '';
+			if (!trimmed) {
+				errorEl.textContent = copy.emptyError;
+				errorEl.hidden = false;
+				input.focus();
+				return;
+			}
+			setBusy(true);
+			try {
+				const response = await fetch('/api/site-check', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+					body: JSON.stringify({ url: trimmed, locale }),
+				});
+				const payload = (await response.json().catch(() => ({}))) as {
+					ok?: boolean;
+					error?: string;
+					report?: SiteCheckReport;
+				};
+				if (!response.ok || !payload.ok || !payload.report) {
+					errorEl.textContent = payload.error || copy.networkError;
+					errorEl.hidden = false;
+					return;
+				}
+				renderReport(payload.report);
+			} catch {
+				errorEl.textContent = copy.networkError;
+				errorEl.hidden = false;
+			} finally {
+				setBusy(false);
+			}
+		};
+
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			void runCheck(input.value);
+		});
+
+		exampleBtn?.addEventListener('click', () => {
+			const sample = exampleBtn.dataset.siteCheckExample ?? 'https://www.hanifcarroll.com/';
+			input.value = sample;
+			void runCheck(sample);
+		});
+
+		const initialQueryUrl = new URLSearchParams(window.location.search).get('url');
+		if (initialQueryUrl) {
+			input.value = initialQueryUrl;
+			void runCheck(initialQueryUrl);
+		}
+	}
+</script>
