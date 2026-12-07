@@ -146,7 +146,7 @@ const apps = [
 
 const feedback = [fridaTestimonial, jiecTestimonial, puntoDePartidaTestimonial].map((testimonial) => {
 	const { role, quote } = locale === 'es' ? testimonial.es : testimonial;
-	return { quote: `“${quote}”`, credit: `${testimonial.name} · ${role}` };
+	return { name: testimonial.name, role, quote };
 });
 ---
 
@@ -191,10 +191,18 @@ const feedback = [fridaTestimonial, jiecTestimonial, puntoDePartidaTestimonial].
 
 		<HomeSection name='feedback' title={copy('What clients say', 'Qué dicen mis clientes')}>
 			<div class='home-feedback'>
-				{feedback.map(({ quote, credit }) => (
-					<figure>
-						<blockquote><p>{quote}</p></blockquote>
-						<figcaption class='home-label'>{credit}</figcaption>
+				{feedback.map(({ name, role, quote }) => (
+					<figure class='home-quote'>
+						<div class='home-quote-body'>
+							<svg class='home-quote-mark' viewBox='0 0 32 24' width='26' height='20' aria-hidden='true' focusable='false'>
+								<path d='M12.5 2.5C7.2 4.1 4.6 7.4 4.4 11.6H11.5C12.3 11.6 13 12.3 13 13.1V21C13 21.8 12.3 22.5 11.5 22.5H2.5C1.7 22.5 1 21.8 1 21V13.4C1 6.3 4.8 1.9 11.5 0.5L12.5 2.5ZM30.5 2.5C25.2 4.1 22.6 7.4 22.4 11.6H29.5C30.3 11.6 31 12.3 31 13.1V21C31 21.8 30.3 22.5 29.5 22.5H20.5C19.7 22.5 19 21.8 19 21V13.4C19 6.3 22.8 1.9 29.5 0.5L30.5 2.5Z' fill='currentColor' />
+							</svg>
+							<blockquote><p>{quote}</p></blockquote>
+						</div>
+						<figcaption class='home-quote-credit'>
+							<span class='home-quote-name'>{name}</span>
+							<span class='home-quote-role'>{role}</span>
+						</figcaption>
 					</figure>
 				))}
 			</div>
