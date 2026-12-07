@@ -34,7 +34,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can build forms for intake or quote requests and send each answer to your customer list, calendar, or team chat. [Email me about a problem](/contact/).
+I can build forms for intake or quote requests and send each answer to your customer list, calendar, or team chat. [Tell me about a problem](/contact/).
 
 ## Sources
 

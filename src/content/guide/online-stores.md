@@ -36,7 +36,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can build an online store, add your products, and connect it to your payments, stock list, and shipping. [Email me about a problem](/contact/).
+I can build an online store, add your products, and connect it to your payments, stock list, and shipping. [Tell me about a problem](/contact/).
 
 ## Sources
 

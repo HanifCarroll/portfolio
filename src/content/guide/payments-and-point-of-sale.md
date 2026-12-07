@@ -35,7 +35,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can set up payment links or a checkout on your website and connect your sales to the spreadsheet or accounting app you use. [Email me about a problem](/contact/).
+I can set up payment links or a checkout on your website and connect your sales to the spreadsheet or accounting app you use. [Tell me about a problem](/contact/).
 
 ## Sources
 

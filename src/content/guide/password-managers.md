@@ -34,7 +34,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can set up a password manager for your team, move your accounts into it, and make sure the business, not one person, owns each account. [Email me about a problem](/contact/).
+I can set up a password manager for your team, move your accounts into it, and make sure the business, not one person, owns each account. [Tell me about a problem](/contact/).
 
 ## Sources
 

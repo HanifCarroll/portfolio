@@ -35,7 +35,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can connect your sales, payments, and invoices so they reach your accounting app without retyping. [Email me about a problem](/contact/).
+I can connect your sales, payments, and invoices so they reach your accounting app without retyping. [Tell me about a problem](/contact/).
 
 ## Sources
 

@@ -33,7 +33,7 @@ Start with your email account, because anyone who controls your email can reset 
 
 ## What I can help with
 
-I can turn on two-factor sign-in across your business accounts and set up backup access so you can still sign in if you lose a phone. [Email me about a problem](/contact/).
+I can turn on two-factor sign-in across your business accounts and set up backup access so you can still sign in if you lose a phone. [Tell me about a problem](/contact/).
 
 ## Sources
 

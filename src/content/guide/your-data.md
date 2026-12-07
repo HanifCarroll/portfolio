@@ -32,7 +32,7 @@ Your data is everything you or your customers put into an app: customer names an
 
 ## What I can help with
 
-I can export your records from one app, clean them up, and move them into another. [Email me about a problem](/contact/).
+I can export your records from one app, clean them up, and move them into another. [Tell me about a problem](/contact/).
 
 ## Sources
 

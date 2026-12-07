@@ -33,7 +33,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can set up backups for your computers and regular exports from your apps, and show you how to restore a file. [Email me about a problem](/contact/).
+I can set up backups for your computers and regular exports from your apps, and show you how to restore a file. [Tell me about a problem](/contact/).
 
 ## Sources
 

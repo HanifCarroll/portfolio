@@ -37,7 +37,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can build a new site or fix the one you have so visitors can call, book, or buy from it. [Email me about a problem](/contact/).
+I can build a new site or fix the one you have so visitors can call, book, or buy from it. [Tell me about a problem](/contact/).
 
 ## Sources
 

@@ -33,7 +33,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can set up shared folders for your team, move your files into them, and set who can see what. [Email me about a problem](/contact/).
+I can set up shared folders for your team, move your files into them, and set who can see what. [Tell me about a problem](/contact/).
 
 ## Sources
 

@@ -36,7 +36,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can find the copying your team does by hand, build automations for it with the apps you already pay for, and set up alerts when one fails. [Email me about a problem](/contact/).
+I can find the copying your team does by hand, build automations for it with the apps you already pay for, and set up alerts when one fails. [Tell me about a problem](/contact/).
 
 ## Sources
 

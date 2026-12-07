@@ -34,7 +34,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can set up a scheduling app for your team and connect hours to your payroll or accounting. [Email me about a problem](/contact/).
+I can set up a scheduling app for your team and connect hours to your payroll or accounting. [Tell me about a problem](/contact/).
 
 ## Sources
 

@@ -31,7 +31,7 @@ Every tool your business uses has an owner account: the person or email address 
 
 ## What I can help with
 
-I can find out who owns each of your accounts, move them into the business's name, and leave you a simple list of what you have. [Email me about a problem](/contact/).
+I can find out who owns each of your accounts, move them into the business's name, and leave you a simple list of what you have. [Tell me about a problem](/contact/).
 
 ## Sources
 

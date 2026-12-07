@@ -131,7 +131,7 @@ export const en = {
     bookCall: "Book a call",
     bookCallInline: "book a call",
     emailMe: "Email me",
-    emailProblem: "Email me about a problem",
+    emailProblem: "Tell me about a problem",
     seeProjects: "See projects",
     seeAppRescue: "See app rescue",
   },

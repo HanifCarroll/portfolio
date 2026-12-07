@@ -35,7 +35,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can set up a chat or task board for your team and send orders, bookings, or form answers into it. [Email me about a problem](/contact/).
+I can set up a chat or task board for your team and send orders, bookings, or form answers into it. [Tell me about a problem](/contact/).
 
 ## Sources
 

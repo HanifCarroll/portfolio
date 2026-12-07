@@ -32,7 +32,7 @@ An API (application programming interface) is a set of rules a company publishes
 
 ## What I can help with
 
-I can check whether your apps can connect, and set up the integration, automation, or custom connection that fits. [Email me about a problem](/contact/).
+I can check whether your apps can connect, and set up the integration, automation, or custom connection that fits. [Tell me about a problem](/contact/).
 
 ## Sources
 

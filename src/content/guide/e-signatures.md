@@ -34,7 +34,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can set up contract templates and connect signing to your quotes and customer list. [Email me about a problem](/contact/).
+I can set up contract templates and connect signing to your quotes and customer list. [Tell me about a problem](/contact/).
 
 ## Sources
 

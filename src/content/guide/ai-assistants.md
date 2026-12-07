@@ -33,7 +33,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can set up an AI assistant for your team with safe settings, or build it into a step of your work, such as drafting replies to quote requests for you to review. [Email me about a problem](/contact/).
+I can set up an AI assistant for your team with safe settings, or build it into a step of your work, such as drafting replies to quote requests for you to review. [Tell me about a problem](/contact/).
 
 ## Sources
 

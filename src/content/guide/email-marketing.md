@@ -34,7 +34,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can set up an email service, add a sign-up form to your website, and move your existing customer list into it. [Email me about a problem](/contact/).
+I can set up an email service, add a sign-up form to your website, and move your existing customer list into it. [Tell me about a problem](/contact/).
 
 ## Sources
 

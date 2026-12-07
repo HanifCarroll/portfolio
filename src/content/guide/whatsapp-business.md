@@ -36,7 +36,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can set up WhatsApp Business with your profile, catalog, and saved replies, or connect your orders from WhatsApp to a list your team can see. [Email me about a problem](/contact/).
+I can set up WhatsApp Business with your profile, catalog, and saved replies, or connect your orders from WhatsApp to a list your team can see. [Tell me about a problem](/contact/).
 
 ## Sources
 

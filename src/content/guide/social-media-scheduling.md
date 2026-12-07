@@ -35,7 +35,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can set up a scheduler for your accounts and connect it to the rest of your tools. [Email me about a problem](/contact/).
+I can set up a scheduler for your accounts and connect it to the rest of your tools. [Tell me about a problem](/contact/).
 
 ## Sources
 

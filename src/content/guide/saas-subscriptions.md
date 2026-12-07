@@ -32,7 +32,7 @@ SaaS stands for software as a service. It means software that a company runs on 
 
 ## What I can help with
 
-I can review the apps you pay for, find overlaps, and help you move to fewer apps for the same tasks. [Email me about a problem](/contact/).
+I can review the apps you pay for, find overlaps, and help you move to fewer apps for the same tasks. [Tell me about a problem](/contact/).
 
 ## Sources
 

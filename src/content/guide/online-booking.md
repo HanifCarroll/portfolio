@@ -37,7 +37,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can set up a booking page, connect it to your calendar and website, and move your existing client list into it. [Email me about a problem](/contact/).
+I can set up a booking page, connect it to your calendar and website, and move your existing client list into it. [Tell me about a problem](/contact/).
 
 ## Sources
 

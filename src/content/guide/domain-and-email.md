@@ -35,7 +35,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can register or move your domain, set up business email on it, and connect it to your website. [Email me about a problem](/contact/).
+I can register or move your domain, set up business email on it, and connect it to your website. [Tell me about a problem](/contact/).
 
 ## Sources
 

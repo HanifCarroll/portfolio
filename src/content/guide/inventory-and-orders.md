@@ -36,7 +36,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can set up a stock and order list that fits how you sell, and connect your shop, website, and WhatsApp orders to it. [Email me about a problem](/contact/).
+I can set up a stock and order list that fits how you sell, and connect your shop, website, and WhatsApp orders to it. [Tell me about a problem](/contact/).
 
 ## Sources
 

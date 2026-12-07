@@ -37,7 +37,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can set up a customer list that fits how you sell, move your existing contacts into it, and connect it to your website's contact form. [Email me about a problem](/contact/).
+I can set up a customer list that fits how you sell, move your existing contacts into it, and connect it to your website's contact form. [Tell me about a problem](/contact/).
 
 ## Sources
 

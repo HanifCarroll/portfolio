@@ -34,7 +34,7 @@ Prices as of November 2026.
 
 ## What I can help with
 
-I can claim and fill in your listings, add your photos and hours, and link them to your website and booking page. [Email me about a problem](/contact/).
+I can claim and fill in your listings, add your photos and hours, and link them to your website and booking page. [Tell me about a problem](/contact/).
 
 ## Sources
 

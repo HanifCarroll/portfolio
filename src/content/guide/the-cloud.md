@@ -30,7 +30,7 @@ description: "A plain explanation of the cloud for small business owners, what i
 
 ## What I can help with
 
-I can help you choose which of your work should move to cloud apps and move your files and records into them. [Email me about a problem](/contact/).
+I can help you choose which of your work should move to cloud apps and move your files and records into them. [Tell me about a problem](/contact/).
 
 ## Sources
 
