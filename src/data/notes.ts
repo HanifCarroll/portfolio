@@ -74,6 +74,7 @@ export default [
       },
       {
         title: "Use free audits to help and learn",
+        hidden: true,
         body: [
           "A small free audit can help someone while giving you practice finding and explaining problems. It also gives people an example of how you think and may show them other work they want help with.",
         ],
@@ -81,12 +82,14 @@ export default [
       {
         title: "Focusing on one kind of customer makes each conversation more useful",
         slug: "a-narrow-customer-group-creates-knowledge-that-compounds",
+        hidden: true,
         body: [
           "When you focus on one kind of buyer, every conversation teaches you something you can use in the next one. Over time, you develop better questions, examples, content, offers, and a clearer sense of the problems that recur.",
         ],
       },
       {
         title: "Give consulting a smaller first step",
+        hidden: true,
         body: [
           "A paid diagnostic can make consulting easier to buy because the client pays for a clear first decision instead of committing to a large implementation. They get a map of the current system, the steps that cost the most time or money, the risks, and the choices for what to do next. You learn enough about their situation to propose a larger project responsibly.",
         ],
@@ -94,6 +97,7 @@ export default [
       {
         title: "Use one specialty as a way into the rest of the business",
         slug: "use-specialization-as-a-way-into-the-wider-operation",
+        hidden: true,
         body: [
           "Specializing in one platform can give a buyer a concrete reason to start working with you. The first project may be about that platform, but it can also show you the surrounding processes and the other problems worth solving.",
         ],
@@ -101,6 +105,7 @@ export default [
       {
         title: "Learn your customers' language from their communities",
         slug: "learn-the-markets-language-from-practitioner-communities",
+        hidden: true,
         body: [
           "Communities where people in the same trade talk to each other show you how they describe their problems, which constraints they face, and which practical resources they look for or make themselves. Repeated complaints can suggest a useful tool or resource you can create.",
         ],
