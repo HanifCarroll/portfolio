@@ -3,6 +3,7 @@ title: "Hacé que la IA finja ser tu cliente más exigente antes de publicar"
 seoTitle: "Usá la IA como tu cliente más exigente para revisar tu sitio web"
 description: "Cómo revisar tu sitio web, precios o formulario en 10 minutos con ChatGPT o Claude, usando un prompt listo para copiar basado en una prueba real que encontró 11 fallas."
 pubDate: "2026-12-06T09:30:00-03:00"
+updatedDate: "2026-12-08"
 tags:
   - ia
   - sitios web
@@ -11,68 +12,63 @@ tags:
 ctaVariant: general
 ---
 
-Cuando armás tu propio sitio web, escribís tu página de precios o configurás tu formulario de reservas, dejás de ver las partes confusas. Como ya sabés qué hace cada botón y cómo funciona tu servicio, pasás de largo justo por los lugares donde un visitante nuevo duda y se va.
+Cuando armás tu propio sitio web, tu página de precios o tu formulario de reservas, ya sabés qué significa cada cosa. Pasás de largo justo por las partes que confunden a alguien nuevo. Amigos y familiares tampoco suelen ayudar mucho acá, porque casi siempre son demasiado amables para decirte qué les generó dudas de verdad.
 
-Los amigos y la familia tampoco ayudan mucho: casi siempre son demasiado amables para decirte que tus precios no se entienden o que el formulario genera desconfianza.
+Uno de los hábitos no técnicos con IA que mejor me rinden es pedirle a ChatGPT o a Claude que actúe como 3 clientes exigentes que entran por primera vez y revise mis páginas. Todo el proceso lleva 10 minutos y no necesitás contratar testers ni configurar ninguna herramienta especial.
 
-Una de las formas más simples y útiles de usar ChatGPT o Claude si tenés un negocio chico es pedirle que adopte el rol de varios clientes exigentes y escépticos que intentan contratarte por primera vez.
+## Qué pasó cuando probé esto en Casamo <!-- heading-id: what-happened-when-i-tried-this-on-casamo -->
 
-## Qué pasó cuando probé esto en mi propia aplicación <!-- heading-id: what-happened-when-i-tried-this-on-my-own-app -->
+Cuando estaba preparando [Casamo](/es/projects/casamo/) para usuarios reales, corrí una prueba donde la IA adoptó distintos perfiles de viajeros: uno apurado, uno cuidadoso con el presupuesto y uno desconfiado con herramientas nuevas. Hice que cada perfil recorriera las páginas y señalara cualquier cosa confusa.
 
-Cuando estaba preparando [Casamo](/es/projects/casamo/) para usuarios reales, corrí una prueba en la que la IA adoptó distintos perfiles de viajeros —apurados, cuidadosos con el presupuesto, desconfiados con herramientas nuevas— y recorrió las pantallas anotando cada punto confuso.
+Esa sola corrida encontró 11 problemas concretos de usabilidad y redacción que yo había dejado de ver. Corregí 10 de ellos el mismo día.
 
-Esa sola pasada detectó **11 problemas concretos de usabilidad y redacción** que yo había dejado de notar, y corregí **10 de ellos el mismo día**. Sin encuestas, sin reclutar voluntarios y sin esperar semanas.
-
-No necesitás saber programar para hacer una versión más simple sobre el sitio, el presupuesto o la página de turnos de tu negocio. Lleva unos diez minutos en ChatGPT o Claude.
+No necesitás saber programar para sacar casi todo ese valor. Podés correr una versión más simple de 10 minutos directo en ChatGPT o Claude.
 
 ## Paso 1: Juntá lo que ve un visitante real <!-- heading-id: step-1-gather-what-a-real-visitor-sees -->
 
-No pegues solo tu enlace preguntando «¿Qué te parece mi sitio?». Las preguntas genéricas devuelven halagos genéricos.
+No pegues solo tu enlace en un chat preguntando «¿Qué te parece?». Tenés que darle a ChatGPT o a Claude el mismo contexto que recibe un visitante real en su celular.
 
-En su lugar, dale a la IA la misma experiencia que tiene un cliente:
+Antes de abrir el chat, prepará 3 cosas:
 
-- Sacá 2 o 3 capturas de pantalla de tu portada, página de servicio o precios desde el celular (donde navega la mayoría de tus visitantes).
-- Copiá y pegá también el texto principal de la página para que el modelo no pierda letra chica ni botones.
-- Aclará en una frase desde dónde llegó esa persona (por ejemplo: «Buscó en Google un estudio contable para freelancers en Buenos Aires y entró a mi sitio»).
+- 2 o 3 capturas de pantalla desde el celular de tu portada, tu página de servicio o tu página de precios.
+- El texto principal copiado y pegado de la página, para que el chat no se pierda letra chica ni etiquetas de botones.
+- Una frase explicando de dónde llegó esa persona, por ejemplo «Buscó en Google un remodelador de cocinas en Buenos Aires».
 
 ## Paso 2: Pegá este prompt <!-- heading-id: step-2-paste-this-prompt -->
 
-Copiá este texto en ChatGPT o Claude, completá lo que está entre corchetes y adjuntá tus capturas:
+Adjuntá tus capturas, pegá el texto de la página abajo de todo y completá las partes entre corchetes en este prompt:
 
 ```text
-Actuá como 3 clientes escépticos que entran por primera vez al sitio web de mi negocio desde el celular.
-Contexto:
-- Mi negocio: [qué hacés y en qué zona trabajás]
-- Desde dónde llegó el visitante: [búsqueda en Google / enlace de Instagram / recomendación]
-- Qué quiero que haga: [agendar una llamada / pedir presupuesto / comprar]
+Tengo un negocio de [qué hacés y en qué zona trabajás]. Un visitante nuevo acaba de entrar a esta página desde [búsqueda en Google / enlace de Instagram / recomendación] en su celular. Quiero que [agende una llamada / pida presupuesto / compre un producto].
 
-Creá 3 perfiles distintos:
-1. Apurado y sin paciencia (mira 10 segundos y odia buscar información)
-2. Cuidadoso con el precio y desconfiado (teme cargos ocultos o perder tiempo)
-3. Comparándome con 2 competidores locales (busca motivos concretos para confiar)
+Adjunté capturas desde el celular y pegué abajo el texto principal de la página. Revisá esta página actuando como 3 clientes escépticos que entran por primera vez desde el teléfono:
 
-Para cada perfil, recorré las capturas y el texto adjuntos y respondé:
-1. En los primeros 5 segundos, ¿qué creés que vendo y para quién es?
-2. ¿Qué pregunta te surgió que esta página NO respondió?
-3. ¿En qué momento exacto dudaste o pensaste en cerrar la página?
-4. ¿Cuál es el cambio #1 de texto o estructura que haría más probable que me escribas?
+1. Apurado y sin paciencia: escanea entre tareas y cierra la pestaña en segundos.
+2. Cuidadoso con el precio y precavido: cuida su presupuesto y busca datos faltantes o promesas vagas.
+3. Comparando opciones: compara mi sitio con 2 competidores locales para decidir con quién es más fácil entenderse y trabajar.
+
+Para cada perfil, respondé estas 4 preguntas:
+1. ¿Qué creés que hace este negocio y qué resulta confuso enseguida?
+2. ¿Qué preguntas te siguen quedando sobre precios, proceso o próximos pasos?
+3. ¿Qué línea, sección o botón exacto te hace dudar?
+4. ¿Qué cambio puntual haría más probable que des el paso siguiente?
 
 Reglas:
-- No me felicites ni empieces con cumplidos.
-- Señalá frases exactas, datos que faltan o botones concretos.
-- Escribí en lenguaje simple y práctico, sin jerga de marketing.
+- Sin halagos ni cumplidos.
+- Sin jerga de marketing ni consejos vagos.
+- Señalá frases, botones o datos faltantes específicos de las capturas y el texto.
+
+[Pegá acá el texto de tu página]
 ```
 
 ## Paso 3: Separá correcciones reales de detalles menores <!-- heading-id: step-3-separate-real-fixes-from-ai-nitpicks -->
 
-Los perfiles de IA siempre van a encontrar muchas cosas para criticar. No apliques todo a ciegas; filtrá las respuestas con tres reglas simples:
+ChatGPT y Claude te van a dar muchos comentarios, y no conviene aplicar todo. Yo filtro las respuestas con 3 reglas:
 
-1. **Buscá lo que repiten los 3 perfiles.** Si los tres dicen «No queda claro si atendés en mi zona» o «No sé qué pasa después de enviar el formulario», arreglalo de inmediato.
-2. **Priorizá datos faltantes por encima de opiniones de estilo.** Ignorá comentarios vagos como «modernizá la paleta de colores». Actuá sobre huecos concretos: rangos de precio faltantes, plazos poco claros, falta de ejemplos reales o botones ambiguos.
-3. **Conservá tu propia voz.** Reescribí las frases confusas tal como le hablás a un cliente real; no pegues texto rígido de IA directo en tu página.
+- **Arreglá de inmediato lo que repiten los 3 perfiles.** Si el visitante apurado, el cuidadoso y el que compara marcan la misma frase confusa o el mismo dato faltante, es un problema real.
+- **Actuá sobre datos faltantes, no sobre opiniones vagas de estilo.** Prestá atención cuando un perfil pide rangos de precio, plazos o botones más claros. Ignorá sugerencias genéricas sobre tono o estética.
+- **Reescribí las frases confusas con tu propia voz.** No pegues texto rígido de IA directo en tu sitio. Usá los comentarios para ver qué falta y escribí la corrección como se la dirías a un cliente real.
 
-## Combiná esto con una revisión técnica rápida <!-- heading-id: pair-it-with-a-quick-technical-check -->
+## Combinalo con una revisión técnica rápida <!-- heading-id: pair-it-with-a-quick-technical-check -->
 
-La revisión con perfiles detecta textos confusos y datos comerciales que faltan. Combinala con la [revisión gratuita de sitio para Google y ChatGPT](/es/tools/site-check/) para detectar los detalles técnicos (títulos faltantes, etiquetas `noindex` o rastreadores bloqueados) que una captura de pantalla no muestra.
-
-Hacer las dos cosas lleva menos de quince minutos y casi siempre deja una lista de mejoras mucho más concreta que horas de dar vueltas solo.
+Revisar capturas del celular detecta problemas de redacción y datos comerciales que faltan, mientras que la [revisión gratuita de sitio para Google y ChatGPT](/es/tools/site-check/) controla temas técnicos como títulos faltantes, etiquetas `noindex` o rastreadores bloqueados. Hacer las dos cosas juntas lleva menos de 15 minutos.

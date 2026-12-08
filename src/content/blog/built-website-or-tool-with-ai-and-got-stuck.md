@@ -9,48 +9,36 @@ tags:
   - websites
   - small business
 ctaVariant: appRescue
+updatedDate: "2026-12-08"
 ---
 
-Tools like Lovable, Bolt, v0, Replit, and ChatGPT make it surprisingly easy for a business owner or freelancer to get 80% of a website, calculator, client portal, or booking tool working in an afternoon.
+Lovable, Bolt, v0, Replit, and ChatGPT make it easy to get 80% of a website, calculator, client portal, or booking tool working in an afternoon. Then you get stuck around 90%. You try to fix a form, a payment link, a login, or a mobile layout, and that change breaks something that worked 10 minutes ago.
 
-Then the 90% wall hits. You ask the AI to fix one small thing—a contact form, a payment link, a login screen, or a mobile layout—and it quietly breaks something that worked ten minutes ago. After two hours of prompting in circles, you are not sure whether to keep trying, start over, or ask an engineer for help.
-
-Before you throw away what you built or sink another weekend into prompt loops, walk through this plain checklist.
+Before you throw the project away or spend another weekend sending prompts at the same bug, run through this checklist. You can often fix marketing-site issues yourself with 4 simple checks, while 5 clear technical signs mean handing the project to an engineer will save you weeks.
 
 ## 4 things you can safely check and fix yourself
 
-If your project is mostly a marketing site, landing page, or simple calculator, try these checks first:
+If your project is mostly a marketing site or a simple tool, start with these 4 checks before you bring anyone in.
 
-### 1. Stop stacking 5 changes into one prompt
-
-AI builders get tangled when one message asks them to "fix the mobile menu, change the colors, connect the form, and update pricing." Revert to the last working version if your tool supports history, and ask for **one small change at a time**, testing it in the browser before moving on.
-
-### 2. Test as a real visitor in an incognito window
-
-AI preview panes often stay logged in as you or keep cached test data. Open your published URL in a private browser window on your phone and walk through the exact steps a customer takes—from clicking a button to submitting the form. Write down the exact step where it stops working.
-
-### 3. Check whether Google and ChatGPT can actually see your site
-
-Many AI-generated sites ship with placeholder titles (`Vite App`, `My App`), blank descriptions, or empty initial HTML until JavaScript finishes loading. Run your published URL through the free [Google and ChatGPT website check](/tools/site-check/) to see if search engines can read your headline and text at all.
-
-### 4. Check whether a standard tool can replace the stuck piece
-
-If your custom AI-built booking calendar or payment checkout keeps breaking, you do not have to keep prompting it. Embedding a standard Cal.com, Calendly, Stripe Payment Link, or Tally form into your AI-built site often fixes the whole headache in fifteen minutes with far less risk.
+- **Stop stacking 5 changes into 1 prompt.** Large prompts give the AI builder too many places to introduce bugs at once. If your tool has version history, revert to the last working version. Then ask for 1 small change at a time, and test the site after each change before you ask for the next one.
+- **Test the site as a real visitor.** Open your site in an incognito window on your phone, not just inside the builder preview on your laptop. Click through the main flow from start to finish and write down the exact step where it breaks. Knowing the exact step makes the bug much easier to fix, or to explain if you ask someone for help later.
+- **Check whether Google and ChatGPT can read the site.** AI-built sites often have default page titles like Vite App or My App, and blank initial HTML that search engines cannot read well. You can run your URL through my free [website check tool](/tools/site-check/) to see what Google and ChatGPT actually load when they visit your page.
+- **Replace broken custom features with a standard tool.** If an AI-built booking calendar, form, or checkout keeps breaking, check if a standard tool can replace that part in 15 minutes. Using Cal.com, Calendly, a Stripe Payment Link, or a Tally form is usually faster and more reliable than debugging custom code for a standard workflow.
 
 ## 5 signs it is time to hand it to an engineer
 
-Keep prompting on copy and layout changes, but stop and get technical help if you hit any of these five walls:
+If those 4 checks do not clear the issue, look for these 5 signs. Any one of them is a good reason to stop prompting and hand the code to an engineer.
 
-1. **Every fix breaks an unrelated screen:** That usually means the underlying code structure got tangled, and more prompts will keep shuffling the bug around instead of solving the root cause.
-2. **Customer logins, accounts, or private data are involved:** AI tools frequently leave database permissions open or mix up user sessions. That is not a safe area to guess on once real customer data enters the app.
-3. **Payments or subscriptions behave inconsistently:** Charging a customer twice, failing to unlock access after a Stripe payment, or losing orders when someone refreshes the page requires proper server-side checks.
-4. **Emails, forms, or webhooks fail silently:** The form says "Sent!" on screen, yet nothing reaches your inbox or CRM because of domain settings, spam filters, or missing server keys.
-5. **Deploying to your real domain or connecting external tools stalls:** Environment variables, DNS records, and API credentials are where non-technical builders lose days to tiny configuration mismatches.
+- **Every fix breaks an unrelated screen.** When fixing a button on one page breaks a layout or form somewhere else, the underlying code has gotten tangled. More prompts usually add more patches instead of fixing the cause.
+- **Your app handles customer logins, accounts, or private data.** Open database permissions or mixed user sessions are not safe to guess on. If customers log in or enter private information, you need someone who can verify the security rules in the code and database.
+- **Payments or subscriptions behave inconsistently.** Double charges, failed access unlocks, or orders that disappear when a user refreshes the page are hard to solve through trial-and-error prompts. Money and customer access need reliable logic behind them.
+- **Emails, forms, or webhooks fail silently.** The screen says Sent, but nothing arrives in your inbox or connected tool. Most of the time, the cause is DNS records, spam filters, or missing keys, and the AI builder does not have access to those external settings.
+- **Deploying to your real domain or connecting external tools stalls.** Getting stuck on environment variables, DNS settings, and API keys can waste days if you are guessing. An engineer can usually configure those pieces directly and verify that everything connects.
 
 ## You rarely need to rebuild from scratch
 
-Getting stuck at 90% does not mean your time was wasted. Having a working prototype—even a messy one—shows an engineer exactly what screens, fields, and behavior you want, which cuts out weeks of back-and-forth guessing.
+Getting stuck at 90% is not wasted time. A working prototype shows an engineer the exact screens, fields, and behavior you want, which cuts out weeks of guessing.
 
-In many cases, an engineer can audit what you already built, lock down the database, auth, payments, or form delivery, fix the root bugs, and get it onto your real domain without throwing away the whole project.
+In most cases, an engineer can audit what you already built, secure the authentication, data, payments, and forms, fix the root bugs, and get the site onto your real domain.
 
-If you are stuck right now, you can see how I handle fixed-price fixes on my [App Rescue page](/app-rescue/), or send me a quick note with your URL and what is breaking through my [contact page](/contact/)—I will tell you honestly whether it is a small fix you can do yourself, a targeted rescue, or better replaced with a simpler off-the-shelf tool.
+I help founders and business owners do this at fixed prices through my [App Rescue](/app-rescue/) page. If you have an AI-built site or tool that is stuck, send me your URL and a quick note on what is breaking through my [contact page](/contact/). I will take a look and tell you honestly whether your project needs a DIY fix, a targeted rescue, or an off-the-shelf tool instead.

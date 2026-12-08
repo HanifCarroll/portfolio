@@ -3,6 +3,7 @@ title: "Por qué tu sitio web no aparece en Google: 6 correcciones comunes"
 seoTitle: "Por qué tu sitio web no aparece en Google: 6 soluciones"
 description: "Lista práctica en lenguaje simple con los 6 motivos más frecuentes por los que un sitio de negocio chico o freelancer no aparece en Google y cómo corregir cada uno."
 pubDate: "2026-12-06T11:30:00-03:00"
+updatedDate: "2026-12-08"
 tags:
   - seo
   - google
@@ -11,70 +12,66 @@ tags:
 ctaVariant: general
 ---
 
-Muchos dueños de negocios chicos pagan por un sitio web prolijo, lo publican, buscan su propio servicio en Google un mes después y no encuentran nada. Cuando pasa eso, es fácil pensar que Google es una caja negra o que hace falta gastar fortunas en marketing.
+Muchos dueños de negocios chicos pagan por un sitio web, lo publican, buscan en Google un mes después y no encuentran nada. Cuando reviso sitios de negocios chicos que no aparecen en Google, veo repetirse los mismos 6 problemas básicos. Arreglarlos casi nunca requiere un abono caro. Por lo general, uno de estos 6 bloqueos simples le impide a Google mostrar tus páginas. Si querés ver primero qué detecta Google en tu sitio, pasalo por la [revisión gratuita para Google y ChatGPT](/es/tools/site-check/) que armé y después recorré los 6 arreglos.
 
-En la mayoría de los casos que veo, la causa real es mucho más simple. Uno de seis problemas básicos está impidiendo que Google entienda —o siquiera indexe— el sitio.
+## 1. Tu sitio sigue bloqueando a Google <!-- heading-id: 1-your-site-is-still-blocking-google -->
 
-Podés revisar varios de estos puntos en pocos segundos con la herramienta gratuita de [revisión de sitio para Google y ChatGPT](/es/tools/site-check/) y después recorrer esta lista.
+Bloquear a Google por accidente pasa mucho después de armar o rediseñar un sitio. WordPress, Webflow y Wix traen una opción `noindex` o una regla en `robots.txt` para evitar que los buscadores indexen el sitio mientras todavía está en construcción. Muchas veces nadie desactiva esa opción al publicar. Otro problema habitual son las direcciones duplicadas, donde `http`, `https`, `www` y sin `www` cargan por separado en vez de redirigir a una sola dirección `https` principal.
 
-## 1. Tu sitio todavía le dice a Google que no entre <!-- heading-id: 1-your-site-is-still-telling-google-to-stay-out -->
+Cómo corregirlo:
 
-Esto pasa mucho más seguido de lo que parece. Mientras se arma o rediseña un sitio, plataformas como WordPress, Webflow o Wix permiten ocultarlo de los buscadores con una etiqueta `noindex` o una regla en `robots.txt`. A veces nadie desactiva esa opción al publicar.
-
-Otro problema frecuente son las direcciones duplicadas: `http://tusitio.com`, `https://tusitio.com` y `https://www.tusitio.com` abren por separado en lugar de redirigir a una única dirección principal. Cuando pasa eso, Google divide el valor entre varias versiones de la misma página.
-
-**Cómo corregirlo:**
-- Buscá `site:tudominio.com` en Google. Si no aparece ninguna página, revisá primero las opciones de visibilidad para buscadores o `noindex`.
-- Configurá una redirección permanente `301` para que HTTP y `www` (o sin `www`) lleven a una sola versión con `https://`.
+- Buscá `site:tudominio.com` en Google para ver qué páginas tuyas están indexadas.
+- Revisá la opción `noindex` o el interruptor de visibilidad para buscadores en los ajustes del sitio y desactivalo para que Google pueda indexar tus páginas.
+- Configurá redirecciones `301` para que todas las variantes de tu dirección envíen a los visitantes y a Google a una sola URL `https` principal.
 
 ## 2. Todos tus servicios están apretados en una sola página vaga <!-- heading-id: 2-your-services-are-all-squeezed-onto-one-vague-page -->
 
-Si sos odontólogo, contratista o diseñador independiente y todo tu sitio es una portada más una página genérica de «Servicios» con tres viñetas, Google tiene muy poca información para mostrarte.
+La gente no busca «servicios generales» en Google. Busca lo que necesita hoy, como «implantes dentales en Belgrano», «restauración de muebles de cocina» o «mejorar velocidad de Shopify». Si metés todo lo que ofrecés en una sola página de Servicios con un par de párrafos cortos, a Google le cuesta relacionar tu sitio con esas búsquedas específicas.
 
-La gente casi nunca busca «servicios generales». Busca exactamente lo que necesita hoy: «implantes dentales en Belgrano», «restauración de muebles de cocina» o «mejorar velocidad de tienda Shopify». Un competidor que tiene una página de 400 palabras dedicada a ese servicio casi siempre supera a una portada generalista.
+Cómo corregirlo:
 
-**Cómo corregirlo:**
 - Anotá los 3 a 5 servicios que generan la mayor parte de tus ingresos.
-- Dale a cada uno su propia página con una dirección clara (por ejemplo `/reparacion-termotanques/` en lugar de `/servicio-2/`), explicando qué incluye, para quién sirve y cómo pedir presupuesto o turno.
+- Dale a cada servicio su propia página con una dirección simple, como `/reparacion-termotanques/` en lugar de `/servicio-2/`.
+- En cada página escribí qué incluye, para quién es y cómo puede reservar o pedir presupuesto quien entra.
 
-## 3. Los datos importantes están atrapados en imágenes o PDF <!-- heading-id: 3-important-details-are-trapped-inside-images-or-pdfs -->
+## 3. Los datos importantes están adentro de imágenes o PDF <!-- heading-id: 3-important-details-are-inside-images-or-pdfs -->
 
-Los folletos, menús, listas de precios y placas diseñadas en Canva se ven bien para una persona, pero Google y ChatGPT no leen el texto pegado adentro de una imagen igual que el texto real de una página. Peor todavía si el sitio muestra pantallas vacías hasta que carga mucho JavaScript: a veces los rastreadores ven una página casi en blanco.
+Los folletos, menús, listas de precios y placas de Canva se ven bien para una persona. El problema es que Google y ChatGPT no leen texto pegado dentro de una imagen igual que leen texto real en una página. Las pantallas de carga armadas con mucho JavaScript del lado del cliente generan un problema parecido porque el texto no está disponible enseguida.
 
-**Cómo corregirlo:**
-- Escribí tu titular, tus servicios, tu zona de atención, tus horarios y tus precios de referencia como texto real seleccionable en la página.
-- Dejá los PDF y flyers gráficos como descarga opcional, nunca como el único lugar donde figuran los datos clave del negocio.
+Cómo corregirlo:
+
+- Poné tu titular, servicios, zona de atención, horarios y precios de referencia directo en la página como texto real seleccionable.
+- Si igual querés ofrecer un menú o lista de precios para descargar, dejá el PDF como descarga opcional junto al texto real.
 
 ## 4. Tu sitio usa frases ingeniosas en vez de las palabras que busca la gente <!-- heading-id: 4-your-website-uses-clever-taglines-instead-of-the-words-buyers-type -->
 
-Muchos sitios abren con títulos como «Inicio | Estudio Norte» y titulares como «Hecho con pasión» o «Hacemos realidad tu visión». Nadie escribe «hecho con pasión» en Google.
+Un título como «Inicio | Estudio Norte» o un titular como «Hecho con pasión» puede sonar bien, pero no coincide con nada que la gente escriba en Google. Cuando tu página saltea las palabras comunes que usan tus clientes, los buscadores no tienen palabras claras para coincidir.
 
-Si los títulos y subtítulos de tus páginas no incluyen las palabras cotidianas que usan tus clientes cuando te buscan, Google tiene que adivinar a qué te dedicás.
+Cómo corregirlo:
 
-**Cómo corregirlo:**
-- Revisá la etiqueta `<title>` de tu portada y de cada página de servicio. Poné el servicio y la ubicación primero, y el nombre de tu negocio al final (por ejemplo, `Estudio contable para monotributistas en Rosario | Estudio Norte`).
-- Reescribí tu titular principal `<h1>` para que alguien nuevo entienda qué hacés en cinco segundos. Si querés ejemplos concretos, mirá [la prueba de los 5 segundos para sitios web](/es/blog/five-second-website-test-small-businesses/).
+- Poné tu servicio y ubicación primero en la etiqueta de título y el nombre de tu negocio al final. Por ejemplo: «Contabilidad para freelancers en Rosario | Estudio Norte».
+- Reescribí tu titular principal `H1` para que un visitante entienda qué hacés en 5 segundos. Podés usar mi [guía de la prueba de los 5 segundos](/es/blog/five-second-website-test-small-businesses/) para revisar el tuyo.
 
-## 5. Tu Perfil de Negocio de Google está incompleto o desactualizado <!-- heading-id: 5-your-google-business-profile-is-incomplete-or-out-of-sync -->
+## 5. Tu Perfil de Negocio de Google está incompleto o desactualizado <!-- heading-id: 5-your-google-business-profile-is-incomplete-or-out-of-date -->
 
-Para cualquier negocio que atiende en una zona específica, el Perfil de Negocio de Google suele tener más visibilidad que el sitio web propio, porque alimenta el bloque de Google Maps arriba de todo en los resultados locales.
+Para negocios locales, el Perfil de Negocio de Google es lo que aparece en el bloque de Google Maps arriba de los resultados comunes. Una categoría principal equivocada, campos de servicios vacíos, horarios viejos, falta de fotos o un nombre y teléfono distintos a los de tu sitio restan visibilidad local.
 
-Si tu ficha tiene una categoría principal equivocada, no lista servicios, tiene horarios viejos, no tiene fotos recientes o muestra un nombre o teléfono distinto al de tu sitio, perdés visibilidad local fácil de ganar.
+Cómo corregirlo:
 
-**Cómo corregirlo:**
-- Reclamá y verificá tu ficha, elegí la categoría principal más precisa, cargá cada servicio central y enlazá directo a la dirección principal de tu sitio.
-- Pediles reseñas honestas en Google a clientes conformes y respondelas. Podés repasar la configuración completa en mi [guía del Perfil de Negocio de Google](/es/guide/google-business-profile/).
+- Reclamá y verificá tu Perfil de Negocio de Google.
+- Elegí la categoría principal correcta y cargá tus servicios centrales.
+- Enlazá el perfil a la URL principal de tu sitio y revisá que el nombre, el teléfono y los horarios coincidan.
+- Pediles reseñas a clientes conformes y respondelas. Armé el paso a paso completo en mi [guía del Perfil de Negocio de Google](/es/guide/google-business-profile/).
 
-## 6. Ninguna página responde las preguntas previas a contratar <!-- heading-id: 6-no-page-on-your-site-answers-real-pre-sale-questions -->
+## 6. Ninguna página responde preguntas previas a contratar <!-- heading-id: 6-no-page-on-your-site-covers-real-pre-sale-questions -->
 
-Aunque tu portada explique qué hacés, muchos compradores empiezan su búsqueda con una duda antes de animarse a llamar: *«¿Cuánto tarda una reforma de baño?»*, *«¿Qué incluye un mantenimiento mensual?»* o *«¿Conviene contratar un freelancer o una agencia?»*.
+Quienes buscan contratar suelen hacer una pregunta antes de escribirle a nadie. Buscan cuánto tarda una reforma de baño, si hace falta permiso para una obra o si conviene un freelancer o una agencia. Si tu sitio solo tiene texto comercial, perdés esas búsquedas.
 
-Si tu sitio solo tiene texto comercial y ninguna respuesta útil, te perdés a toda la gente que investiga esas dudas en Google y ChatGPT.
+Cómo corregirlo:
 
-**Cómo corregirlo:**
-- Agregá una sección clara de preguntas y respuestas en cada página de servicio, o publicá 3 a 5 guías cortas respondiendo lo que te preguntan todas las semanas.
-- Usá [esta plantilla de 10 preguntas de clientes](/es/blog/turn-customer-questions-into-website-pages/) para elegir por cuáles empezar.
+- Agregá una sección de preguntas frecuentes en cada página de servicio.
+- O publicá 3 a 5 guías cortas que respondan las dudas que te hacen todas las semanas. Podés usar mi [plantilla para convertir preguntas de clientes en páginas](/es/blog/turn-customer-questions-into-website-pages/) para empezar.
 
-## Un orden simple para avanzar <!-- heading-id: a-simple-order-to-work-through-these -->
+## Un orden simple para trabajar en esto <!-- heading-id: a-simple-order-to-work-through-these -->
 
-No hace falta rehacer todo en un fin de semana. Pasá tu dirección por la [revisión gratuita de sitio](/es/tools/site-check/) para detectar bloqueos o títulos faltantes, ordená tu Perfil de Negocio de Google y después mejorá la página de tu servicio más rentable. Corregir esa base ya te deja por delante de la mayoría de los sitios de negocios chicos de tu rubro.
+No hace falta rehacer todo en un fin de semana. Primero pasá tu sitio por la [revisión gratuita de sitio](/es/tools/site-check/) para detectar bloqueos o títulos flojos. Después verificá y completá tu Perfil de Negocio de Google. Por último, mejorá la página de tu servicio más rentable.

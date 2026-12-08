@@ -9,85 +9,68 @@ tags:
   - small business
   - websites
 ctaVariant: general
+updatedDate: "2026-12-08"
 ---
 
-Most advice about showing up on Google or ChatGPT gets buried in technical terms fast. People start talking about canonical tags, crawl budgets, and entity graphs, and a small-business owner or freelancer closes the tab within two minutes.
+Most SEO advice gets buried in jargon like canonical tags, crawl budgets, and entity graphs. If you run a small business or freelance, you probably close the tab fast. I don't blame you. You don't need to learn SEO jargon to show up on Google or ChatGPT. You just need to understand how they read a site, test what they say about your business today, and fix the basic gaps. If you want to see what search engines read on your homepage first, you can run it through the free [website check tool](/tools/site-check/) I built.
 
-You do not need to learn SEO jargon to show up when customers search for what you do. You only need to understand how Google and ChatGPT read your website, test what they say about your business today, and fix the handful of plain gaps that keep them from recommending you.
+## How Google and ChatGPT decide who to recommend
 
-If you want to see what search engines and AI tools currently read on your homepage before going through this guide, you can run my free [Google and ChatGPT website check](/tools/site-check/).
+Think about asking a friend to recommend a dentist, a plumber, or a bookkeeper. Before your friend gives you a name, they need 3 plain facts: what you actually do, who and where you serve, and concrete reasons to trust you, like clear pricing, reviews, or real answers to common questions.
 
-## Think of ChatGPT like a friend recommending a local business
+Google and ChatGPT work the same way, except they only have the text on your site and your business listings. If your homepage only has vague slogans or text saved inside Canva images, Google and ChatGPT have nothing to match when someone searches for what you offer.
 
-Imagine a friend asks you to recommend a dentist, a plumber, or a bookkeeper in your city. You will only recommend someone if you can quickly answer three basic questions:
+## What I have seen work on my own sites
 
-1. **What do they actually do?** ("They do emergency residential plumbing and water heater replacements.")
-2. **Who and where do they serve?** ("Homeowners in Austin, usually same-day.")
-3. **Why should someone trust them?** ("Clear pricing, real reviews, and a site that answers normal customer questions.")
+I've seen how much plain text matters on two sites I built myself.
 
-Google and ChatGPT work the same way, except they cannot walk into your shop or hear your tone of voice. They only have the written words on your website and the business listings attached to your name.
+I built [BA Eventos](/projects/ba-eventos/) to list events in Buenos Aires, and about 30% of its visits have come from ChatGPT alongside growing Google search traffic for neighborhood queries. Each page lists the date, venue, neighborhood, and price in plain text.
 
-When a website opens with a vague line like "Elevated solutions for modern living" and puts all its services on one short page—or worse, inside images exported from Canva—neither Google nor ChatGPT has enough plain facts to match your business to a real question.
+I also built [Casamo](/projects/casamo/), an accommodation search app. Its first real sign-ups came directly from ChatGPT referrals and a plain-English guide I wrote to answer a specific traveler question.
 
-## What I have seen work on real sites
-
-This is not just theory for me. I have watched it happen on my own projects over the past few months:
-
-- On [BA Eventos](/projects/ba-eventos/), a Buenos Aires events site I built, roughly 30% of visits have come directly from ChatGPT alongside growing Google search traffic for neighborhood searches. The pages that show up are simple: each neighborhood and event page states the date, place, neighborhood, and price in plain text.
-- On [Casamo](/projects/casamo/), an accommodation search app I built, our first real sign-ups came directly from ChatGPT referrals and a plain-English guide answering a specific traveler question.
-
-In both cases, no secret tricks were involved. The pages just answered specific questions clearly, in normal words, without hiding the facts behind buzzwords or pop-ups.
+There are no secret tricks behind either result. I just put direct answers on the page in normal words.
 
 ## The 5-minute ChatGPT and Google self-test
 
-Before you change anything on your website, spend five minutes checking where you stand right now. Open ChatGPT (with web search on) and an incognito Google window, then test these five prompts using your own service and city:
+Before you edit anything, test what shows up today. Open ChatGPT with web search turned on, and open an incognito window in Google. Run these 5 prompts with your own details filled in:
 
-1. **Direct category search:** `"Who is a good [your service] in [your city or neighborhood]?"`
-2. **Specific problem search:** `"I need help with [specific problem you solve] in [your city]. Who should I contact?"`
-3. **Comparison or cost question:** `"How much does [your service] usually cost in [your city], and what should I watch out for?"`
-4. **Your own business name:** `"What does [your business name] do, where are they located, and how do you book with them?"`
-5. **Your best service plus your buyer:** `"Best [your service] for [type of customer, such as small businesses, families, or Shopify stores]"`
+1. "[Your service] in [your city]"
+2. "How do I solve [specific customer problem] in [your city]?"
+3. "How much does [your service] cost in [your city]?"
+4. "[Your business name]"
+5. "Best [your service] for [your type of buyer]"
 
-Look at two things in the results:
+Check 2 things in the results. First, see whether your business shows up at all. Second, look at the top 2 or 3 sites that show up instead of yours and note what they write in plain text that your site leaves out.
 
-- **Does your business show up at all?** If ChatGPT cannot even summarize what you do when you ask about your own name, the basics on your site or Google Business Profile are missing or blocked.
-- **Who shows up instead of you?** Open the top two or three websites that ChatGPT cites or Google ranks first. Notice what they write in plain text that your site leaves out—usually dedicated service pages, clear locations, real prices or starting ranges, and direct answers to common questions.
+## Five plain fixes to start with
 
-## Five plain fixes that make the biggest difference
+Once you see the gaps, start with these 5 fixes.
 
-If your test came up empty or weak, start with these five changes before paying anyone for a monthly SEO retainer.
+### 1. Check that crawlers aren't blocked
 
-### 1. Make sure Google and ChatGPT are not blocked
+Make sure your site doesn't have a noindex tag or a robots.txt rule blocking Google or OAI-SearchBot, which is OpenAI's search crawler. If crawlers are blocked, they can't read your pages at all. You can check for blocked crawlers with my free [website check tool](/tools/site-check/).
 
-Sometimes a developer leaves a `noindex` tag on a site after a redesign, or a website platform blocks AI search crawlers such as `OAI-SearchBot` in `robots.txt`. If crawlers are blocked, no amount of writing fixes the problem. The [website check tool](/tools/site-check/) flags both of those in a few seconds.
+### 2. Put what you do, who it's for, and where in your title and headline
 
-### 2. Say what you do, who it is for, and where you work in plain text
-
-Put the plain answer in your page title (the text that shows up in the browser tab and on Google) and in your main headline at the top of the page.
-
-Compare these two page titles:
+Your page title and main headline should state what you do, who you serve, and where you work. Skip generic greetings.
 
 | Weak title | Clear title |
 | --- | --- |
 | Home \| Studio Verde | Landscape Design and Garden Maintenance in Portland \| Studio Verde |
 | Welcome to Alex Consulting | Bookkeeping for Freelancers and Small Agencies \| Alex Rivera |
 
-The second version gives Google, ChatGPT, and a human visitor the exact match in one line.
-
 ### 3. Give each main service its own page
 
-If you offer three main services and list all three as short bullet points on your homepage, search engines have a hard time matching your site to someone searching specifically for one of them. Create one straightforward page per service that explains who it is for, what is included, roughly what it costs or how pricing works, and how to get started.
+Don't squeeze all of your services into a short list of bullets on your homepage. Give each main service its own page with the details a customer needs before contacting you. Separate service pages give Google and ChatGPT a direct match when someone searches for one specific service.
 
-### 4. Put real customer questions on your website
+### 4. Put real customer questions on your site
 
-Write down the ten questions people ask you over WhatsApp, email, or phone calls before they hire you. Answer them plainly on your service pages or in short standalone guides. ChatGPT pulls directly from clear question-and-answer paragraphs because they match how people phrase prompts. If you want a template for this, read [how to turn 10 customer questions into website pages](/blog/turn-customer-questions-into-website-pages/).
+Look through your WhatsApp messages, emails, and phone calls for the questions customers actually ask you. Put those questions and direct answers on your website. I wrote a guide on [turning customer questions into website pages](/blog/turn-customer-questions-into-website-pages/) if you want to see how to structure them.
 
-### 5. Keep your Google Business Profile and website aligned
+### 5. Keep your Google Business Profile aligned with your website
 
-For local businesses, Google and AI search tools cross-check your website against your Google Business Profile and public directories. Make sure your business name, address or service area, hours, phone number, and primary services match everywhere. You can check the basics in my [Google Business Profile guide](/guide/google-business-profile/).
+Make sure your Google Business Profile matches what is on your website. If you haven't set yours up or updated it in a while, my [Google Business Profile guide](/guide/google-business-profile/) covers the basics.
 
-## What you can safely ignore for now
+## What you can skip for now
 
-As a small-business owner or freelancer, you do not need to publish five generic blog posts a week, chase backlink schemes, or spend hours tweaking keyword percentages. Those tactics burn time without bringing in real inquiries.
-
-Focus on clarity first: make sure your site can be read, state clearly what you do and where you do it, give each service a real page, and answer the questions buyers actually ask before reaching out. Once that foundation is in place, run the five prompts again in a few weeks and compare the results.
+You don't need to publish 5 generic blog posts a week, chase backlink schemes, or obsess over keyword percentages. Fix the 5 basics first. Then wait a few weeks and rerun the 5 prompts from the self-test to compare.
