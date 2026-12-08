@@ -386,11 +386,26 @@ const faqs = [
 ];
 
 const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
+const canonicalUrl = new URL(sourcePath, Astro.site).toString();
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: seoTitle,
+  description,
+  url: canonicalUrl,
+  ...(locale === "es" ? { inLanguage: "es" } : {}),
+  provider: {
+    "@type": "Person",
+    name: "Hanif Carroll",
+    url: "https://www.hanifcarroll.com/",
+  },
+};
 ---
 
 <BaseLayout
   title={seoTitle}
   description={description}
+  jsonLd={jsonLd}
   showHeader={false}
   showFooterCta={false}
   showFooter={false}

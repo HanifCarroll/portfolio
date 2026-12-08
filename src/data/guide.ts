@@ -35,13 +35,37 @@ export const guideGroups = [
   },
 ] as const;
 
-const guideGroupsEs: Record<(typeof guideGroups)[number]["id"], { title: string; description: string }> = {
-  "get-found": { title: "Cómo aparecer en búsquedas y conseguir clientes", description: "Herramientas para aparecer en los resultados de búsqueda y para que tus clientes puedan reservar o comprar." },
-  "get-paid": { title: "Cómo cobrar y llevar las cuentas", description: "Herramientas para cobrar, enviar facturas y registrar cuánto ganás y cuánto gastás." },
-  "day-to-day": { title: "Cómo organizar el día a día", description: "Herramientas para gestionar clientes, pedidos, archivos y el trabajo del equipo." },
-  "save-time": { title: "Cómo ahorrar tiempo", description: "Formas de copiar y actualizar datos de manera automática en tus aplicaciones, sin que tu equipo tenga que hacerlo." },
-  "stay-safe": { title: "Cómo proteger tus cuentas", description: "Pasos para proteger tus cuentas y asegurarte de que estén a nombre del negocio." },
-  concepts: { title: "Conceptos útiles", description: "Explicaciones breves de términos que vas a escuchar cuando compres software." },
+const guideGroupsEs: Record<
+  (typeof guideGroups)[number]["id"],
+  { title: string; description: string }
+> = {
+  "get-found": {
+    title: "Cómo aparecer en búsquedas y conseguir clientes",
+    description:
+      "Herramientas para aparecer en los resultados de búsqueda y para que tus clientes puedan reservar o comprar.",
+  },
+  "get-paid": {
+    title: "Cómo cobrar y llevar las cuentas",
+    description:
+      "Herramientas para cobrar, enviar facturas y registrar cuánto ganás y cuánto gastás.",
+  },
+  "day-to-day": {
+    title: "Cómo organizar el día a día",
+    description: "Herramientas para gestionar clientes, pedidos, archivos y el trabajo del equipo.",
+  },
+  "save-time": {
+    title: "Cómo ahorrar tiempo",
+    description:
+      "Formas de copiar y actualizar datos de manera automática en tus aplicaciones, sin que tu equipo tenga que hacerlo.",
+  },
+  "stay-safe": {
+    title: "Cómo proteger tus cuentas",
+    description: "Pasos para proteger tus cuentas y asegurarte de que estén a nombre del negocio.",
+  },
+  concepts: {
+    title: "Conceptos útiles",
+    description: "Explicaciones breves de términos que vas a escuchar cuando compres software.",
+  },
 };
 
 export const getGuideGroups = (locale: Locale) =>
@@ -60,8 +84,10 @@ export const guideCopy = {
   en: {
     title: "Business tools guide",
     seoTitle: "Business tools guide for small businesses | Hanif Carroll",
-    description: "Plain explanations of the tools small businesses use, from booking and payments to passwords. Find your problem, then read what solves it, the popular choices, and what to watch for.",
-    intro: "For owners of small businesses who want to know which tools they need and what to watch for. Find your problem in the list below, or browse the tools by what you want to do.",
+    description:
+      "Plain explanations of small-business tools, from booking and payments to passwords. Find your problem, compare options, and see what to watch for.",
+    intro:
+      "For owners of small businesses who want to know which tools they need and what to watch for. Find your problem in the list below, or browse the tools by what you want to do.",
     findProblem: "Find your problem",
     searchLabel: "Search problems or tools",
     searchPlaceholder: "Search problems or tools…",
@@ -88,8 +114,10 @@ export const guideCopy = {
   es: {
     title: "Guía de herramientas para negocios",
     seoTitle: "Guía de herramientas para negocios chicos | Hanif Carroll",
-    description: "Explicaciones simples de las herramientas que usan los negocios chicos, desde los turnos y los cobros hasta las contraseñas. Buscá tu problema y leé cómo resolverlo, qué opciones se usan y qué revisar.",
-    intro: "Para dueños de negocios chicos que quieren saber qué herramientas necesitan y qué revisar. Buscá tu problema en la lista de abajo o mirá las herramientas según lo que quieras hacer.",
+    description:
+      "Explicaciones simples de herramientas para negocios chicos, de turnos y cobros a contraseñas. Buscá tu problema, compará opciones y mirá qué revisar.",
+    intro:
+      "Para dueños de negocios chicos que quieren saber qué herramientas necesitan y qué revisar. Buscá tu problema en la lista de abajo o mirá las herramientas según lo que quieras hacer.",
     findProblem: "Buscá tu problema",
     searchLabel: "Buscar problemas o herramientas",
     searchPlaceholder: "Buscá un problema o herramienta…",
@@ -97,7 +125,8 @@ export const guideCopy = {
     allProblems: "Todos",
     browseByGoal: "Explorá según tu objetivo",
     filterByGoal: "Filtrar problemas por objetivo",
-    noResults: "No encontré problemas ni temas que coincidan. Probá con otra palabra o contame qué pasa.",
+    noResults:
+      "No encontré problemas ni temas que coincidan. Probá con otra palabra o contame qué pasa.",
     onThisPage: "En esta guía",
     or: " o ",
     contactBefore: "¿No encontrás tu problema? ",
@@ -118,7 +147,7 @@ export const guideCopy = {
 /** Tool names are the bold labels in an entry's "Popular choices" list. */
 export const guideTools = (body = "", locale: Locale = "en") =>
   [
-    ...(body.split(`## ${guideSections["popular-choices"][locale]}`)[1]?.split("\n## ")[0] ?? "").matchAll(
-      /^- \*\*(.+?)\*\*/gm,
-    ),
+    ...(
+      body.split(`## ${guideSections["popular-choices"][locale]}`)[1]?.split("\n## ")[0] ?? ""
+    ).matchAll(/^- \*\*(.+?)\*\*/gm),
   ].map((match) => match[1]);

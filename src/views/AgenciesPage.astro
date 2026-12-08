@@ -37,11 +37,25 @@ const copy = {
 		closing: '¿Necesitás ayuda con el desarrollo de un proyecto?',
 	},
 }[locale];
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Service',
+	name: copy.title,
+	description: copy.description,
+	url: new URL(Astro.url.pathname, Astro.site).toString(),
+	...(locale === 'es' ? { inLanguage: 'es' } : {}),
+	provider: {
+		'@type': 'Person',
+		name: 'Hanif Carroll',
+		url: 'https://www.hanifcarroll.com/',
+	},
+};
 ---
 
 <BaseLayout
 	title={`${copy.title} | Hanif Carroll`}
 	description={copy.description}
+	jsonLd={jsonLd}
 	showFooterCta={false}
 >
 	<div class:list={[shellClass, 'pt-12 pb-[clamp(6rem,12vw,10rem)] lg:pt-20']}>

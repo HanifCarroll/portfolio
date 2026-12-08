@@ -20,6 +20,21 @@ const updateDate = isNow && lastUpdated && locale === 'es'
 	? new Date(lastUpdated).toLocaleDateString(dictionary.locale.format, { dateStyle: 'long', timeZone: 'UTC' })
 	: lastUpdated;
 const pageTitle = isNow ? (locale === 'es' ? 'Ahora' : 'Now') : title;
+const jsonLd = isNow
+	? undefined
+	: {
+			'@context': 'https://schema.org',
+			'@type': 'WebPage',
+			name: title,
+			description,
+			url: new URL(Astro.url.pathname, Astro.site).toString(),
+			...(locale === 'es' ? { inLanguage: 'es' } : {}),
+			author: {
+				'@type': 'Person',
+				name: 'Hanif Carroll',
+				url: 'https://www.hanifcarroll.com/',
+			},
+		};
 ---
 
 <EssayPage
@@ -29,6 +44,7 @@ const pageTitle = isNow ? (locale === 'es' ? 'Ahora' : 'Now') : title;
 	deck={isNow ? undefined : description}
 	meta={isNow && updateDate ? `${dictionary.date.lastUpdated}: ${updateDate}` : undefined}
 	robots={isNow ? 'noindex, follow' : undefined}
+	jsonLd={jsonLd}
 	bodyClass={`hc-${kind}`}
 >
 	<Content />

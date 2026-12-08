@@ -119,6 +119,134 @@ describe("analyzeSite & formatSiteCheckReport", () => {
     expect(serialized).not.toMatch(/\bproof\b/i);
     expect(serialized).not.toMatch(/\bcleanly\b/i);
   });
+
+  test("gives title-shortening fix when only the title is too long (EN and ES)", () => {
+    const longTitleHtml = strongHtml.replace(
+      "<title>Plumbing Repair in Austin, TX | Cedar Creek Plumbing</title>",
+      "<title>Websites, tools, and automations for small businesses | Hanif Carroll</title>",
+    );
+    const analysis = analyzeSite({
+      requestedUrl: "https://cedarcreekplumbing.example/",
+      finalUrl: "https://cedarcreekplumbing.example/",
+      statusCode: 200,
+      html: longTitleHtml,
+      robotsTxt: "User-agent: *\nAllow: /\n",
+      xRobotsTag: null,
+    });
+    const titleCheck = analysis.checks.find((c) => c.id === "title_and_snippet");
+    expect(titleCheck?.status).toBe("warn");
+
+    const enReport = formatSiteCheckReport(analysis, "en");
+    const enTitleCheck = enReport.checks.find((c) => c.id === "title_and_snippet")!;
+    expect(enTitleCheck.finding).toContain("69 characters");
+    expect(enTitleCheck.fix).toContain("45 to 60 characters");
+    expect(enTitleCheck.fix).not.toContain("meta description");
+
+    const esReport = formatSiteCheckReport(analysis, "es");
+    const esTitleCheck = esReport.checks.find((c) => c.id === "title_and_snippet")!;
+    expect(esTitleCheck.finding).toContain("69 caracteres");
+    expect(esTitleCheck.fix).toContain("45 y 60 caracteres");
+    expect(esTitleCheck.fix).not.toContain("meta descripción");
+
+    expect(JSON.stringify(enReport)).not.toMatch(/\b(proof|cleanly)\b/i);
+    expect(JSON.stringify(esReport)).not.toMatch(/\b(proof|cleanly)\b/i);
+  });
+
+  test("flags overly long meta descriptions with tightening advice (EN and ES)", () => {
+    const longDesc =
+      "Licensed residential plumbing repair, water heater installation, drain clearing, and emergency leak fixes across Austin, Texas, with fixed upfront quotes before any work starts.";
+    const longDescHtml = strongHtml.replace(
+      '<meta name="description" content="Licensed residential plumbing repair, water heater installation, and emergency leak fixes across Austin, Texas. Fixed upfront quotes." />',
+      `<meta name="description" content="${longDesc}" />`,
+    );
+    const analysis = analyzeSite({
+      requestedUrl: "https://cedarcreekplumbing.example/",
+      finalUrl: "https://cedarcreekplumbing.example/",
+      statusCode: 200,
+      html: longDescHtml,
+      robotsTxt: "User-agent: *\nAllow: /\n",
+      xRobotsTag: null,
+    });
+    const titleCheck = analysis.checks.find((c) => c.id === "title_and_snippet");
+    expect(titleCheck?.status).toBe("warn");
+
+    const enReport = formatSiteCheckReport(analysis, "en");
+    const enTitleCheck = enReport.checks.find((c) => c.id === "title_and_snippet")!;
+    expect(enTitleCheck.finding).toContain(`${longDesc.length} characters`);
+    expect(enTitleCheck.fix).toContain("120 to 155 characters");
+
+    const esReport = formatSiteCheckReport(analysis, "es");
+    const esTitleCheck = esReport.checks.find((c) => c.id === "title_and_snippet")!;
+    expect(esTitleCheck.finding).toContain(`${longDesc.length} caracteres`);
+    expect(esTitleCheck.fix).toContain("entre 120 y 155 caracteres");
+
+    expect(JSON.stringify(enReport)).not.toMatch(/\b(proof|cleanly)\b/i);
+    expect(JSON.stringify(esReport)).not.toMatch(/\b(proof|cleanly)\b/i);
+  });
+
+  test("mentions both title and description when both need fixing (EN and ES)", () => {
+    const bothBadHtml = strongHtml
+      .replace(
+        "<title>Plumbing Repair in Austin, TX | Cedar Creek Plumbing</title>",
+        "<title>Websites, tools, and automations for small businesses | Hanif Carroll</title>",
+      )
+      .replace(
+        '<meta name="description" content="Licensed residential plumbing repair, water heater installation, and emergency leak fixes across Austin, Texas. Fixed upfront quotes." />',
+        '<meta name="description" content="Too short." />',
+      );
+    const analysis = analyzeSite({
+      requestedUrl: "https://cedarcreekplumbing.example/",
+      finalUrl: "https://cedarcreekplumbing.example/",
+      statusCode: 200,
+      html: bothBadHtml,
+      robotsTxt: "User-agent: *\nAllow: /\n",
+      xRobotsTag: null,
+    });
+    const enReport = formatSiteCheckReport(analysis, "en");
+    const enTitleCheck = enReport.checks.find((c) => c.id === "title_and_snippet")!;
+    expect(enTitleCheck.fix).toContain("45 to 60 characters");
+    expect(enTitleCheck.fix).toContain("120 to 155 character meta description");
+
+    const esReport = formatSiteCheckReport(analysis, "es");
+    const esTitleCheck = esReport.checks.find((c) => c.id === "title_and_snippet")!;
+    expect(esTitleCheck.fix).toContain("45 y 60 caracteres");
+    expect(esTitleCheck.fix).toContain("120 a 155 caracteres");
+
+    expect(JSON.stringify(enReport)).not.toMatch(/\b(proof|cleanly)\b/i);
+    expect(JSON.stringify(esReport)).not.toMatch(/\b(proof|cleanly)\b/i);
+  });
+
+  test("extracts preview snippet from <main> instead of skip links and nav", () => {
+    const navHeavyHtml = `<!doctype html>
+<html lang="en">
+<head>
+  <title>Plumbing Repair in Austin, TX | Cedar Creek Plumbing</title>
+  <meta name="description" content="Licensed residential plumbing repair, water heater installation, and emergency leak fixes across Austin, Texas. Fixed upfront quotes." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://cedarcreekplumbing.example/" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header><nav>Home Projects How I work Blog Contact Book a call</nav></header>
+  <main>
+    <header>
+      <h1>Real headline for visitors</h1>
+      <p>Real page content explaining what we build and how to get started.</p>
+    </header>
+  </main>
+</body>
+</html>`;
+    const analysis = analyzeSite({
+      requestedUrl: "https://cedarcreekplumbing.example/",
+      finalUrl: "https://cedarcreekplumbing.example/",
+      statusCode: 200,
+      html: navHeavyHtml,
+      robotsTxt: null,
+      xRobotsTag: null,
+    });
+    expect(analysis.preview.snippet.startsWith("Real headline for visitors")).toBe(true);
+    expect(analysis.preview.snippet).not.toContain("Skip to content");
+  });
 });
 
 describe("fetchSiteForCheck", () => {

@@ -10,13 +10,14 @@ interface Props {
 	deck?: string;
 	meta?: string;
 	robots?: string;
+	jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 	bodyClass?: string;
 }
 
-const { title, pageTitle, description, deck, meta, robots, bodyClass = '' } = Astro.props;
+const { title, pageTitle, description, deck, meta, robots, jsonLd, bodyClass = '' } = Astro.props;
 ---
 
-<BaseLayout title={pageTitle} description={description} robots={robots} bodyClass={bodyClass}>
+<BaseLayout title={pageTitle} description={description} jsonLd={jsonLd} robots={robots} bodyClass={bodyClass}>
 	<article class:list={[shellClass, 'pb-[clamp(6rem,12vw,10rem)]']}>
 		<header class='max-w-measure pt-12 pb-[clamp(3rem,6vw,5rem)] lg:pt-20' data-motion-intro>
 			<h1 class={pageTitleClass} data-motion='headline'>

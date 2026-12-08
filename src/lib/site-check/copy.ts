@@ -126,7 +126,52 @@ function formatCheck(item: SiteCheckItemAnalysis, locale: Locale): FormattedChec
             : "Write a clear 45 to 60 character title naming your main service, who or where you serve, and your business name.",
         };
       }
-      if (!hasDescription || descriptionLength < 40 || titleLength > 68) {
+      const titleTooLong = titleLength > 68;
+      const descMissingOrShort = !hasDescription || descriptionLength < 40;
+      const descTooLong = descriptionLength > 165;
+      if (titleTooLong || descMissingOrShort || descTooLong) {
+        if (titleTooLong && (descMissingOrShort || descTooLong)) {
+          return {
+            id: item.id,
+            status: item.status,
+            statusLabel,
+            label: isEs ? "Título y descripción en Google" : "Page title and search description",
+            finding: isEs
+              ? `El título tiene ${titleLength} caracteres (Google suele cortarlo después de 60) y la meta descripción ${!hasDescription ? "falta" : descTooLong ? `tiene ${descriptionLength} caracteres` : `es muy corta (${descriptionLength} caracteres)`}.`
+              : `Your page title is ${titleLength} characters (Google often cuts titles past 60) and your meta description ${!hasDescription ? "is missing" : descTooLong ? `is ${descriptionLength} characters` : `is very short (${descriptionLength} characters)`}.`,
+            fix: isEs
+              ? "Acortá el título a entre 45 y 60 caracteres y escribí una meta descripción clara de 120 a 155 caracteres que diga qué hacés, para quién y cuál es el primer paso."
+              : "Shorten the page title to 45 to 60 characters and write a clear 120 to 155 character meta description explaining what you do, who it is for, and the first step.",
+          };
+        }
+        if (titleTooLong) {
+          return {
+            id: item.id,
+            status: item.status,
+            statusLabel,
+            label: isEs ? "Título y descripción en Google" : "Page title and search description",
+            finding: isEs
+              ? `El título tiene ${titleLength} caracteres y Google probablemente lo corte en los resultados.`
+              : `Your page title is ${titleLength} characters, so Google will likely cut off the end.`,
+            fix: isEs
+              ? "Acortá el título de la página a entre 45 y 60 caracteres, poniendo primero tu servicio principal y al final el nombre de tu negocio."
+              : "Shorten the page title to 45 to 60 characters, putting your main service first and your business name at the end.",
+          };
+        }
+        if (descTooLong) {
+          return {
+            id: item.id,
+            status: item.status,
+            statusLabel,
+            label: isEs ? "Título y descripción en Google" : "Page title and search description",
+            finding: isEs
+              ? `La meta descripción tiene ${descriptionLength} caracteres y Google probablemente la corte en los resultados.`
+              : `Your meta description is ${descriptionLength} characters, so Google will likely cut off the end.`,
+            fix: isEs
+              ? "Acortá la meta descripción a entre 120 y 155 caracteres para que el resumen completo entre en Google."
+              : "Tighten the meta description to 120 to 155 characters so the full summary fits in Google results.",
+          };
+        }
         return {
           id: item.id,
           status: item.status,
@@ -136,13 +181,9 @@ function formatCheck(item: SiteCheckItemAnalysis, locale: Locale): FormattedChec
             ? isEs
               ? "Tenés un buen título, pero falta la meta descripción, así que Google inventa un fragmento al azar."
               : "You have a usable page title, but the meta description is missing, so Google pulls a random snippet from the page."
-            : titleLength > 68
-              ? isEs
-                ? `El título tiene ${titleLength} caracteres y Google probablemente lo corte en los resultados.`
-                : `Your page title is ${titleLength} characters, so Google will likely cut off the end.`
-              : isEs
-                ? `La meta descripción es muy corta (${descriptionLength} caracteres).`
-                : `Your meta description is very short (${descriptionLength} characters).`,
+            : isEs
+              ? `La meta descripción es muy corta (${descriptionLength} caracteres).`
+              : `Your meta description is very short (${descriptionLength} characters).`,
           fix: isEs
             ? "Agregá una descripción en una o dos frases claras (120 a 155 caracteres) que diga qué resolvés y cuál es el primer paso."
             : "Add a clear 120 to 155 character meta description explaining what you do, who it is for, and the first step.",

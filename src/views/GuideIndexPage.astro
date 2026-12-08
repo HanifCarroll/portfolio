@@ -36,9 +36,22 @@ const groups = guideGroups
 		return { ...group, entries: topics };
 	})
 	.filter((group) => group.entries.length > 0);
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: copy.title,
+	description: copy.description,
+	url: new URL(Astro.url.pathname, Astro.site).toString(),
+	...(locale === 'es' ? { inLanguage: 'es' } : {}),
+	author: {
+		'@type': 'Person',
+		name: 'Hanif Carroll',
+		url: 'https://www.hanifcarroll.com/',
+	},
+};
 ---
 
-<BaseLayout title={copy.seoTitle} description={copy.description}>
+<BaseLayout title={copy.seoTitle} description={copy.description} jsonLd={jsonLd}>
 	<div class='bg-canvas'>
 		<div class:list={[shellClass, 'pt-12 pb-12 lg:pt-20 lg:pb-16']}>
 			<header class='max-w-[44rem]'>

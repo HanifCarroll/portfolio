@@ -214,18 +214,36 @@ function extractJsonLdTypes(html: string): string[] {
   return [...types];
 }
 
-function extractVisibleText(html: string): { wordCount: number; snippet: string } {
-  const bodyMatch = /<body\b[^>]*>([\s\S]*?)<\/body>/i.exec(html);
-  const region = bodyMatch ? bodyMatch[1] : html;
-  const stripped = region
+function stripNonContentTags(region: string): string {
+  return region
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
     .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, " ")
     .replace(/<template\b[^>]*>[\s\S]*?<\/template>/gi, " ")
-    .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, " ");
-  const text = cleanText(stripped);
-  const words = text ? text.split(/\s+/).filter(Boolean) : [];
-  const snippet = text.length > 220 ? `${text.slice(0, 217).trimEnd()}…` : text;
+    .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, " ")
+    .replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi, " ");
+}
+
+function extractVisibleText(html: string): { wordCount: number; snippet: string } {
+  const bodyMatch = /<body\b[^>]*>([\s\S]*?)<\/body>/i.exec(html);
+  const bodyRegion = bodyMatch ? bodyMatch[1] : html;
+  const bodyText = cleanText(stripNonContentTags(bodyRegion));
+  const words = bodyText ? bodyText.split(/\s+/).filter(Boolean) : [];
+
+  const mainMatch = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(bodyRegion);
+  const mainText = mainMatch ? cleanText(stripNonContentTags(mainMatch[1])) : "";
+  const snippetSource =
+    mainText ||
+    cleanText(
+      stripNonContentTags(
+        bodyRegion.replace(
+          /<a\b[^>]*class\s*=\s*["'][^"']*skip[^"']*["'][^>]*>[\s\S]*?<\/a>/gi,
+          " ",
+        ),
+      ),
+    );
+  const snippet =
+    snippetSource.length > 220 ? `${snippetSource.slice(0, 217).trimEnd()}…` : snippetSource;
   return { wordCount: words.length, snippet };
 }
 
@@ -344,6 +362,7 @@ export function analyzeSite(input: SiteCheckInput): SiteAnalysis {
   const titleGeneric = !title || GENERIC_TITLES.has(title.toLowerCase()) || title.length < 12;
   const descriptionMissing = !description || description.length < 40;
   const titleTooLong = title.length > 68;
+  const descriptionTooLong = description.length > 165;
   if (!title || titleGeneric) {
     checks.push({
       id: "title_and_snippet",
@@ -356,9 +375,10 @@ export function analyzeSite(input: SiteCheckInput): SiteAnalysis {
         hasDescription: Boolean(description),
         descriptionLength: description.length,
         titleTooLong,
+        descriptionTooLong,
       },
     });
-  } else if (descriptionMissing || titleTooLong) {
+  } else if (descriptionMissing || titleTooLong || descriptionTooLong) {
     checks.push({
       id: "title_and_snippet",
       status: "warn",
@@ -370,6 +390,7 @@ export function analyzeSite(input: SiteCheckInput): SiteAnalysis {
         hasDescription: Boolean(description),
         descriptionLength: description.length,
         titleTooLong,
+        descriptionTooLong,
       },
     });
   } else {
@@ -384,6 +405,7 @@ export function analyzeSite(input: SiteCheckInput): SiteAnalysis {
         hasDescription: true,
         descriptionLength: description.length,
         titleTooLong: false,
+        descriptionTooLong: false,
       },
     });
   }

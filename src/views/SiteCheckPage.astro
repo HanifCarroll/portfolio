@@ -17,7 +17,7 @@ const locale = getLocale(Astro.currentLocale);
 const isEs = locale === 'es';
 
 const title = isEs
-	? 'Revisión gratuita de Google y ChatGPT para tu sitio web | Hanif Carroll'
+	? 'Revisión web para Google y ChatGPT | Hanif Carroll'
 	: 'Free Google and ChatGPT website check | Hanif Carroll';
 const description = isEs
 	? 'Pegá la dirección de tu sitio web y mirá en segundos qué leen Google y ChatGPT, qué está frenando tus consultas y las 3 mejoras para hacer primero.'
@@ -236,7 +236,7 @@ const jsonLd = {
 					<button
 						type='button'
 						class:list={['cursor-pointer border-0 bg-transparent p-0 font-sans text-[0.9375rem] font-medium text-ink', underlineClass]}
-						data-site-check-example='https://www.hanifcarroll.com/'
+						data-site-check-example={isEs ? 'https://www.hanifcarroll.com/es/' : 'https://www.hanifcarroll.com/'}
 					>
 						{formCopy.tryExample}
 					</button>
