@@ -38,7 +38,7 @@ Before you replace a site you already paid for, check for 4 common problems:
 
 - **A vague top headline.** If visitors can't tell what you do right away, your homepage fails the [5-second website test](/blog/five-second-website-test-small-businesses/).
 - **All of your services crammed into one paragraph.** Visitors shouldn't have to read through one dense block of text to figure out whether you offer what they need.
-- **A contact form that doesn't work well on mobile.** Sometimes the form is hidden, sometimes it is broken, and sometimes it has 12 fields when someone is trying to reach you from their phone.
+- **A contact form that doesn't work well on mobile.** Sometimes the form is hidden, sometimes it's broken, and sometimes it has 12 fields when someone is trying to reach you from their phone.
 - **Key facts that Google and ChatGPT can't read.** If search engines and AI tools can't read the basic details on your site, you can check your pages with the [website check tool](/tools/site-check/).
 
 Fixing those 4 problems on your current platform costs a fraction of a full rebuild, and you can usually get it done in days to 2 weeks.
@@ -57,4 +57,4 @@ Before you pay for a rebuild, ask yourself 3 questions:
 
 - **What exact problem stops visitors today?** If you can't name the problem, a new site probably won't fix it.
 - **Who will edit text and prices 6 months from now?** Make sure you know who will handle regular updates before you pick a platform.
-- **What is the smallest change that could bring in more inquiries this month?** Sometimes the answer is a custom feature, and sometimes it is just clearer copy and a working contact form.
+- **What is the smallest change that could bring in more inquiries this month?** Sometimes the answer is a custom feature, and sometimes it's just clearer copy and a working contact form.

@@ -20,7 +20,7 @@ Think about asking a friend to recommend a dentist, a plumber, or a bookkeeper. 
 
 Google and ChatGPT work the same way, except they only have the text on your site and your business listings. If your homepage only has vague slogans or text saved inside Canva images, Google and ChatGPT have nothing to match when someone searches for what you offer.
 
-## What I have seen work on my own sites
+## What I've seen work on my own sites <!-- heading-id: what-i-have-seen-work-on-my-own-sites -->
 
 I've seen how much plain text matters on two sites I built myself.
 

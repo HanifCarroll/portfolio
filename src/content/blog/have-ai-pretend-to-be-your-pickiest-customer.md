@@ -12,7 +12,7 @@ ctaVariant: general
 updatedDate: "2026-12-08"
 ---
 
-When you build your own website, pricing page, or booking form, you already know what everything means. You skim right past the parts that confuse a stranger. Friends and family rarely help much here either, because they are usually too polite to tell you what actually threw them off.
+When you build your own website, pricing page, or booking form, you already know what everything means. You skim right past the parts that confuse a stranger. Friends and family rarely help much here either, because they're usually too polite to tell you what actually threw them off.
 
 One of the highest-return non-technical AI habits I use is having ChatGPT or Claude role-play 3 picky first-time customers and review my pages. You can run the whole thing in 10 minutes, and you don't need to hire testers or set up any special tools.
 
@@ -65,7 +65,7 @@ Rules:
 
 ChatGPT and Claude will give you a lot of feedback, and you shouldn't act on all of it. I filter the output with 3 rules:
 
-- **Fix anything repeated across all 3 personas right away.** If the impatient visitor, the cautious visitor, and the comparison shopper all flag the same confusing line or missing detail, that is a real problem.
+- **Fix anything repeated across all 3 personas right away.** If the impatient visitor, the cautious visitor, and the comparison shopper all flag the same confusing line or missing detail, that's a real problem.
 - **Act on missing facts, not vague style opinions.** Pay attention when a persona asks for price ranges, turnaround times, or clearer button labels. Skip generic suggestions about tone or style.
 - **Rewrite unclear lines in your own voice.** Don't paste stiff AI text straight onto your site. Use the feedback to see what is missing, then write the fix the way you would actually say it to a customer.
 

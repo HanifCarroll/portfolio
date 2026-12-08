@@ -14,13 +14,13 @@ updatedDate: "2026-12-08"
 
 When small-business owners hear they should create content for Google and ChatGPT, most of them picture stiff, generic blog posts that nobody reads. I always recommend skipping that approach. You don't need to invent SEO topics from scratch. Your best website pages are already in your WhatsApp messages, Instagram DMs, email, and phone calls.
 
-Every time a client asks you a real question before hiring you, they are telling you what needs to be on your site.
+Every time a client asks you a real question before hiring you, they're telling you what needs to be on your site.
 
 ## Why real customer questions work so well
 
 When someone asks ChatGPT a specific cost or comparison question, like roof repair cost in Denver or Shopify vs. Squarespace for a small skincare brand, ChatGPT quotes pages that give a direct, honest answer with clear structure instead of 6 paragraphs of filler.
 
-A plain 500-word page with real ranges, timelines, and tradeoffs helps in two ways. First, it gives search engines and AI tools clear facts they can cite. Second, it answers buyer doubts before those buyers even message you. That is much more useful than another generic post written just to have something on your blog.
+A plain 500-word page with real ranges, timelines, and tradeoffs helps in two ways. First, it gives search engines and AI tools clear facts they can cite. Second, it answers buyer doubts before those buyers even message you. That's much more useful than another generic post written just to have something on your blog.
 
 ## Step 1: Collect your 10 real questions
 

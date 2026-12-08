@@ -1,6 +1,6 @@
 ---
-title: "Why your website is not showing up on Google: 6 common fixes"
-seoTitle: "Why Your Website Is Not Showing Up on Google: 6 Fixes"
+title: "Why your website isn't showing up on Google: 6 common fixes"
+seoTitle: "Why Your Website Isn't Showing Up on Google: 6 Fixes"
 description: "A plain-English diagnostic checklist covering the 6 most common reasons small-business and freelancer websites stay invisible on Google—and how to fix each one."
 pubDate: "2026-12-06T11:30:00-03:00"
 tags:
@@ -12,11 +12,11 @@ ctaVariant: general
 updatedDate: "2026-12-08"
 ---
 
-A lot of small-business owners pay for a website, publish it, search Google a month later, and find nothing. When I look at small-business sites that do not show up on Google, I see the same 6 basic issues repeatedly. Fixing them rarely requires an expensive retainer. Usually, one of 6 simple problems is blocking Google from showing your pages. If you want to check what Google can see on your site first, run it through the free [Google and ChatGPT website check](/tools/site-check/) I built. Then go through the 6 fixes below.
+A lot of small-business owners pay for a website, publish it, search Google a month later, and find nothing. When I look at small-business sites that don't show up on Google, I see the same 6 basic issues repeatedly. Fixing them rarely requires an expensive retainer. Usually, one of 6 simple problems is blocking Google from showing your pages. If you want to check what Google can see on your site first, run it through the free [Google and ChatGPT website check](/tools/site-check/) I built. Then go through the 6 fixes below.
 
 ## 1. Your site is still blocking Google
 
-Blocking Google by accident happens a lot after a build or a redesign. WordPress, Webflow, and Wix all have a noindex setting or a robots.txt rule that stops search engines from indexing your site while you are still building it. People often forget to turn that setting off when they publish. Another common problem is having split addresses, where http, https, www, and non-www all load separately instead of redirecting to one main https URL.
+Blocking Google by accident happens a lot after a build or a redesign. WordPress, Webflow, and Wix all have a noindex setting or a robots.txt rule that stops search engines from indexing your site while you're still building it. People often forget to turn that setting off when they publish. Another common problem is having split addresses, where http, https, www, and non-www all load separately instead of redirecting to one main https URL.
 
 How to fix this:
 
@@ -26,7 +26,7 @@ How to fix this:
 
 ## 2. Your services are all squeezed onto one vague page
 
-People do not search Google for "general services." They search for the exact thing they need, like "emergency tooth extraction in Miami," "kitchen cabinet refacing," or "Shopify speed optimization." If you put everything you offer onto a single Services page with a few short paragraphs, Google cannot easily match your site to those specific searches.
+People don't search Google for "general services." They search for the exact thing they need, like "emergency tooth extraction in Miami," "kitchen cabinet refacing," or "Shopify speed optimization." If you put everything you offer onto a single Services page with a few short paragraphs, Google can't easily match your site to those specific searches.
 
 How to fix this:
 
@@ -36,7 +36,7 @@ How to fix this:
 
 ## 3. Important details are inside images or PDFs
 
-Flyers, menus, price sheets, and Canva banners look sharp to a human visitor. The problem is that Google and ChatGPT cannot read text inside an image the same way they read real text on a page. Loading screens built with heavy client-side JavaScript cause a similar issue because the text is not immediately there to read.
+Flyers, menus, price sheets, and Canva banners look sharp to a human visitor. The problem is that Google and ChatGPT can't read text inside an image the same way they read real text on a page. Loading screens built with heavy client-side JavaScript cause a similar issue because the text isn't immediately there to read.
 
 How to fix this:
 
@@ -54,7 +54,7 @@ How to fix this:
 
 ## 5. Your Google Business Profile is incomplete or out of date
 
-For local businesses, your Google Business Profile is what shows up in the Google Maps pack above the regular website results. A wrong primary category, empty service fields, old hours, missing photos, or a business name and phone number that do not match your site will all hurt your local visibility.
+For local businesses, your Google Business Profile is what shows up in the Google Maps pack above the regular website results. A wrong primary category, empty service fields, old hours, missing photos, or a business name and phone number that don't match your site will all hurt your local visibility.
 
 How to fix this:
 
@@ -65,7 +65,7 @@ How to fix this:
 
 ## 6. No page on your site covers real pre-sale questions
 
-Buyers often search a question before they are ready to hire anyone. They look up how long a bathroom remodel takes, whether they need a permit for a fence, or whether to hire a freelancer or an agency. If your site only has sales copy, you miss those searches.
+Buyers often search a question before they're ready to hire anyone. They look up how long a bathroom remodel takes, whether they need a permit for a fence, or whether to hire a freelancer or an agency. If your site only has sales copy, you miss those searches.
 
 How to fix this:
 
@@ -74,7 +74,7 @@ How to fix this:
 
 ## A simple order to work through these
 
-You do not need to overhaul your entire site in one weekend. Work through these 3 steps first:
+You don't need to overhaul your entire site in one weekend. Work through these 3 steps first:
 
 - Run the free [Google and ChatGPT website check](/tools/site-check/) to see what is blocked or missing.
 - Verify and update your Google Business Profile.
