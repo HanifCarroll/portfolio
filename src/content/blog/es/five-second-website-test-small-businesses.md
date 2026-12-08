@@ -3,6 +3,7 @@ title: "La prueba de los 5 segundos para sitios de negocios chicos y freelancers
 seoTitle: "La prueba de los 5 segundos para tu sitio web"
 description: "Cómo saber si tu portada pierde consultas en los primeros cinco segundos, con ejemplos de antes y después, una fórmula simple para el titular y una autoevaluación de 7 puntos."
 pubDate: "2026-12-06T10:30:00-03:00"
+updatedDate: "2026-12-08"
 tags:
   - sitios web
   - copywriting
@@ -11,59 +12,61 @@ tags:
 ctaVariant: general
 ---
 
-Cuando alguien entra a tu sitio desde Google, LinkedIn o Instagram, no lee cada palabra de arriba hacia abajo. Mira la primera pantalla durante unos cinco segundos y decide si sigue bajando o si vuelve atrás.
+Cuando alguien hace clic en tu sitio desde Google, LinkedIn o Instagram, no lee tu portada de arriba hacia abajo. Mira la primera pantalla unos 5 segundos y decide si sigue bajando o si vuelve atrás.
 
-Si esa primera pantalla obliga a la persona a adivinar qué hacés, perdés consultas por las que ya pagaste o trabajaste para atraer.
+Si lo hacés adivinar qué hacés, perdés consultas. Reemplazar frases vagas por una propuesta clara, un cliente o zona visibles y un botón directo de contacto resuelve más que un rediseño estético.
 
 ## Las 3 preguntas que se hace todo visitante en 5 segundos <!-- heading-id: the-3-questions-every-visitor-asks-in-5-seconds -->
 
-Abrí tu portada desde el celular ahora mismo —sin bajar— y fijate si alguien que no te conoce puede responder las tres preguntas de inmediato:
+Abrí tu portada en el celular sin bajar. Mirá lo que entra en esa primera pantalla y fijate si alguien que no te conoce puede responder 3 preguntas enseguida:
 
-1. **¿Qué hacés exactamente?**
-2. **¿Esto sirve para alguien como yo (y en mi zona o presupuesto)?**
-3. **¿Qué botón toco ahora si me interesa?**
+- ¿Qué hacés exactamente?
+- ¿Esto es para alguien como yo, y está en mi zona o presupuesto?
+- ¿Qué botón toco ahora si me interesa?
 
-Si tu primera pantalla solo muestra el logo, una foto de banco de imágenes, un eslogan vago y un botón que dice «Conocé más», tu sitio no pasa la prueba.
+Un logo, una foto de banco de imágenes, un eslogan vago y un botón que dice «Conocé más» fallan esta prueba. Quien entra no sabe si llegó al lugar correcto, así que cierra la pestaña y mira el resultado siguiente.
 
 ## Ejemplos de titulares antes y después <!-- heading-id: before-and-after-headline-rewrites -->
 
-Mirá cómo cambios chicos de redacción convierten un encabezado olvidable en una propuesta clara, sin sonar agresivo ni vendedor:
+Mirá qué pasa cuando cambiás un eslogan vago por una propuesta concreta.
 
 | Antes (vago) | Después (pasa la prueba de 5 segundos) |
 | --- | --- |
-| *«Creamos experiencias digitales que elevan tu marca».* | *«Tiendas Shopify a medida para marcas de cosmética y bienestar».* |
-| *«Tu aliado confiable para la tranquilidad financiera».* | *«Contabilidad mensual e impuestos para freelancers y estudios chicos».* |
-| *«Servicios de calidad para tu hogar».* | *«Plomería domiciliaria en el día en CABA. Presupuesto fijo antes de empezar».* |
-| *«Bienvenidos a Estudio Maya».* | *«Fotografía de bodas y familias en Buenos Aires. Galería completa en 10 días».* |
+| Elevando marcas con experiencias digitales | Tiendas Shopify para marcas de cosmética y bienestar |
+| Claridad financiera para negocios modernos | Contabilidad e impuestos para freelancers |
+| Servicio de calidad en el que podés confiar | Plomería domiciliaria en CABA con presupuesto fijo antes de empezar |
+| Capturando tus momentos más inolvidables | Fotografía de bodas y familias en Buenos Aires con entrega de galería en 10 días |
 
-Las versiones de la derecha no buscan ser ingeniosas. Son claras. Quien necesita ese servicio se tranquiliza al instante porque ve que llegó al lugar correcto.
+Con cada línea de la derecha, el visitante entiende al instante qué ofrece el negocio y para quién es. Cuando importa, también ve la zona, cómo se cobra o el plazo de entrega sin tener que bajar.
 
-Cuando trabajé en la [tienda online de JIEC Labs](/es/projects/online-store-conversion-review/), apareció el mismo patrón en las fichas de producto: los compradores dudaban cuando tenían que leer párrafos largos para saber si un producto servía para su tipo de piel o pelo. Poner resúmenes claros de «Ideal para» y acciones directas donde la gente mira primero eliminó esa fricción.
+Me encontré con el mismo patrón cuando trabajé en la [tienda online de JIEC Labs](/es/projects/online-store-conversion-review/). Los compradores dudaban en las fichas de producto porque tenían que buscar entre párrafos largos para saber si un producto servía para su tipo de piel o pelo. Cuando sumamos resúmenes claros de «Ideal para» y acciones directas donde la gente mira primero, ese cambio sacó la fricción.
 
-## Una fórmula simple para escribir tu titular <!-- heading-id: a-fill-in-the-blank-headline-formula -->
+## Una fórmula simple para tu titular <!-- heading-id: a-fill-in-the-blank-headline-formula -->
 
-Si te trabás reescribiendo el encabezado de tu portada, completá esta plantilla de dos líneas:
+Si querés reescribir tu primera pantalla hoy, empezá por estas 3 partes:
 
-- **Titular (qué + para quién o dónde):** `[Servicio específico] para [cliente o zona específica]`
-- **Subtítulo (resultado concreto + cómo empezás):** `Ayudo a [cliente] a [resolver problema concreto], sin [frustración habitual]. [Primer paso claro o precio base].`
-- **Botón principal:** Decí qué pasa al tocarlo —`Agendar una llamada de 15 minutos`, `Pedir presupuesto fijo` o `Escribirme sobre tu proyecto`— en vez de etiquetas vagas como `Enviar` o `Empezar`.
+- **Titular:** [Servicio específico] para [cliente o zona específica].
+- **Subtítulo:** Explicá el problema concreto que resolvés sin una frustración habitual, e incluí tu primer paso o precio base.
+- **Botón principal:** Nombrá la acción exacta que pasa al tocarlo. Usá «Agendar llamada de 15 minutos», «Pedir presupuesto fijo» o «Escribirme sobre tu proyecto» en vez de «Enviar» o «Empezar».
 
-Leé tu borrador en voz alta a un amigo que no trabaje en tu rubro. Si duda o pregunta «¿qué quiere decir eso?», cambiá las palabras rebuscadas por palabras de todos los días.
+Cuando tengas el borrador, leelo en voz alta a un amigo que no trabaje en tu rubro sin agregar explicaciones extra. Si duda en alguna frase o pregunta qué quiere decir, cambiala por palabras más simples.
 
 ## Autoevaluación de 7 puntos para tu portada <!-- heading-id: the-7-point-self-audit-for-your-homepage -->
 
-Puntuá tu sitio con honestidad del 1 al 7. Cada «no» es una mejora concreta que podés hacer sin rediseñar todo:
+Abrí tu portada en el celular y respondé cada punto con un sí o un no:
 
-1. **Titular claro en la primera pantalla:** Sin bajar en el celular, ¿un desconocido puede decir en una frase qué vendés?
-2. **Cliente o zona visibles:** ¿El bloque superior dice a quién atendés o en qué ciudad trabajás?
-3. **Botón principal específico:** ¿El botón principal nombra el paso siguiente concreto (llamada, presupuesto, WhatsApp, reserva)?
-4. **Respaldo visible cerca del botón:** ¿Hay una cita real de un cliente, un ejemplo concreto de trabajo o una reseña a menos de una pantalla de tu llamado principal?
-5. **Contacto con un toque en el celular:** ¿Quien entra desde el teléfono puede tocar para llamar, mandar correo, abrir WhatsApp o reservar sin hacer zoom ni buscar en menús?
-6. **Formulario corto y sin fricción:** Si tenés formulario de contacto, ¿pide solo los 3 o 4 datos que de verdad necesitás para responder?
-7. **Expectativas claras sobre precio o respuesta:** ¿La persona sabe qué pasa después de escribirte (cuánto tardás en responder, si pasás precio fijo o desde qué monto arrancan los trabajos)?
+- ¿Tu titular se entiende claro arriba de todo en el celular sin bajar?
+- ¿Se ve enseguida a quién atendés o en qué zona trabajás?
+- ¿Tu botón principal nombra una acción concreta?
+- ¿Tenés una cita real de un cliente, un ejemplo de proyecto o una reseña a menos de una pantalla de ese botón?
+- ¿Alguien puede contactarte con un solo toque desde el celular?
+- ¿Tu formulario de contacto tiene solo los 3 o 4 campos que de verdad necesitás?
+- ¿Dejás claras las expectativas sobre precio, tiempo de respuesta o próximo paso?
+
+Sumá 1 punto por cada sí.
 
 ## Probá tu página ahora mismo <!-- heading-id: test-your-page-right-now -->
 
-Podés combinar esta revisión visual con un control técnico rápido: pegá la dirección de tu portada en la herramienta gratuita de [revisión de sitio para Google y ChatGPT](/es/tools/site-check/) para ver tu titular, tu título de búsqueda, tu texto legible y tus caminos de contacto tal como los leen los buscadores.
+Podés combinar esta revisión visual con la [revisión gratuita de sitio para Google y ChatGPT](/es/tools/site-check/) que armé. Pasá tu sitio por ahí cuando termines la autoevaluación.
 
-Si sacaste 4 o menos en la autoevaluación, no salgas a comprar un rediseño completo todavía. Empezá por reescribir la primera pantalla, dejar el botón de contacto bien visible en el celular y poner una opinión real de un cliente justo debajo. Esos tres cambios suelen mover más las consultas que un lavado de cara estético.
+Si sacaste 4 o menos, reescribí la primera pantalla, dejá el contacto visible en celular y poné una cita real de un cliente justo debajo antes de pagar un rediseño completo.

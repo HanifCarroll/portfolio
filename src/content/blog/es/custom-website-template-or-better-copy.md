@@ -3,6 +3,7 @@ title: "¿Necesitás un sitio a medida, una plantilla o solo mejores textos?"
 seoTitle: "Sitio web a medida, plantilla o mejores textos: cómo elegir"
 description: "Una guía honesta para dueños de negocios chicos y freelancers: cuándo alcanza una plantilla, cuándo tu sitio actual solo necesita textos claros y cuándo conviene desarrollar a medida."
 pubDate: "2026-12-06T10:00:00-03:00"
+updatedDate: "2026-12-08"
 tags:
   - sitios web
   - negocios chicos
@@ -11,49 +12,49 @@ tags:
 ctaVariant: general
 ---
 
-Cuando el sitio web de un negocio chico no trae consultas, casi siempre aparecen dos consejos extremos. Por un lado, alguien sugiere pagar miles de dólares por un rediseño a medida desde cero. Por el otro, alguien dice que los sitios no importan y que alcanza con publicar en Instagram.
+Cuando el sitio web de un negocio chico no trae consultas, los dueños casi siempre escuchan dos extremos. Alguien les dice que paguen USD 8.000 por un desarrollo a medida desde cero, o alguien más les dice que se olviden de los sitios y publiquen solo en Instagram.
 
-Los dos extremos suelen pasar por alto la respuesta más simple. Por mi experiencia, ayudar a un negocio chico con tecnología rara vez implica programar todo desde cero. La mayoría de los negocios entra en uno de tres casos concretos.
+En mi trabajo con clientes noté que ayudar a un negocio chico con software rara vez implica programar todo desde cero. La mayoría de los negocios entra en uno de 3 grupos.
 
 ## Tabla rápida para decidir <!-- heading-id: quick-decision-table -->
 
 | Tu situación hoy | Mejor opción | Costo y tiempo habituales |
 | --- | --- | --- |
-| Estás empezando, validando una oferta o dando un servicio local o freelance simple | **Plantilla prolija** (Carrd, Squarespace, Shopify, Tiendanube o WordPress simple) | Abono mensual bajo; días para publicar |
-| Ya tenés un sitio que funciona, pero la gente entra y se va sin escribir ni reservar | **Mejores textos, estructura y contacto** sobre tu sitio actual | Proyecto acotado y fijo; de unos días a 2 semanas |
-| Tu negocio necesita reglas de reserva, calculadoras, herramientas interactivas o control fino de velocidad y SEO | **Sitio a medida o función puntual a medida** | Proyecto con precio fijo; 2 a 6 semanas |
+| Estás empezando o brindás un servicio simple | Plantilla prolija (Carrd, Squarespace, Shopify o WordPress simple) | Abono mensual bajo; días para publicar |
+| Ya tenés un sitio que funciona, pero trae pocas consultas | Mejores textos, estructura y flujo de reservas sobre el sitio actual | Proyecto fijo acotado; de unos días a 2 semanas |
+| Reglas de reserva a medida, calculadoras, herramientas interactivas o control fino de velocidad y SEO | Sitio a medida o función puntual a medida | Proyecto con precio fijo; 2 a 6 semanas |
 
 ## Cuándo alcanza con una plantilla <!-- heading-id: when-a-template-is-plenty -->
 
-Usá una plataforma con plantillas si sos freelancer, consultor, prestador local o una tienda que recién arranca y tu sitio tiene un solo objetivo: explicar qué hacés, mostrar ejemplos o reseñas y dejar que la gente te contacte o reserve.
+Si sos freelancer, consultor, prestador local o una tienda que recién arranca, una plantilla suele alcanzar. Solo necesitás un sitio donde puedas explicar qué hacés, mostrar ejemplos y reseñas, y dejar que la gente reserve o te escriba.
 
-Herramientas como Squarespace, Carrd, Shopify (para productos físicos) y un WordPress bien elegido resuelven alojamiento, formularios y vista móvil sin obligarte a llamar a un programador cada vez que cambiás un horario o una foto. Si estás comparando opciones, mi [guía de creadores de sitios web](/es/guide/website-builders/) repasa las alternativas habituales.
+Con Squarespace, Carrd, Shopify o un WordPress simple ya tenés alojamiento, formularios y vista móvil incluidos. También podés editar textos vos mismo en vez de llamar a un programador cada vez que querés cambiar una frase. Podés comparar las opciones principales en la [guía de creadores de sitios web](/es/guide/website-builders/).
 
-Una plantilla solo se vuelve un problema cuando alguien pasa tres semanas peleando con animaciones y colores en lugar de escribir titulares claros y poner su teléfono o enlace de reserva donde se pueda tocar fácil.
+Una plantilla casi siempre sale mal de una sola forma: cuando pasás 3 semanas ajustando colores en vez de escribir titulares claros y poner botones de contacto donde los visitantes los vean de verdad.
 
 ## Cuándo solo necesitás mejores textos y un contacto que funcione <!-- heading-id: when-you-only-need-better-copy-and-a-working-contact-flow -->
 
-Antes de tirar a la basura un sitio que ya pagaste, revisá si el diseño es de verdad el problema. Muchos sitios de negocios chicos se ven bien, cargan rápido y aun así no generan consultas por cuatro fallas fáciles de corregir:
+Antes de reemplazar un sitio que ya pagaste, revisá si tiene alguno de estos 4 problemas comunes:
 
-- El titular principal es vago y no pasa [la prueba de los 5 segundos](/es/blog/five-second-website-test-small-businesses/).
-- Todos los servicios están apretados en un párrafo corto en vez de tener páginas claras por separado.
-- El formulario está escondido, anda mal en el celular o pide doce datos innecesarios.
-- Google y ChatGPT no pueden leer los datos clave (podés comprobarlo en segundos con la [herramienta de revisión de sitio](/es/tools/site-check/)).
+- **Un titular principal vago.** Si quien entra no entiende enseguida qué hacés, tu portada falla [la prueba de los 5 segundos](/es/blog/five-second-website-test-small-businesses/).
+- **Todos tus servicios apretados en un solo párrafo.** Los visitantes no deberían leer un bloque denso de texto para saber si ofrecés lo que buscan.
+- **Un formulario de contacto que anda mal en el celular.** A veces está escondido, a veces se rompe y a veces pide 12 campos a alguien que intenta escribirte desde el teléfono.
+- **Datos clave que Google y ChatGPT no pueden leer.** Si los buscadores y la IA no logran leer lo básico de tu sitio, podés revisar tus páginas con la [herramienta de revisión de sitio](/es/tools/site-check/).
 
-Mejorar los textos, ordenar las secciones de servicio y simplificar el contacto sobre tu plataforma actual cuesta una fracción de un desarrollo nuevo y empieza a rendir de inmediato.
+Corregir esos 4 problemas sobre tu plataforma actual cuesta una fracción de rehacer todo, y por lo general queda resuelto en unos días a 2 semanas.
 
 ## Cuándo sí vale la pena desarrollar a medida <!-- heading-id: when-custom-work-actually-pays-off -->
 
-Pagarle a un ingeniero por un sitio a medida —o por una función puntual dentro del sitio que ya tenés— tiene sentido cuando las plantillas te obligan a hacer malabares o te hacen perder clientes. Buenos motivos para desarrollar a medida:
+El desarrollo a medida tiene sentido cuando las herramientas estándar le ponen límites reales a tu negocio. Hay 3 buenos motivos para pagar ingeniería a medida:
 
-- **Herramientas interactivas que atraen consultas:** Una calculadora de presupuestos, un recomendador de productos (como la evaluación de piel y pelo que armé para [JIEC Labs](/es/projects/online-store-conversion-review/)) o un diagnóstico gratuito que los visitantes guardan y comparten.
-- **SEO local o multipágina rápido y estructurado:** Sitios con decenas o cientos de páginas de servicios, barrios o catálogo donde la velocidad, las direcciones claras y los datos estructurados pesan directo en Google y ChatGPT.
-- **Conexión con tu operación diaria:** Cuando tu sitio tiene que enviar consultas, reservas, pedidos o stock directo a tu sistema de trabajo en vez de obligar a tu equipo a copiar datos a mano de correos a planillas. (Si el cuello de botella es el registro interno, mirá [planilla o base de datos: cuándo un negocio necesita una herramienta interna](/es/blog/spreadsheet-vs-database-internal-tool/).)
+- **Herramientas interactivas que traen consultas.** Eso incluye una calculadora de presupuestos, un diagnóstico o la evaluación de piel y pelo que armé para [JIEC Labs](/es/projects/online-store-conversion-review/).
+- **SEO local o multipágina rápido y estructurado.** Si tu negocio necesita decenas o cientos de páginas ordenadas con control fino de velocidad y SEO, un creador estándar suele quedarse corto.
+- **Conexiones con tu operación diaria.** En vez de copiar consultas, reservas, pedidos o stock a mano en planillas, el software a medida envía esa información directo a tu operación. Si dudás si ya superaste las planillas, leé [esta guía sobre planillas frente a bases de datos para herramientas internas](/es/blog/spreadsheet-vs-database-internal-tool/).
 
 ## Tres preguntas antes de gastar plata <!-- heading-id: three-questions-to-ask-before-spending-money -->
 
-Si alguien te propone rehacer todo tu sitio, hacete primero estas tres preguntas simples:
+Antes de pagar por rehacer tu sitio, hacete estas 3 preguntas:
 
-1. **¿Qué problema concreto frena a los visitantes en el sitio que ya tengo hoy?** Si la respuesta es «se ve un poco viejo», probá primero con titulares más claros y botones de contacto visibles.
-2. **¿Quién va a editar textos y precios dentro de seis meses?** Nunca pagues por una configuración que te obligue a llamar a un programador para cambiar un párrafo o una foto.
-3. **¿Cuál es el cambio más chico que podría traer más consultas este mes?** Empezá por ahí, medí qué pasa y recién invertí en desarrollo a medida cuando puedas señalar con el dedo la limitación exacta que frena a tu negocio.
+- **¿Qué problema exacto frena hoy a los visitantes?** Si no podés nombrarlo, un sitio nuevo probablemente tampoco lo resuelva.
+- **¿Quién va a editar textos y precios dentro de 6 meses?** Asegurate de saber quién se encarga de los cambios habituales antes de elegir plataforma.
+- **¿Cuál es el cambio más chico que podría traer más consultas este mes?** A veces la respuesta es una función a medida, y a veces son solo textos más claros y un formulario que funcione.

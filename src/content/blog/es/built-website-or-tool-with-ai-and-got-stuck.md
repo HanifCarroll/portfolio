@@ -3,6 +3,7 @@ title: "¿Armaste un sitio o herramienta con IA y te trabaste? Qué revisar prim
 seoTitle: "Te trabaste con un sitio o app hecha con IA: qué revisar primero"
 description: "Guía en lenguaje simple para dueños de negocios chicos y freelancers que armaron un sitio, formulario o herramienta con Lovable, Bolt, v0 o ChatGPT y chocaron contra el muro del 90%."
 pubDate: "2026-12-06T08:30:00-03:00"
+updatedDate: "2026-12-08"
 tags:
   - ia
   - rescate de aplicaciones
@@ -11,46 +12,33 @@ tags:
 ctaVariant: appRescue
 ---
 
-Herramientas como Lovable, Bolt, v0, Replit y ChatGPT hacen sorprendentemente fácil que un dueño de negocio o freelancer tenga funcionando el 80% de un sitio web, una calculadora, un portal de clientes o una herramienta de reservas en una sola tarde.
+Lovable, Bolt, v0, Replit y ChatGPT hacen fácil tener el 80% de un sitio web, una calculadora, un portal de clientes o una herramienta de reservas funcionando en una tarde. Después te trabás cerca del 90%. Intentás arreglar un formulario, un enlace de pago, el inicio de sesión o la vista en celular, y ese cambio rompe algo que funcionaba bien hace 10 minutos.
 
-Después aparece el muro del 90%. Le pedís a la IA que arregle un detalle —un formulario de contacto, un enlace de pago, el inicio de sesión o la vista en celular— y rompe sin avisar algo que diez minutos antes funcionaba bien. Tras dos horas dando vueltas con prompts, no sabés si seguir probando, empezar de cero o pedirle ayuda a un ingeniero.
-
-Antes de descartar lo que ya hiciste o perder otro fin de semana en vueltas, revisá esta lista en lenguaje simple.
+Antes de tirar el proyecto o pasar otro fin de semana mandando prompts al mismo error, pasá por esta lista. Muchas veces podés resolver problemas de un sitio institucional con 4 controles simples, mientras que 5 señales técnicas claras indican que pasárselo a un ingeniero te va a ahorrar semanas.
 
 ## 4 cosas que podés revisar y corregir vos sin riesgo <!-- heading-id: 4-things-you-can-safely-check-and-fix-yourself -->
 
-Si tu proyecto es sobre todo un sitio institucional, una página de aterrizaje o una calculadora simple, probá primero estos cuatro pasos:
+Si tu proyecto es sobre todo un sitio institucional o una herramienta simple, empezá por estos 4 controles antes de llamar a nadie.
 
-### 1. Dejá de juntar 5 cambios en un solo prompt <!-- heading-id: 1-stop-stacking-5-changes-into-one-prompt -->
+- **Dejá de juntar 5 cambios en 1 prompt.** Los prompts largos le dan a la herramienta demasiados lugares para meter errores a la vez. Si tu plataforma tiene historial de versiones, volvé a la última que funcionaba. Después pedí 1 cambio chico por vez y probá el sitio tras cada cambio antes de pedir el siguiente.
+- **Probá el sitio como un visitante real.** Abrí tu sitio en una ventana de incógnito desde el celular, no solo en la vista previa de tu computadora. Recorré el flujo principal de principio a fin y anotá en qué paso exacto falla. Saber el paso exacto hace mucho más fácil arreglarlo o explicarlo si después pedís ayuda.
+- **Comprobá si Google y ChatGPT pueden leer el sitio.** Los sitios armados con IA muchas veces salen con títulos por defecto como `Vite App` o `My App` y un HTML inicial vacío que los buscadores no leen bien. Podés pasar tu dirección por mi [herramienta gratuita de revisión de sitio](/es/tools/site-check/) para ver qué cargan Google y ChatGPT cuando entran.
+- **Reemplazá funciones rotas hechas a medida por una herramienta estándar.** Si un calendario de reservas, un formulario o un cobro hecho con IA se sigue rompiendo, fijate si una herramienta estándar lo reemplaza en 15 minutos. Usar Cal.com, Calendly, un Stripe Payment Link o un formulario de Tally suele ser más rápido y confiable que depurar código a medida para un flujo estándar.
 
-Los constructores con IA se enredan cuando un mismo mensaje pide «arreglá el menú móvil, cambiá los colores, conectá el formulario y actualizá los precios». Volvé a la última versión que funcionaba si tu herramienta tiene historial, pedí **un solo cambio chico por vez** y probalo en el navegador antes de seguir.
+## 5 señales de que es momento de pasárselo a un ingeniero <!-- heading-id: 5-signs-it-is-time-to-hand-it-to-an-engineer -->
 
-### 2. Probalo como un cliente real en una ventana de incógnito <!-- heading-id: 2-test-as-a-real-visitor-in-an-incognito-window -->
+Si esos 4 controles no resuelven el problema, buscá estas 5 señales. Cualquiera de ellas es un buen motivo para frenar con los prompts y pasarle el código a un ingeniero.
 
-Las vistas previas de herramientas con IA suelen mantener tu sesión iniciada o guardar datos de prueba. Abrí tu enlace publicado en una ventana privada desde el celular y hacé el recorrido exacto de un cliente, desde tocar un botón hasta enviar el formulario. Anotá en qué paso exacto deja de funcionar.
-
-### 3. Comprobá si Google y ChatGPT pueden leer tu sitio <!-- heading-id: 3-check-whether-google-and-chatgpt-can-actually-see-your-site -->
-
-Muchos sitios generados con IA salen publicados con títulos genéricos (`Vite App`, `My App`), sin descripción o con un HTML inicial vacío hasta que termina de cargar JavaScript. Pasá tu enlace publicado por la [revisión gratuita de sitio para Google y ChatGPT](/es/tools/site-check/) para ver si los buscadores leen tu titular y tu texto.
-
-### 4. Fijate si una herramienta estándar puede reemplazar la parte trabada <!-- heading-id: 4-check-whether-a-standard-tool-can-replace-the-stuck-piece -->
-
-Si tu calendario de reservas o tu pantalla de cobro armada con IA se sigue rompiendo, no hace falta seguir insistiendo con prompts. Insertar un enlace de Cal.com, Calendly, un link de pago de Stripe o un formulario de Tally dentro de tu sitio suele resolver todo el problema en quince minutos y con mucho menos riesgo.
-
-## 5 señales de que conviene pasárselo a un ingeniero <!-- heading-id: 5-signs-it-is-time-to-hand-it-to-an-engineer -->
-
-Seguí ajustando textos y diseño por tu cuenta, pero frená y pedí ayuda técnica si te encontrás con cualquiera de estas cinco trabas:
-
-1. **Cada arreglo rompe otra pantalla sin relación:** Casi siempre indica que la estructura interna del código se enredó y más prompts solo van a mover el error de lugar en vez de resolver la causa de raíz.
-2. **Hay cuentas de clientes, inicios de sesión o datos privados:** Las herramientas con IA suelen dejar permisos de base de datos abiertos o mezclar sesiones de usuarios. No conviene adivinar en esa parte cuando entran datos reales de clientes.
-3. **Los pagos o suscripciones fallan de forma irregular:** Cobrar dos veces, no habilitar el acceso tras un pago o perder un pedido al recargar la página requiere validaciones serias del lado del servidor.
-4. **Los correos, formularios o integraciones fallan en silencio:** La pantalla muestra «¡Enviado!», pero nada llega a tu bandeja o CRM por configuraciones de dominio, filtros de spam o claves faltantes.
-5. **Publicar en tu dominio real o conectar herramientas externas se traba:** Las variables de entorno, los registros DNS y las credenciales de API son el lugar donde alguien no técnico pierde días por un mínimo detalle de configuración.
+- **Cada arreglo rompe otra pantalla sin relación.** Cuando corregir un botón en una página rompe un formulario o diseño en otro lado, el código de fondo se enredó. Más prompts suelen sumar parches en vez de arreglar la causa.
+- **Tu aplicación maneja cuentas de clientes, inicios de sesión o datos privados.** No es seguro adivinar con permisos abiertos de base de datos o sesiones mezcladas. Si los clientes inician sesión o cargan datos privados, necesitás a alguien que verifique las reglas de seguridad en el código y la base de datos.
+- **Los pagos o suscripciones fallan de forma irregular.** Cobros dobles, accesos que no se habilitan o pedidos que desaparecen al recargar la página son difíciles de resolver a prueba y error con prompts. El dinero y el acceso de clientes necesitan lógica confiable detrás.
+- **Los correos, formularios o webhooks fallan en silencio.** La pantalla muestra Enviado, pero nada llega a tu bandeja ni a tu herramienta conectada. La mayoría de las veces la causa está en registros DNS, filtros de spam o claves faltantes, y el constructor con IA no tiene acceso a esas configuraciones externas.
+- **Publicar en tu dominio real o conectar herramientas externas se traba.** Trabarse con variables de entorno, DNS y claves de API puede hacerte perder días si estás probando a ciegas. Un ingeniero suele configurar esas piezas directo y verificar que todo conecte bien.
 
 ## Casi nunca hace falta rehacer todo desde cero <!-- heading-id: you-rarely-need-to-rebuild-from-scratch -->
 
-Trabarse en el 90% no significa que hayas perdido el tiempo. Tener un prototipo funcionando —aunque esté desordenado por dentro— le muestra a un ingeniero exactamente qué pantallas, campos y comportamiento querés, ahorrando semanas de ida y vuelta.
+Trabarse en el 90% no es tiempo perdido. Un prototipo funcionando le muestra a un ingeniero exactamente qué pantallas, campos y comportamiento querés, ahorrando semanas de ida y vuelta.
 
-En muchos casos, un ingeniero puede revisar lo que ya armaste, asegurar la base de datos, el inicio de sesión, los pagos o el envío de formularios, corregir los errores de raíz y dejarlo publicado en tu dominio real sin tirar el proyecto a la basura.
+En la mayoría de los casos, un ingeniero puede revisar lo que ya armaste, asegurar la autenticación, los datos, los pagos y los formularios, corregir los errores de raíz y dejar el sitio en tu dominio real.
 
-Si estás trabado ahora mismo, podés ver cómo trabajo con precio fijo en mi página de [rescate de aplicaciones](/es/app-rescue/), o escribirme por la [página de contacto](/es/contact/) con tu enlace y qué está fallando: te voy a decir con honestidad si es un ajuste chico que podés hacer solo, un rescate puntual o algo que conviene resolver con una herramienta ya armada.
+Ayudo a fundadores y dueños de negocios a hacer esto con precio fijo desde mi página de [rescate de aplicaciones](/es/app-rescue/). Si tenés un sitio o herramienta armada con IA que se trabó, mandame tu dirección y una nota corta sobre qué está fallando por mi [página de contacto](/es/contact/). Lo miro y te digo con honestidad si necesita un ajuste que podés hacer vos, un rescate puntual o una herramienta ya armada.

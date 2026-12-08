@@ -9,61 +9,64 @@ tags:
   - conversion
   - small business
 ctaVariant: general
+updatedDate: "2026-12-08"
 ---
 
-When someone clicks your website from Google, LinkedIn, or Instagram, they do not read every word from top to bottom. They glance at the first screen for about five seconds and decide whether to scroll or hit the back button.
+When people click a link to your site from Google, LinkedIn, or Instagram, they do not read your homepage from top to bottom. They glance at the first screen for about 5 seconds and decide whether to scroll or hit the back button.
 
-If that first screen makes them work to figure out what you do, you lose inquiries you already paid for or worked hard to attract.
+If you make them guess what you do, you lose inquiries. Replacing vague slogans with a clear offer, an obvious buyer or location, and a direct contact button fixes more than a cosmetic redesign.
 
 ## The 3 questions every visitor asks in 5 seconds
 
-Open your own homepage on your phone right now—without scrolling—and test whether a stranger can answer all three questions immediately:
+Open your homepage on your phone without scrolling. Look at what fits on that first screen and check if a stranger can answer 3 questions right away:
 
-1. **What do you actually do?**
-2. **Is this for someone like me (and in my area or budget)?**
-3. **What do I click next if I am interested?**
+- What do you actually do?
+- Is this for someone like me, and is it in my area or budget?
+- What do I click next if I am interested?
 
-If your top screen only shows your logo, a stock photo, a vague slogan, and a button that says "Learn more," your site fails the test.
+A logo, a stock photo, a vague slogan, and a "Learn more" button fail this test. A visitor cannot tell from any of that whether they are in the right place, so they close the tab and check the next result.
 
 ## Before-and-after headline rewrites
 
-Notice how small wording changes turn a forgettable hero into a clear offer—without sounding pushy or salesy:
+Here is what happens when you replace a vague slogan with a specific offer.
 
 | Before (vague) | After (passes the 5-second test) |
 | --- | --- |
-| *"Crafting digital experiences that elevate your brand."* | *"Custom Shopify stores for skincare and wellness brands."* |
-| *"Your trusted partner for financial peace of mind."* | *"Monthly bookkeeping and tax prep for U.S. freelancers and solo consultants."* |
-| *"Quality home services you can rely on."* | *"Same-day residential plumbing repair across Austin. Fixed upfront quotes."* |
-| *"Welcome to Studio Maya."* | *"Wedding and family photography in Buenos Aires. Full galleries delivered in 10 days."* |
+| Elevating brands with digital experiences | Shopify stores for skincare and wellness brands |
+| Financial clarity for modern businesses | Bookkeeping and tax prep for US freelancers |
+| Quality service you can trust | Residential plumbing in Austin with fixed upfront quotes |
+| Capturing your most timeless moments | Wedding and family photography in Buenos Aires with 10-day gallery delivery |
 
-The "After" lines are not clever. They are clear. A buyer who needs that service relaxes immediately because they know they landed in the right place.
+With each "after" line, a visitor immediately knows what the business offers and who it is for. Where it matters, they also see the location, pricing model, or turnaround time without having to scroll.
 
-When I worked on [JIEC Labs' online store](/projects/online-store-conversion-review/), the same pattern showed up on product pages too: shoppers hesitated when they had to scroll and hunt through long paragraphs to figure out whether a product fit their skin or hair type. Putting clear "Best for" summaries and obvious next actions right where people look first removed the friction.
+I ran into the same pattern when I worked on [JIEC Labs' online store](/projects/online-store-conversion-review/). Shoppers hesitated on the product pages because they had to search through long paragraphs just to tell whether a product fit their skin or hair type. When we added clear "Best for" summaries and obvious actions right where people look first, that change removed the friction.
 
 ## A fill-in-the-blank headline formula
 
-If you are stuck rewriting your homepage hero, fill in this simple two-line template:
+If you want to rewrite your top screen today, start with these 3 parts:
 
-- **Headline (what + who/where):** `[Specific service] for [specific buyer or location]`
-- **Subheadline (concrete result + how you start):** `I help [buyer] [solve concrete problem], without [common frustration]. [Clear first step or starting price].`
-- **Primary button:** Say what happens when they click—`Book a 15-minute call`, `Request a fixed quote`, or `Email me about your project`—instead of vague labels like `Submit` or `Get started`.
+- **Headline:** [Specific service] for [specific buyer or location].
+- **Subheadline:** Explain the concrete problem you solve without a common frustration, and include your first step or starting price.
+- **Primary button:** Name the exact action that happens next. Use "Book a 15-minute call," "Request a fixed quote," or "Email me about your project" instead of "Submit" or "Get started."
 
-Read your draft out loud to a friend who does not work in your industry. If they pause or ask "Wait, what does that mean?", swap the fancy words for plain ones.
+Once you write a draft, read it out loud to a friend who works outside your industry. Do not add extra context while you read. If they pause on a phrase or ask what you mean, swap that phrase out for plainer words.
 
 ## The 7-point self-audit for your homepage
 
-Score your site honestly out of 7. Every "no" is a concrete fix you can make without a full redesign:
+Open your homepage on your phone and score each item as a simple yes or no:
 
-1. **Clear headline above the fold:** Without scrolling on a phone, can a stranger say what you sell in one sentence?
-2. **Obvious buyer or location:** Does the top section state who you serve or where you operate?
-3. **Specific primary button:** Does the main button name the exact next step (call, quote, WhatsApp, booking)?
-4. **Visible evidence near the button:** Is there a real client quote, a concrete project example, or a review within one scroll of your main call to action?
-5. **One-tap mobile contact:** Can a phone visitor tap to call, email, message on WhatsApp, or open your booking calendar without zooming or hunting through menus?
-6. **Short, low-friction form:** If you have a contact form, does it ask only for the 3 or 4 fields you actually need to reply?
-7. **Clear expectations on price or next step:** Do visitors know what happens after they reach out (how fast you reply, whether quotes are fixed, or where projects start)?
+- Is your headline clear at the top of a phone screen without scrolling?
+- Is your buyer or location obvious right away?
+- Does your primary button show a specific action?
+- Do you have a real client quote, project example, or review within one scroll of that button?
+- Can someone contact you with one tap on mobile?
+- Does your contact form have only the 3 or 4 fields you actually need?
+- Do you set clear expectations on price, reply time, or the next step?
+
+Count 1 point for each yes.
 
 ## Test your page right now
 
-You can combine this visual check with a quick technical check: paste your homepage URL into the free [Google and ChatGPT website check](/tools/site-check/) to see your headline, search title, readable text, and contact paths the way search engines see them.
+You can pair this visual check with the free [Google and ChatGPT website check](/tools/site-check/) I built. Run your site through it after you finish the self-audit.
 
-If you scored 4 or lower on the self-audit, do not rush to buy a brand-new website design yet. Start by rewriting the top screen, making the contact button obvious on mobile, and putting one real client quote directly under it. Those three edits often change inquiry volume more than a cosmetic redesign.
+If you scored 4 or lower, rewrite your top screen, make mobile contact obvious, and put one real client quote right under it before paying for a full redesign.

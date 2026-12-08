@@ -9,70 +9,66 @@ tags:
   - usability
   - small business
 ctaVariant: general
+updatedDate: "2026-12-08"
 ---
 
-When you build your own website, write your own pricing page, or set up your own booking form, you become blind to the confusing parts. You already know what every button means and how your service works, so you skim right past the places where a first-time visitor hesitates and leaves.
+When you build your own website, pricing page, or booking form, you already know what everything means. You skim right past the parts that confuse a stranger. Friends and family rarely help much here either, because they are usually too polite to tell you what actually threw them off.
 
-Friends and family are not much help either—they are usually too polite to tell you your pricing is unclear or your form feels sketchy.
+One of the highest-return non-technical AI habits I use is having ChatGPT or Claude role-play 3 picky first-time customers and review my pages. You can run the whole thing in 10 minutes, and you don't need to hire testers or set up any special tools.
 
-One of the simplest, highest-return ways to use ChatGPT or Claude as a small-business owner is to have it role-play several picky, skeptical customers trying to hire you for the first time.
+## What happened when I tried this on Casamo
 
-## What happened when I tried this on my own app
+When I was getting [Casamo](/projects/casamo/) ready for real users, I ran a test where AI adopted different traveler personas: one impatient, one budget-conscious, and one skeptical of new tools. I had each persona walk through the pages and point out anything that felt confusing.
 
-When I was preparing [Casamo](/projects/casamo/) for real users, I ran a test where AI adopted different traveler personas—impatient, budget-conscious, skeptical of new tools—and walked through the pages reporting every point of confusion or friction.
+That single run found 11 concrete usability and wording problems I had stopped noticing. I fixed 10 of them the same day.
 
-That single pass surfaced **11 concrete usability and wording problems** I had stopped noticing myself, and I fixed **10 of them the same day**. No surveys, no recruiting participants, and no weeks of waiting.
-
-You do not need any coding setup to do a simpler version of this on your own business website, proposal, or booking page. It takes about ten minutes in regular ChatGPT or Claude.
+You don't need any coding setup to get most of that value. You can run a simpler 10-minute version right inside regular ChatGPT or Claude.
 
 ## Step 1: Gather what a real visitor sees
 
-Do not just paste your URL and ask "What do you think of my website?" Generic prompts produce generic compliments.
+Don't just paste your URL into a chat and ask, "What do you think?" You need to give ChatGPT or Claude the actual context a real visitor gets on their phone.
 
-Instead, give the AI the exact experience a customer gets:
+Before you open the chat, grab 3 things:
 
-- Take 2 or 3 screenshots of your homepage, service page, or pricing section on your phone (where most small-business visitors actually browse).
-- Copy and paste the main text from the page too, so the model does not miss small print or buttons.
-- Note in one sentence where this visitor came from (for example, "They searched Google for a kitchen remodeler in Tampa and clicked my site").
+- 2 or 3 phone screenshots of your homepage, service page, or pricing page.
+- The main page text copied and pasted from your site, so the chat doesn't miss small print or button labels.
+- One sentence explaining where the visitor came from, like "They searched Google for a kitchen remodeler in Tampa."
 
 ## Step 2: Paste this prompt
 
-Copy this prompt into ChatGPT or Claude, fill in the bracketed parts, and attach your screenshots:
+Attach your screenshots, paste your page text at the bottom, and fill in the bracketed parts in this prompt:
 
 ```text
-Act as 3 skeptical first-time customers visiting my business website on their phone.
-Context:
-- My business: [what you do and where you operate]
-- Where the visitor came from: [Google search / Instagram link / referral]
-- What I want them to do: [book a call / request a quote / buy a product]
+I run [what you do and where you operate]. A first-time visitor just landed on this page from [Google search / Instagram link / referral] on their phone. I want them to [book a call / request a quote / buy a product].
 
-Create 3 distinct personas:
-1. Busy and impatient (skims for 10 seconds, hates hunting for info)
-2. Price-conscious and cautious (worried about hidden fees or wasting time)
-3. Comparing me against 2 local competitors (looking for a reason to trust me)
+I attached phone screenshots and pasted the main page text below. Review this page by role-playing 3 skeptical first-time customers on a phone:
 
-For each persona, walk through the attached screenshots and text and answer:
-1. In the first 5 seconds, what do you think I sell and who is it for?
-2. What question popped into your head that this page did NOT answer?
-3. What single moment made you hesitate or think about leaving?
-4. What is the #1 specific text or layout change that would make you more likely to contact me?
+1. Busy and impatient: skimming between tasks and ready to close the tab in seconds.
+2. Price-conscious and cautious: watching their budget and looking for missing details or vague promises.
+3. Comparing options: checking my site against 2 local competitors to decide who is easiest to understand and work with.
+
+For each persona, answer these 4 questions:
+1. What do you think this business does, and what feels unclear right away?
+2. What questions do you still have about pricing, process, or next steps?
+3. Which exact line, section, or button makes you hesitate?
+4. What single change would make you more likely to take the next step?
 
 Rules:
-- Do not flatter me or start with compliments.
-- Point to exact sentences, missing facts, or buttons.
-- Keep your feedback plain and practical—no marketing jargon.
+- No flattery and no compliments.
+- No marketing jargon or vague advice.
+- Point to specific lines, buttons, or missing facts from the screenshots and text.
+
+[Paste your page text here]
 ```
 
 ## Step 3: Separate real fixes from AI nitpicks
 
-AI personas will always find plenty to criticize. Do not blindly apply every suggestion—filter the output through three simple checks:
+ChatGPT and Claude will give you a lot of feedback, and you shouldn't act on all of it. I filter the output with 3 rules:
 
-1. **Look for repeats across all 3 personas.** If all three personas say "I cannot tell whether you serve my neighborhood" or "I do not know what happens after I fill out the form," fix that immediately.
-2. **Prioritize missing facts over style opinions.** Ignore vague suggestions like "make the color palette more modern." Act on concrete gaps like missing price ranges, unclear turnaround times, broken trust signals, or vague button labels.
-3. **Keep your own voice.** Rewrite the unclear sentences in the way you actually speak to clients—do not paste stiff, overly formal AI copy straight onto your page.
+- **Fix anything repeated across all 3 personas right away.** If the impatient visitor, the cautious visitor, and the comparison shopper all flag the same confusing line or missing detail, that is a real problem.
+- **Act on missing facts, not vague style opinions.** Pay attention when a persona asks for price ranges, turnaround times, or clearer button labels. Skip generic suggestions about tone or style.
+- **Rewrite unclear lines in your own voice.** Don't paste stiff AI text straight onto your site. Use the feedback to see what is missing, then write the fix the way you would actually say it to a customer.
 
 ## Pair it with a quick technical check
 
-The persona review catches confusing wording and missing buyer info. Pair it with the free [Google and ChatGPT website check](/tools/site-check/) to catch the behind-the-scenes issues (like missing titles, `noindex` tags, or blocked crawlers) that screenshots will not show.
-
-Running both takes less than fifteen minutes and usually gives you a sharper to-do list than a two-hour brainstorming meeting.
+Reviewing phone screenshots catches wording issues and missing buyer details, while the free [Google and ChatGPT website check](/tools/site-check/) checks for behind-the-scenes issues like missing titles, noindex tags, or blocked crawlers. Running both together takes under 15 minutes.
