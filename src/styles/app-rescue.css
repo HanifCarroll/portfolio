@@ -1,6 +1,6 @@
 /* Strictly scoped to /app-rescue/ and /es/app-rescue/ (body.app-rescue-page).
-   Locked visual direction: Modern Sans (Plus Jakarta Sans + Inter) + Warm Gold (#f8d651)
-   + Clean Light closing section. Zero rules leak onto other routes. */
+   Modern Sans (Plus Jakarta Sans + Inter) + Warm Gold (#f8d651) + Alternating White/Tint bands.
+   Zero rules leak onto other routes. */
 
 body.app-rescue-page {
   --ar-bg-white: #ffffff;
@@ -24,9 +24,9 @@ body.app-rescue-page {
   --ar-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --ar-max-page: 1080px;
-  --ar-max-narrow: 660px;
+  --ar-max-narrow: 720px;
   --ar-gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --ar-band-pad: clamp(4.5rem, 7.5vw, 6.25rem);
+  --ar-band-pad: clamp(3.75rem, 6.5vw, 5.25rem);
 
   margin: 0;
   background: var(--ar-bg-white);
@@ -46,7 +46,7 @@ body.app-rescue-page {
 .app-rescue-page .ar-header-inner {
   max-width: var(--ar-max-page);
   margin-inline: auto;
-  padding: 1.35rem var(--ar-gutter);
+  padding: 1.25rem var(--ar-gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -85,7 +85,7 @@ body.app-rescue-page {
   background: var(--ar-ink);
   color: #ffffff;
   text-decoration: none;
-  padding: 0.55rem 1.1rem;
+  padding: 0.55rem 1.05rem;
   border-radius: 0.5rem;
   font-size: 0.9375rem;
   font-weight: 500;
@@ -98,7 +98,7 @@ body.app-rescue-page {
   background: #333333;
 }
 
-/* Band Rhythm (Alternating crisp white & warm tint — zero dividers) */
+/* Band Rhythm (Strictly alternating white & warm tint — zero dividers) */
 .app-rescue-page .ar-band {
   padding-block: var(--ar-band-pad);
 }
@@ -125,7 +125,7 @@ body.app-rescue-page {
   padding-inline: var(--ar-gutter);
 }
 
-/* Typography (Bold Modern Sans + Softer Slate Body) */
+/* Typography */
 .app-rescue-page h1,
 .app-rescue-page h2,
 .app-rescue-page h3,
@@ -137,7 +137,7 @@ body.app-rescue-page {
 }
 
 .app-rescue-page h1 {
-  font-size: clamp(2.25rem, 5vw, 3.85rem);
+  font-size: clamp(2.15rem, 4.8vw, 3.65rem);
   font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 1.08;
@@ -169,7 +169,7 @@ body.app-rescue-page {
 }
 
 .app-rescue-page h2 {
-  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
@@ -192,60 +192,16 @@ body.app-rescue-page {
   font-weight: 600;
 }
 
-/* Visual Icon Anchors */
-.app-rescue-page .ar-point-icon {
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 0.625rem;
-  background: var(--ar-accent-soft);
-  color: var(--ar-ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 0.9rem;
-}
-
-.app-rescue-page .ar-point-icon svg {
-  width: 1.2rem;
-  height: 1.2rem;
-  stroke-width: 2;
-}
-
-.app-rescue-page .ar-sit-row {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.95rem;
-  align-items: start;
-}
-
-.app-rescue-page .ar-sit-dot {
-  width: 1.75rem;
-  height: 1.75rem;
-  margin-top: 0.1rem;
-  border-radius: 999px;
-  background: var(--ar-accent-soft);
-  color: var(--ar-ink);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.app-rescue-page .ar-sit-dot svg {
-  width: 0.95rem;
-  height: 0.95rem;
-  stroke-width: 2.25;
-}
-
 .app-rescue-page .ar-section-head {
-  margin-bottom: 2.75rem;
+  margin-bottom: 2.25rem;
 }
 
 .app-rescue-page .ar-section-head p {
-  margin-top: 0.75rem;
+  margin-top: 0.7rem;
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--ar-ink-body);
-  max-width: 36rem;
+  max-width: 42rem;
   text-wrap: pretty;
 }
 
@@ -261,7 +217,7 @@ body.app-rescue-page {
   color: #ffffff;
   font-family: var(--ar-font-sans);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   border: 1px solid var(--ar-ink);
   cursor: pointer;
@@ -274,11 +230,6 @@ body.app-rescue-page {
 .app-rescue-page .ar-btn-primary:focus-visible {
   background: #333333;
   border-color: #333333;
-}
-
-.app-rescue-page .ar-btn-primary:disabled {
-  opacity: 0.65;
-  cursor: wait;
 }
 
 .app-rescue-page .ar-btn-secondary {
@@ -306,10 +257,10 @@ body.app-rescue-page {
   background: var(--ar-bg-tint);
 }
 
-/* HERO */
+/* BAND 1: HERO */
 .app-rescue-page .ar-hero {
-  padding-top: clamp(2rem, 4vw, 3.25rem);
-  padding-bottom: clamp(3.5rem, 6vw, 4.75rem);
+  padding-top: clamp(1.5rem, 3.5vw, 2.75rem);
+  padding-bottom: clamp(3rem, 5.5vw, 4.5rem);
   text-align: center;
   background: var(--ar-bg-white);
 }
@@ -320,26 +271,26 @@ body.app-rescue-page {
 }
 
 .app-rescue-page .ar-portrait {
-  width: 112px;
+  width: 96px;
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
   border-radius: 4px;
   background: var(--ar-bg-tint);
 }
 
 .app-rescue-page .ar-hero-label {
   font-size: 0.8125rem;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ar-ink-muted);
-  margin-bottom: 1.1rem;
+  margin-bottom: 1rem;
 }
 
 .app-rescue-page .ar-hero-deck {
-  max-width: 44rem;
-  margin-top: 1.35rem;
+  max-width: 42rem;
+  margin-top: 1.25rem;
   font-size: 1.15625rem;
   line-height: 1.55;
   color: var(--ar-ink-body);
@@ -352,199 +303,172 @@ body.app-rescue-page {
   justify-content: center;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 1.85rem;
+  margin-top: 1.75rem;
 }
 
 .app-rescue-page .ar-hero-compat {
-  margin-top: 1.5rem;
-  max-width: 38rem;
+  margin-top: 1.35rem;
+  max-width: 40rem;
   font-size: 0.9rem;
   color: var(--ar-ink-muted);
 }
 
-/* At-a-Glance Summary Card */
-.app-rescue-page .ar-glance-card {
-  margin-top: 3rem;
-  width: 100%;
-  background: var(--ar-bg-tint);
+/* BAND 2: EXAMPLE 48-HOUR AUDIT REPORT */
+.app-rescue-page .ar-sample-report {
+  background: var(--ar-bg-white);
   border: 1px solid var(--ar-border);
-  border-radius: 0.75rem;
-  padding: 2rem 2.25rem;
-  text-align: left;
+  border-radius: 0.875rem;
+  padding: 1.75rem 2rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 1.75rem 3rem;
+  gap: 1.5rem;
+}
+
+.app-rescue-page .ar-report-topbar {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
 }
 
-.app-rescue-page .ar-glance-card h3 {
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
+.app-rescue-page .ar-report-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ar-accent-ink);
+  background: var(--ar-accent-soft);
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
 }
 
-.app-rescue-page .ar-glance-card p {
-  font-size: 0.98rem;
+.app-rescue-page .ar-report-turnaround {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ar-ink-muted);
+}
+
+.app-rescue-page .ar-report-verdict {
+  background: var(--ar-bg-tint);
+  border-left: 3px solid var(--ar-accent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 1rem 1.25rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.app-rescue-page .ar-report-scope {
+  font-size: 0.95rem;
   color: var(--ar-ink-body);
 }
 
-.app-rescue-page .ar-glance-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.app-rescue-page .ar-access-grid {
   display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
-.app-rescue-page .ar-glance-list li {
-  padding-left: 1.4rem;
-  position: relative;
-  font-size: 0.96875rem;
-  color: var(--ar-ink-body);
-}
-
-.app-rescue-page .ar-glance-list li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: var(--ar-ink);
-  font-weight: 600;
-}
-
-/* IS THIS YOUR APP? */
-.app-rescue-page .ar-situation-stack {
-  display: grid;
-  gap: 2.25rem;
-}
-
-.app-rescue-page .ar-situation-item {
-  text-align: left;
-}
-
-.app-rescue-page .ar-situation-item h3 {
-  font-size: 1.4375rem;
-  margin-bottom: 0.35rem;
-}
-
-.app-rescue-page .ar-situation-item p {
-  font-size: 1.03125rem;
-}
-
-/* Inline Quote */
-.app-rescue-page .ar-inline-quote {
-  margin: 3.25rem 0 0;
-  padding-left: 1.25rem;
-  border-left: 3px solid var(--ar-accent);
-}
-
-.app-rescue-page .ar-inline-quote blockquote {
-  font-family: var(--ar-font-display);
-  font-size: 1.15rem;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--ar-ink);
-  margin: 0 0 0.45rem;
-}
-
-.app-rescue-page .ar-inline-quote figcaption {
-  font-size: 0.9rem;
-  color: var(--ar-ink-muted);
-}
-
-/* WHAT BREAKS FIRST */
-.app-rescue-page .ar-stat-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 3rem;
-}
-
-.app-rescue-page .ar-stat-card {
-  background: var(--ar-bg-tint);
+.app-rescue-page .ar-access-item {
   border: 1px solid var(--ar-border);
-  border-radius: 0.875rem;
-  padding: 1.5rem 1.625rem;
+  border-radius: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  display: grid;
+  gap: 0.25rem;
+  background: var(--ar-bg-white);
 }
 
-.app-rescue-page .ar-stat-num {
-  display: block;
-  font-family: var(--ar-font-display);
-  font-weight: 800;
-  font-size: 2.25rem;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+.app-rescue-page .ar-access-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--ar-ink);
-  margin-bottom: 0.45rem;
 }
 
-.app-rescue-page .ar-stat-card p {
+.app-rescue-page .ar-access-status {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.app-rescue-page .ar-access-ok {
+  color: #166534;
+}
+
+.app-rescue-page .ar-access-warn {
+  color: #92400e;
+}
+
+.app-rescue-page .ar-findings-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.app-rescue-page .ar-finding-row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem 1.25rem;
+  align-items: start;
+  padding: 1.05rem 1.2rem;
+  border: 1px solid var(--ar-border);
+  border-radius: 0.625rem;
+}
+
+.app-rescue-page .ar-severity {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.55rem;
+  border-radius: 0.375rem;
+  margin-top: 0.1rem;
+}
+
+.app-rescue-page .ar-severity-critical {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.app-rescue-page .ar-severity-high {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.app-rescue-page .ar-severity-medium {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #e5e7eb;
+}
+
+.app-rescue-page .ar-finding-body h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.app-rescue-page .ar-finding-body p {
   font-size: 0.9375rem;
   line-height: 1.55;
 }
 
-.app-rescue-page .ar-stat-source {
-  display: block;
-  margin-top: 0.55rem;
-  font-size: 0.8125rem;
-  color: var(--ar-ink-muted);
-}
-
-.app-rescue-page .ar-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem 3.25rem;
-}
-
-.app-rescue-page .ar-point h3 {
-  margin-bottom: 0.45rem;
-}
-
-.app-rescue-page .ar-point p {
-  font-size: 0.98rem;
-  line-height: 1.65;
-}
-
-/* HOW IT WORKS */
-.app-rescue-page .ar-steps-stack {
-  display: grid;
-  gap: 2.15rem;
-}
-
-.app-rescue-page .ar-step-row {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: start;
-}
-
-.app-rescue-page .ar-step-badge {
-  width: 2.35rem;
-  height: 2.35rem;
-  border-radius: 999px;
-  background: var(--ar-accent);
+.app-rescue-page .ar-finding-fix {
+  margin-top: 0.3rem;
   color: var(--ar-ink);
-  display: grid;
-  place-items: center;
-  font-family: var(--ar-font-display);
-  font-weight: 700;
-  font-size: 1rem;
-  line-height: 1;
-  flex-shrink: 0;
-  margin-top: 0.05rem;
+  font-weight: 500;
 }
 
-.app-rescue-page .ar-step-body h3 {
-  margin-bottom: 0.35rem;
-  font-size: 1.15625rem;
+.app-rescue-page .ar-report-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
 }
 
-.app-rescue-page .ar-step-body p {
-  font-size: 1rem;
-  line-height: 1.65;
-}
-
-/* Audit Progressive Disclosure */
 .app-rescue-page .ar-audit-details {
-  margin-top: 2.25rem;
+  flex: 1 1 20rem;
 }
 
 .app-rescue-page .ar-audit-summary {
@@ -553,10 +477,10 @@ body.app-rescue-page {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.96875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--ar-ink);
-  padding: 0.65rem 1.15rem;
+  padding: 0.6rem 1.05rem;
   border-radius: 0.5rem;
   border: 1px solid var(--ar-border-strong);
   background: var(--ar-bg-white);
@@ -574,19 +498,19 @@ body.app-rescue-page {
 }
 
 .app-rescue-page .ar-audit-checklist-grid {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem 2.75rem;
+  gap: 1.5rem 2.25rem;
   background: var(--ar-bg-tint);
   border: 1px solid var(--ar-border);
-  padding: 1.75rem 2rem;
+  padding: 1.5rem 1.75rem;
   border-radius: 0.75rem;
 }
 
 .app-rescue-page .ar-audit-group h4 {
-  margin: 0 0 0.6rem;
-  font-size: 1.0625rem;
+  margin: 0 0 0.55rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--ar-ink);
 }
@@ -595,25 +519,42 @@ body.app-rescue-page {
   margin: 0;
   padding-left: 1.1rem;
   color: var(--ar-ink-body);
-  font-size: 0.9375rem;
+  font-size: 0.9125rem;
 }
 
 .app-rescue-page .ar-audit-group li {
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.3rem;
 }
 
-/* APPS + PAIRED CLIENT QUOTES */
-.app-rescue-page .ar-case-stack {
-  display: grid;
-  gap: 3.75rem;
-  margin-bottom: 3.75rem;
+.app-rescue-page .ar-report-call-link {
+  color: var(--ar-ink);
+  font-weight: 600;
+  font-size: 0.96875rem;
+  text-decoration: underline;
+  text-decoration-color: var(--ar-accent-ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  padding-top: 0.5rem;
+  white-space: nowrap;
 }
 
-.app-rescue-page .ar-case-featured {
+.app-rescue-page .ar-report-call-link:hover,
+.app-rescue-page .ar-report-call-link:focus-visible {
+  text-decoration-color: var(--ar-accent);
+  background: var(--ar-accent-soft);
+}
+
+/* BAND 3: PRODUCTION LAUNCHES & CLIENT WORDS */
+.app-rescue-page .ar-case-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 2.75rem;
-  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.app-rescue-page .ar-case-card {
+  display: grid;
+  gap: 1.1rem;
 }
 
 .app-rescue-page .ar-case-img {
@@ -627,56 +568,59 @@ body.app-rescue-page {
 }
 
 .app-rescue-page .ar-case-content h3 {
-  font-size: 1.45rem;
-  margin-bottom: 0.5rem;
+  font-size: 1.35rem;
+  margin-bottom: 0.45rem;
 }
 
 .app-rescue-page .ar-case-desc {
-  font-size: 1rem;
-  margin-bottom: 1.25rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  margin-bottom: 1.1rem;
 }
 
 .app-rescue-page .ar-case-quote {
   margin: 0;
-  padding-left: 1.125rem;
+  padding-left: 1.05rem;
   border-left: 3px solid var(--ar-accent);
 }
 
 .app-rescue-page .ar-case-quote blockquote {
-  margin: 0 0 0.45rem;
-  font-size: 0.95rem;
-  line-height: 1.62;
+  margin: 0 0 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
   color: var(--ar-ink);
 }
 
 .app-rescue-page .ar-case-quote figcaption {
+  font-size: 0.85rem;
+  color: var(--ar-ink-muted);
+}
+
+.app-rescue-page .ar-inline-quote {
+  margin: 2.75rem 0 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--ar-accent);
+  max-width: 44rem;
+}
+
+.app-rescue-page .ar-inline-quote blockquote {
+  font-family: var(--ar-font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ar-ink);
+  margin: 0 0 0.4rem;
+}
+
+.app-rescue-page .ar-inline-quote figcaption {
   font-size: 0.875rem;
   color: var(--ar-ink-muted);
 }
 
-.app-rescue-page .ar-case-secondary-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3rem;
-}
-
-.app-rescue-page .ar-case-small .ar-case-img {
-  margin-bottom: 1rem;
-}
-
-.app-rescue-page .ar-case-small h3 {
-  font-size: 1.2rem;
-  margin-bottom: 0.35rem;
-}
-
-.app-rescue-page .ar-case-small p {
-  font-size: 0.96875rem;
-}
-
-/* PRICING */
+/* BAND 4: PRICING & SAFEGUARDS */
 .app-rescue-page .ar-pricing-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.75rem;
   align-items: stretch;
 }
@@ -685,7 +629,7 @@ body.app-rescue-page {
   background: var(--ar-bg-white);
   border: 1px solid var(--ar-border);
   border-radius: 0.75rem;
-  padding: 2.25rem 2rem;
+  padding: 2.15rem 2rem;
   display: flex;
   flex-direction: column;
 }
@@ -720,7 +664,7 @@ body.app-rescue-page {
 }
 
 .app-rescue-page .ar-price-row {
-  margin: 1.1rem 0 0.3rem;
+  margin: 1rem 0 0.3rem;
   display: flex;
   align-items: baseline;
   gap: 0.25rem;
@@ -735,23 +679,18 @@ body.app-rescue-page {
   color: var(--ar-ink);
 }
 
-.app-rescue-page .ar-price-unit {
-  font-size: 0.9375rem;
-  color: var(--ar-ink-muted);
-}
-
 .app-rescue-page .ar-tier-meta {
   font-size: 0.9375rem;
   color: var(--ar-ink-muted);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.65rem;
 }
 
 .app-rescue-page .ar-tier ul {
   list-style: none;
   padding: 0;
-  margin: 0 0 2.25rem;
+  margin: 0 0 2rem;
   display: grid;
-  gap: 0.9rem;
+  gap: 0.85rem;
   font-size: 0.96875rem;
   line-height: 1.5;
   color: var(--ar-ink-body);
@@ -799,59 +738,36 @@ body.app-rescue-page {
   outline-color: var(--ar-accent);
 }
 
-.app-rescue-page .ar-pricing-footnote {
+.app-rescue-page .ar-safeguards {
   margin-top: 1.75rem;
-  font-size: 0.9375rem;
-  color: var(--ar-ink-muted);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-/* FIT + SOLO CREDIBILITY */
-.app-rescue-page .ar-fit-card {
+.app-rescue-page .ar-safeguard-item {
   background: var(--ar-bg-white);
   border: 1px solid var(--ar-border);
-  border-radius: 0.75rem;
-  padding: 1.75rem 2rem;
-}
-
-.app-rescue-page .ar-fit-card h3 {
-  margin-bottom: 1rem;
-}
-
-.app-rescue-page .ar-fit-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  border-radius: 0.625rem;
+  padding: 0.95rem 1.05rem;
   display: grid;
-  gap: 0.8rem;
+  gap: 0.25rem;
 }
 
-.app-rescue-page .ar-fit-list li {
-  padding-left: 1.45rem;
-  position: relative;
-  font-size: 0.98rem;
+.app-rescue-page .ar-safeguard-item strong {
+  font-size: 0.9375rem;
+}
+
+.app-rescue-page .ar-safeguard-item span {
+  font-size: 0.875rem;
+  line-height: 1.45;
   color: var(--ar-ink-body);
 }
 
-.app-rescue-page .ar-fit-good li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: #15803d;
-  font-weight: 700;
-}
-
-.app-rescue-page .ar-fit-not li::before {
-  content: "×";
-  position: absolute;
-  left: 0;
-  color: #b91c1c;
-  font-weight: 700;
-}
-
-/* FAQ */
+/* BAND 5: FAQ */
 .app-rescue-page .ar-faq-list {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.15rem;
 }
 
 .app-rescue-page .ar-faq-item {
@@ -899,72 +815,34 @@ body.app-rescue-page {
   color: var(--ar-ink-body);
 }
 
-/* CLOSING CONTACT SECTION — Clean Light */
+/* BAND 6: CLOSING CAL.COM BOOKING SECTION */
 .app-rescue-page .ar-closing-band {
-  background: var(--ar-bg-white);
+  background: var(--ar-bg-tint);
   color: var(--ar-ink);
   padding-bottom: calc(clamp(2.5rem, 5vw, 3.5rem) + env(safe-area-inset-bottom));
 }
 
-.app-rescue-page .ar-closing-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 2.5rem 4rem;
-  align-items: start;
+.app-rescue-page .ar-cal-frame {
+  background: var(--ar-bg-white);
+  border: 1px solid var(--ar-border);
+  border-radius: 0.875rem;
+  overflow: hidden;
 }
 
-.app-rescue-page .ar-closing-lead {
-  margin-top: 1rem;
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: var(--ar-ink-body);
-  max-width: 30rem;
-  text-wrap: pretty;
-}
-
-.app-rescue-page .ar-closing-checks {
-  list-style: none;
-  padding: 0;
-  margin: 1.75rem 0 0;
-  display: grid;
-  gap: 0.85rem;
-  max-width: 30rem;
-}
-
-.app-rescue-page .ar-closing-checks li {
-  padding-left: 1.75rem;
-  position: relative;
-  font-size: 0.96875rem;
-  line-height: 1.5;
-  color: var(--ar-ink-body);
-}
-
-.app-rescue-page .ar-closing-checks li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  top: 0.1rem;
-  width: 1.2rem;
-  height: 1.2rem;
-  border-radius: 999px;
-  background: var(--ar-accent-soft);
-  color: var(--ar-ink);
-  font-size: 0.72rem;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
+.app-rescue-page .ar-cal-embed {
+  display: block;
+  width: 100%;
+  min-height: 640px;
+  border: 0;
+  background: var(--ar-bg-white);
 }
 
 .app-rescue-page .ar-closing-alt {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--ar-border);
+  margin-top: 1.25rem;
   font-size: 0.9375rem;
   color: var(--ar-ink-muted);
-  max-width: 30rem;
 }
 
-/* Light-surface text links: dark gold underline at rest, warm gold on hover */
 .app-rescue-page .ar-closing-alt a,
 .app-rescue-page .ar-footer-lang {
   color: var(--ar-ink);
@@ -986,133 +864,8 @@ body.app-rescue-page {
   background: var(--ar-accent-soft);
 }
 
-/* Crisp High-Contrast Form Card */
-.app-rescue-page .ar-intake-card {
-  background: var(--ar-bg-tint);
-  border: 1px solid var(--ar-border);
-  border-radius: 1rem;
-  padding: 2rem 2.25rem;
-}
-
-.app-rescue-page .ar-intake-form {
-  display: grid;
-  gap: 1.15rem;
-}
-
-.app-rescue-page .ar-field-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.app-rescue-page .ar-field label {
-  display: block;
-  font-size: 0.875rem;
-  color: var(--ar-ink);
-  margin-bottom: 0.4rem;
-  font-weight: 600;
-}
-
-.app-rescue-page .ar-field input,
-.app-rescue-page .ar-field textarea {
-  width: 100%;
-  background: #ffffff;
-  border: 1px solid var(--ar-border-strong);
-  border-radius: 0.5rem;
-  padding: 0.72rem 0.9rem;
-  color: var(--ar-ink);
-  font-family: var(--ar-font-sans);
-  font-size: 0.96875rem;
-  line-height: 1.5;
-  transition:
-    border-color 0.14s ease,
-    box-shadow 0.14s ease;
-}
-
-.app-rescue-page .ar-field textarea {
-  resize: vertical;
-  min-height: 7.25rem;
-}
-
-.app-rescue-page .ar-field input::placeholder,
-.app-rescue-page .ar-field textarea::placeholder {
-  color: #9ca3af;
-}
-
-.app-rescue-page .ar-field input:focus,
-.app-rescue-page .ar-field textarea:focus {
-  outline: none;
-  border-color: var(--ar-ink);
-  box-shadow: 0 0 0 3px var(--ar-accent-soft);
-}
-
-.app-rescue-page .ar-field input[aria-invalid="true"],
-.app-rescue-page .ar-field textarea[aria-invalid="true"] {
-  border-color: #b91c1c;
-}
-
-.app-rescue-page .ar-field-error {
-  margin-top: 0.35rem;
-  font-size: 0.85rem;
-  line-height: 1.4;
-  font-weight: 500;
-  color: #b91c1c;
-}
-
-.app-rescue-page .ar-field-error:empty {
-  display: none;
-}
-
-.app-rescue-page .ar-honeypot {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.app-rescue-page .ar-form-actions {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.app-rescue-page .ar-intake-form .ar-btn-primary {
-  width: 100%;
-  margin-top: 0.25rem;
-  font-weight: 600;
-}
-
-.app-rescue-page .ar-form-alert {
-  margin: 0;
-  padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #991b1b;
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.app-rescue-page .ar-form-success {
-  padding: 1.25rem 1.35rem;
-  border-radius: 0.75rem;
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
-}
-
-.app-rescue-page .ar-form-success h3 {
-  font-size: 1.25rem;
-  color: #065f46;
-  margin-bottom: 0.45rem;
-}
-
-.app-rescue-page .ar-form-success p {
-  font-size: 0.96875rem;
-  color: #065f46;
-}
-
 .app-rescue-page .ar-footer-meta {
-  margin-top: clamp(3rem, 6vw, 4.25rem);
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
   padding-top: 1.5rem;
   border-top: 1px solid var(--ar-border);
   display: flex;
@@ -1126,16 +879,30 @@ body.app-rescue-page {
 
 /* Responsive */
 @media (max-width: 860px) {
-  .app-rescue-page .ar-glance-card,
-  .app-rescue-page .ar-stat-row,
-  .app-rescue-page .ar-grid-2,
-  .app-rescue-page .ar-case-featured,
-  .app-rescue-page .ar-case-secondary-grid,
+  .app-rescue-page .ar-access-grid,
+  .app-rescue-page .ar-safeguards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-rescue-page .ar-case-grid,
   .app-rescue-page .ar-pricing-grid,
-  .app-rescue-page .ar-audit-checklist-grid,
-  .app-rescue-page .ar-closing-grid,
-  .app-rescue-page .ar-field-row {
+  .app-rescue-page .ar-audit-checklist-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-rescue-page .ar-finding-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .app-rescue-page .ar-severity {
+    justify-self: start;
+  }
+
+  .app-rescue-page .ar-cal-embed {
+    min-height: 700px;
   }
 }
 
@@ -1149,12 +916,15 @@ body.app-rescue-page {
     width: 100%;
   }
 
-  .app-rescue-page .ar-glance-card,
+  .app-rescue-page .ar-sample-report,
   .app-rescue-page .ar-tier,
-  .app-rescue-page .ar-fit-card,
-  .app-rescue-page .ar-intake-card,
   .app-rescue-page .ar-audit-checklist-grid {
-    padding: 1.5rem 1.35rem;
+    padding: 1.4rem 1.25rem;
+  }
+
+  .app-rescue-page .ar-access-grid,
+  .app-rescue-page .ar-safeguards {
+    grid-template-columns: 1fr;
   }
 
   .app-rescue-page .ar-header-actions {
@@ -1162,7 +932,7 @@ body.app-rescue-page {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 460px) {
   .app-rescue-page .ar-header-link {
     display: none;
   }

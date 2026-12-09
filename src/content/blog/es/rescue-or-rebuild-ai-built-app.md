@@ -19,7 +19,7 @@ La mayoría de las veces, ninguno de los dos extremos conviene. Muchas apps crea
 
 | Opción | Plazo habitual | Modelo de precio | Qué se conserva | Cuándo conviene |
 | --- | --- | --- | --- | --- |
-| **Sprint de rescate** | 5 días hábiles (después de una auditoría de 48 horas) | Auditoría de US$450 (se descuenta de un sprint de una semana de US$2.500 a alcance fijo) | Tu repositorio, interfaz, cuentas de hosting y flujos que ya funcionan | Apps con usuarios reales o fecha de lanzamiento donde los bloqueos están en permisos, pagos, datos o despliegue |
+| **Sprint de rescate** | 5 días hábiles (después de una auditoría de 48 horas) | Auditoría de US$1.000 (US$500 al empezar, US$500 al entregar; se descuenta de un sprint de cinco días de US$2.500 a alcance fijo) | Tu repositorio, interfaz, cuentas de hosting y flujos que ya funcionan | Apps con usuarios reales o fecha de lanzamiento donde los bloqueos están en permisos, pagos, datos o despliegue |
 | **Refactorización puntual** | 2–4 semanas | Presupuesto por hito semanal | Tus pantallas, marca y funciones sanas mientras se reemplaza un subsistema roto | Productos donde una sola capa—como cobros, permisos o el esquema—necesita reescribirse por completo |
 | **Rehacer desde cero** | 4–12+ semanas | Presupuesto de proyecto a medida | El aprendizaje del producto y el feedback de usuarios; código y base arrancan de nuevo | Modelos de datos irrecuperables, encierro severo de plataforma o prototipos tempranos sin usuarios reales |
 
@@ -71,8 +71,8 @@ Si sos dueño del código, las tablas principales tienen sentido y tenés usuari
 
 Nadie debería presupuestar rehacer una app—ni un sprint de rescate—sin leer antes el repositorio real, las políticas de la base de datos y la configuración de despliegue.
 
-Por eso [mi servicio de rescate de apps](/es/app-rescue/#contact) empieza con una **auditoría de producción a precio fijo de US$450**, entregada en 48 horas. Compartís acceso de solo lectura a tu código y tus cuentas de hosting, y recibís un informe claro ordenado por riesgo con una recomendación directa sobre qué conviene arreglar y qué, si corresponde, sale más barato rehacer.
+Por eso [mi servicio de rescate de apps](/es/app-rescue/#contact) empieza con una **auditoría de producción a precio fijo de US$1.000** (US$500 al empezar y US$500 al entregar), entregada en 48 horas. Compartís acceso de solo lectura a tu código y tus cuentas de hosting, y recibís un informe claro ordenado por riesgo con una recomendación directa sobre qué conviene arreglar y qué, si corresponde, sale más barato rehacer.
 
-Si conviene hacer un sprint de rescate, los US$450 de la auditoría se descuentan por completo de un **sprint de arreglos de 5 días hábiles por US$2.500** (dentro de los 14 días), ejecutado dentro de tu propio repositorio y sin dependencia. Y si el código realmente exige rehacerlo, te enterás de entrada por US$450 en vez de descubrirlo después de semanas gastando en parches.
+Si conviene hacer un sprint de rescate, los US$1.000 de la auditoría se descuentan por completo de un **sprint de arreglos de 5 días hábiles por US$2.500** (US$1.500 netos dentro de los 14 días), ejecutado dentro de tu propio repositorio y sin dependencia. Y si el código realmente exige rehacerlo, te enterás de entrada en vez de descubrirlo después de semanas gastando en parches.
 
-Si querés una respuesta directa sobre tu app, [pedí una auditoría de producción de 48 horas](/es/app-rescue/#contact) y contame qué se rompió antes de lanzar.
+Si querés una respuesta directa sobre tu app, [agendá una llamada de diagnóstico gratuita de 20 minutos](/es/app-rescue/#contact) y mostrame qué se rompió antes de lanzar.

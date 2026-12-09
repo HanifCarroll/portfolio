@@ -19,7 +19,7 @@ Most of the time, neither extreme fits. Many AI-built apps already have a workin
 
 | Option | Typical timeline | Pricing model | What stays | Best fit |
 | --- | --- | --- | --- | --- |
-| **Rescue sprint** | 5 business days (after a 48-hour audit) | $450 audit (credited toward a $2,500 one-week fixed-scope sprint) | Your repository, UI, hosting accounts, and working user flows | Apps with real users or a launch date where blockers sit in auth, payments, data rules, or deploys |
+| **Rescue sprint** | 5 business days (after a 48-hour audit) | $1,000 audit ($500 upfront, $500 on delivery; credited toward a $2,500 five-day fixed-scope sprint) | Your repository, UI, hosting accounts, and working user flows | Apps with real users or a launch date where blockers sit in auth, payments, data rules, or deploys |
 | **Targeted refactor** | 2–4 weeks | Quoted by weekly milestone | Your frontend screens, brand, and working features while one broken subsystem gets replaced | Products where one core layer—such as billing, permissions, or the schema—needs a full rewrite |
 | **Full rebuild** | 4–12+ weeks | Custom project quote | Product lessons and user feedback; code and database start fresh | Unrecoverable data models, severe platform lock-in, or an early prototype with zero real users |
 
@@ -71,8 +71,8 @@ If you own the code, the core tables make sense, and real users are waiting, res
 
 Nobody should quote a rebuild—or a rescue sprint—without reading the actual repository, database policies, and deployment config first.
 
-That is why [my app rescue process](/app-rescue/#contact) starts with a fixed-price **$450 production audit** delivered in 48 hours. You share read-only access to your code and hosting accounts, and I send back a plain-English report ranked by risk with a direct call on what to fix versus what, if anything, is cheaper to rebuild.
+That is why [my app rescue process](/app-rescue/#contact) starts with a fixed-price **$1,000 production audit** ($500 upfront, $500 on delivery) delivered in 48 hours. You share read-only access to your code and hosting accounts, and I send back a plain-English report ranked by risk with a direct call on what to fix versus what, if anything, is cheaper to rebuild.
 
-If a rescue sprint makes sense, the $450 audit fee is credited in full toward a **$2,500 five-business-day fix sprint** (within 14 days), done directly inside your repository with no lock-in. And if the code genuinely calls for a rebuild, you hear that upfront for $450 instead of discovering it after weeks of wasted patches.
+If a rescue sprint makes sense, the $1,000 audit fee is credited in full toward a **$2,500 five-business-day fix sprint** ($1,500 net within 14 days), done directly inside your repository with no lock-in. And if the code genuinely calls for a rebuild, you hear that upfront instead of discovering it after weeks of wasted patches.
 
-If you want a straight answer on your own app, [request a 48-hour production audit](/app-rescue/#contact) and tell me what broke before launch.
+If you want a straight answer on your own app, [book a free 20-minute triage call](/app-rescue/#contact) and show me what broke before launch.

@@ -8,21 +8,20 @@ import "@fontsource/inter/latin-500.css";
 import "@fontsource/inter/latin-600.css";
 import "@fontsource/inter/latin-700.css";
 import Portrait from "../assets/img/hanif-hero-portrait.jpg";
-import ContactVerification from "../components/ContactVerification.astro";
 import { EMAIL, EMAIL_URL } from "../consts";
 import { jiecTestimonial, testimonials } from "../data/testimonials";
 import { getDictionary, getLocale, localizedPath, pairedPaths } from "../i18n";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { contactAction, SENT_PATH } from "../lib/contact";
-import { CONTACT_LIMITS, HONEYPOT_FIELD } from "../lib/contact-fields";
 import { getProjectImage } from "../lib/project-images";
 import { projects } from "../lib/projects";
 import "../styles/app-rescue.css";
 
 const locale = getLocale(Astro.currentLocale);
-const { contact, locale: localeCopy } = getDictionary(locale);
+const { locale: localeCopy } = getDictionary(locale);
 const copy = (en: string, es: string) => (locale === "es" ? es : en);
 const APP_RESCUE_CALL_URL = "https://cal.com/hanifcarroll/app-rescue";
+const APP_RESCUE_EMBED_URL =
+  "https://cal.com/hanifcarroll/app-rescue?embed=true&theme=light&layout=month_view";
 const currentYear = new Date().getFullYear().toLocaleString(localeCopy.format, {
   useGrouping: false,
 });
@@ -41,69 +40,74 @@ const seoTitle = copy(
   "Rescate de apps web y móviles | Hanif Carroll",
 );
 const description = copy(
-  "Fixed-price engineering to fix, finish, and launch web and mobile apps built with Lovable, Bolt, Cursor, or earlier developers.",
-  "Ingeniería a precio fijo para arreglar, terminar y lanzar apps web y móviles creadas con Lovable, Bolt, Cursor o desarrolladores anteriores.",
+  "Fixed-price engineering to audit, stabilize, and launch AI-built apps and abandoned developer or agency codebases—without rebuilding from scratch.",
+  "Ingeniería a precio fijo para auditar, estabilizar y lanzar apps creadas con IA o código abandonado por un desarrollador o agencia—sin rehacer todo desde cero.",
 );
 
-const stats = [
+const accessRows = [
   {
-    num: "45%",
-    text: copy(
-      "of AI-generated code samples had security flaws that let outsiders break in or steal data.",
-      "de las muestras de código generado con IA tenía fallas de seguridad que permitían accesos indebidos o robo de datos.",
-    ),
-    source: copy("Veracode GenAI Code Security Report", "Veracode GenAI Code Security Report"),
+    label: copy("GitHub repository", "Repositorio de GitHub"),
+    status: copy("Owner verified", "Titular verificado"),
+    tone: "ok",
   },
   {
-    num: "2.7×",
-    text: copy(
-      "more security bugs in AI-written code changes compared with code written by engineers.",
-      "más fallas de seguridad en cambios escritos por IA en comparación con código escrito por ingenieros.",
-    ),
-    source: copy("CodeRabbit Analysis", "CodeRabbit Analysis"),
+    label: copy("Database & backups", "Base de datos y copias"),
+    status: copy("Action needed", "Requiere cambios"),
+    tone: "warn",
   },
   {
-    num: copy("16,000+", "16.000+"),
-    text: copy(
-      "live AI-built app databases found open online, letting anyone read customer records without logging in.",
-      "bases de datos de apps creadas con IA encontradas abiertas en línea, dejando leer registros de clientes sin iniciar sesión.",
-    ),
-    source: copy("UpGuard Research, 2026", "UpGuard Research, 2026"),
+    label: copy("Stripe live webhooks", "Webhooks de Stripe"),
+    status: copy("Action needed", "Requiere cambios"),
+    tone: "warn",
+  },
+  {
+    label: copy("Hosting / App Store", "Hosting / App Store"),
+    status: copy("Owner verified", "Titular verificado"),
+    tone: "ok",
   },
 ];
 
-const steps = [
+const sampleFindings = [
   {
-    num: "1",
+    severity: copy("Critical", "Crítico"),
+    tone: "critical",
     title: copy(
-      "You share access for a 48-hour audit",
-      "Me compartís acceso para una auditoría de 48 horas",
+      "Customer records readable across accounts",
+      "Registros de clientes visibles entre cuentas",
     ),
-    body: copy(
-      "Send read-only access to your code and hosting accounts, with a mutual NDA first if you want one. Within 48 hours, you get a plain-English report ranked by risk and a fixed quote.",
-      "Enviás acceso de solo lectura a tu código y cuentas de hosting, con un acuerdo de confidencialidad mutuo antes si querés. En 48 horas recibís un informe claro ordenado por riesgo y un presupuesto fijo.",
+    detail: copy(
+      "Missing Supabase row-level security on orders lets any signed-in user read other customers’ rows.",
+      "Falta row-level security de Supabase en orders, así que cualquier usuario conectado puede leer filas de otros clientes.",
+    ),
+    fix: copy(
+      "Fix: enforce RLS policies and verify with a second test account.",
+      "Solución: activar políticas RLS y verificarlas con una segunda cuenta de prueba.",
     ),
   },
   {
-    num: "2",
-    title: copy(
-      "I fix or migrate your app in five business days",
-      "Arreglo o migro tu app en cinco días hábiles",
+    severity: copy("High", "Alto"),
+    tone: "high",
+    title: copy("Paid subscriptions fail silently", "Suscripciones pagas fallan en silencio"),
+    detail: copy(
+      "Live Stripe webhook skips signature checks and duplicate-event handling, locking out paying customers.",
+      "El webhook real de Stripe no verifica firmas ni eventos duplicados, dejando afuera a clientes que pagaron.",
     ),
-    body: copy(
-      "Once your code and accounts are ready, I fix the root causes inside your repository, add tests around critical flows, and publish the update.",
-      "Cuando el código y las cuentas están listos, arreglo las causas de raíz dentro de tu repositorio, agrego pruebas en los flujos clave y publico la actualización.",
+    fix: copy(
+      "Fix: verify webhook signatures and make billing updates idempotent.",
+      "Solución: validar firmas del webhook y hacer los cobros idempotentes.",
     ),
   },
   {
-    num: "3",
-    title: copy(
-      "You keep shipping, on your own or with me",
-      "Seguís lanzando cambios, por tu cuenta o conmigo",
+    severity: copy("Medium", "Medio"),
+    tone: "medium",
+    title: copy("Edits break live checkout", "Cambios rompen el checkout en producción"),
+    detail: copy(
+      "Single production environment with no automated tests on sign-up or payment.",
+      "Un solo entorno en producción y sin pruebas automatizadas para registro ni pagos.",
     ),
-    body: copy(
-      "You get a recorded walkthrough and written rules so you or your AI tools can keep making changes safely, or you keep me on monthly to own the codebase.",
-      "Recibís un video explicativo y reglas escritas para que vos o tus herramientas de IA sigan haciendo cambios con seguridad, o seguís conmigo en formato mensual para que yo me haga cargo del código.",
+    fix: copy(
+      "Fix: split staging/production and add automated checkout tests.",
+      "Solución: separar prueba de producción y agregar pruebas automáticas de checkout.",
     ),
   },
 ];
@@ -174,10 +178,7 @@ const auditGroups = [
         "Automated tests on critical user flows",
         "Pruebas automatizadas en flujos críticos de usuarios",
       ),
-      copy(
-        "Error tracking and alerts wired up",
-        "Registro de errores y alertas configurados",
-      ),
+      copy("Error tracking and alerts wired up", "Registro de errores y alertas configurados"),
       copy(
         "Reliable builds for web, TestFlight, and Google Play",
         "Compilaciones confiables para web, TestFlight y Google Play",
@@ -204,183 +205,123 @@ const valentinRole = locale === "es" ? valentin.es.role : valentin.role;
 const tiers = [
   {
     badge: copy("Start here", "Empezá acá"),
-    title: copy("Production audit", "Auditoría de producción"),
-    price: copy("$450", "US$450"),
-    unit: "",
-    meta: copy("48 hours · Credited toward a sprint", "48 horas · Se descuenta del sprint"),
+    title: copy("48-hour repo audit", "Auditoría de código en 48 horas"),
+    price: copy("$1,000", "US$1.000"),
+    meta: copy(
+      "$500 upfront, $500 on delivery · Credited in full toward a sprint",
+      "US$500 al inicio, US$500 al entregar · Se descuenta por completo del sprint",
+    ),
     featured: false,
     bullets: [
       copy(
-        "Full code, data, payment, and deploy review",
-        "Revisión completa de código, datos, pagos y despliegue",
-      ),
-      copy("Plain-English report ranked by risk", "Informe claro ordenado por prioridad y riesgo"),
-      copy(
-        "Honest call on what to fix vs. rebuild",
-        "Criterio directo sobre qué conviene arreglar y qué rehacer",
+        "Full code, data, payment, auth, and deploy audit",
+        "Auditoría completa de código, datos, pagos, permisos y despliegue",
       ),
       copy(
-        "Credited in full toward a sprint within 14 days",
-        "Se descuenta por completo de un sprint dentro de 14 días",
+        "Plain-English report ranked by risk (yours to keep or take to another dev)",
+        "Informe claro ordenado por riesgo (es tuyo para quedártelo o dárselo a otro dev)",
+      ),
+      copy(
+        "Straight call on fix vs. rebuild—even if the answer is to stop spending",
+        "Criterio directo sobre arreglar o rehacer—incluso si conviene frenar el gasto",
+      ),
+      copy(
+        "Guidance on recovering code or store accounts if an earlier developer disappeared",
+        "Guía para recuperar código o cuentas de tiendas si el dev anterior desapareció",
       ),
     ],
-    cta: copy("Book an audit", "Reservar auditoría"),
+    cta: copy("Book a 20-min triage call", "Agendar llamada de diagnóstico (20 min)"),
+    trackLocation: "app_rescue_pricing_audit",
   },
   {
-    badge: copy("Most common", "Más elegido"),
-    title: copy("Fix sprint or migration", "Sprint de arreglos o migración"),
+    badge: copy("Step 2 · Fixed scope", "Paso 2 · Alcance fijo"),
+    title: copy("5-day rescue sprint", "Sprint de rescate de 5 días"),
     price: copy("$2,500", "US$2.500"),
-    unit: "",
-    meta: copy("5 business days · Fixed scope", "5 días hábiles · Alcance fijo"),
+    meta: copy(
+      "5 business days · $1,000 audit credited ($1,500 net)",
+      "5 días hábiles · US$1.000 de auditoría descontados (US$1.500 netos)",
+    ),
     featured: true,
     bullets: [
       copy(
-        "Core production blockers fixed and live",
-        "Bloqueos críticos de producción arreglados y publicados",
+        "Root causes fixed inside your own repo (or migrated off Lovable/Replit to GitHub)",
+        "Causas de raíz resueltas en tu repositorio (o migrado desde Lovable/Replit a GitHub)",
       ),
       copy(
-        "Or move off Lovable/Replit to GitHub + Claude Code, Codex, or Antigravity",
-        "O migración desde Lovable/Replit a GitHub + Claude Code, Codex o Antigravity",
+        "Automated tests around sign-up, auth, and Stripe checkout",
+        "Pruebas automatizadas para registro, permisos y checkout con Stripe",
       ),
       copy(
-        "Automated tests for sign-up and payments",
-        "Pruebas automatizadas para registro y pagos",
+        "Separate staging/live setups, error alerts, and verified backups",
+        "Entornos separados de prueba y producción, alertas y copias de seguridad verificadas",
       ),
       copy(
-        "Recorded walkthrough and handoff notes",
-        "Video explicativo y notas claras de entrega",
+        "Recorded walkthrough and written handoff notes so you keep shipping safely",
+        "Video explicativo y notas de entrega para seguir publicando cambios sin romper nada",
       ),
     ],
-    cta: copy("Scope a sprint", "Definir un sprint"),
+    cta: copy("Book a 20-min triage call", "Agendar llamada de diagnóstico (20 min)"),
+    trackLocation: "app_rescue_pricing_sprint",
+  },
+];
+
+const safeguards = [
+  {
+    title: copy("50/50 payment split", "Pago en dos mitades"),
+    body: copy("Half upfront, half on delivery", "La mitad al empezar, la mitad al entregar"),
   },
   {
-    badge: copy("Ongoing", "Continuo"),
-    title: copy("Ongoing ownership", "Mantenimiento mensual"),
-    price: copy("$2,500", "US$2.500"),
-    unit: copy("/month", "/mes"),
-    meta: copy("Monthly retainer · Cancel anytime", "Abono mensual · Cancelás cuando quieras"),
-    featured: false,
-    bullets: [
-      copy(
-        "I own the codebase and uptime from here",
-        "Me hago cargo del código y la estabilidad desde acá",
-      ),
-      copy(
-        "New features, bug fixes, and regular releases",
-        "Nuevas funciones, correcciones y lanzamientos periódicos",
-      ),
-      copy(
-        "Monitoring, backups, and security updates",
-        "Monitoreo, copias de seguridad y actualizaciones de seguridad",
-      ),
-      copy(
-        "Web, App Store, and Play Store updates included",
-        "Actualizaciones de web, App Store y Play Store incluidas",
-      ),
-    ],
-    cta: copy("Discuss ownership", "Hablar sobre mantenimiento"),
+    title: copy("U.S. Eastern hours", "Horario del este de EE. UU."),
+    body: copy("Direct with Hanif, same-day replies", "Directo con Hanif, respuesta en el día"),
   },
-];
-
-const fitGood = [
-  copy(
-    "You already have live users, paying customers, or a real launch date ahead.",
-    "Ya tenés usuarios activos, clientes pagos o una fecha real de lanzamiento.",
-  ),
-  copy(
-    "You want fixes inside your own repository and accounts, with no lock-in.",
-    "Querés los arreglos dentro de tu propio repositorio y tus cuentas, sin dependencia.",
-  ),
-  copy(
-    "You can share code access and reply quickly when account setup needs your approval.",
-    "Podés compartir acceso al código y responder rápido cuando una cuenta necesita tu aprobación.",
-  ),
-  copy(
-    "You want a senior engineer (building software since 2017) who gives straight answers.",
-    "Querés trabajar con un ingeniero sénior (construyendo software desde 2017) que hable claro.",
-  ),
-];
-
-const fitHoldOff = [
-  copy(
-    "You’re still testing an early weekend idea with no users and no launch deadline yet.",
-    "Todavía estás probando una idea inicial de fin de semana sin usuarios ni fecha de lanzamiento.",
-  ),
-  copy(
-    "You want the lowest hourly rate for quick prompt tweaks without fixing the root cause.",
-    "Buscás la tarifa por hora más baja para retoques rápidos sin resolver la causa de fondo.",
-  ),
-  copy(
-    "You want a full visual redesign instead of production engineering and stability.",
-    "Querés un rediseño visual completo en lugar de ingeniería de producción y estabilidad.",
-  ),
+  {
+    title: copy("100% yours", "100% tuyo"),
+    body: copy(
+      "Commits in your GitHub, DB, Stripe, and store accounts",
+      "Commits en tus cuentas de GitHub, base, Stripe y tiendas",
+    ),
+  },
+  {
+    title: copy("Mutual NDA first", "NDA mutuo primero"),
+    body: copy(
+      "Read-only invite access—never share passwords",
+      "Acceso de solo lectura por invitación—nunca compartas contraseñas",
+    ),
+  },
 ];
 
 const faqs = [
   {
     open: true,
     question: copy(
-      "Do I need to rebuild my app from scratch?",
-      "¿Necesito rehacer mi app desde cero?",
+      "What if my previous developer disappeared or left a mess—do I need to rebuild?",
+      "¿Qué pasa si mi desarrollador anterior desapareció o dejó un desorden—tengo que rehacer todo?",
     ),
     answer: copy(
-      "Usually not. Most AI-built apps already have a working interface and user flows; the gaps are in access control, data rules, payments, and deployment. I fix the code inside your existing repository and tell you plainly in the audit if any single part is cheaper to rebuild.",
-      "En general no. La mayoría de las apps hechas con IA ya tienen una interfaz y flujos que funcionan; los problemas están en permisos, reglas de datos, pagos y despliegue. Arreglo el código dentro de tu repositorio actual y en la auditoría te digo sin vueltas si alguna parte puntual conviene rehacerla.",
+      "Usually not. Most stalled agency and AI-built apps already have usable screens and flows; the blockers sit in access control, data rules, Stripe webhooks, or deploys. In the 48-hour audit I tell you plainly what works, help recover any code or store accounts stuck with an earlier vendor, and give you a fixed price to repair in place—or show the math if one part is cheaper to rebuild.",
+      "En general no. La mayoría de las apps trabadas de agencias o hechas con IA ya tienen pantallas y flujos útiles; los bloqueos están en permisos, reglas de datos, webhooks de Stripe o despliegue. En la auditoría de 48 horas te digo sin vueltas qué sirve, te ayudo a recuperar código o cuentas si quedaron en manos del proveedor anterior y te paso un precio fijo para reparar—o te muestro los números si conviene rehacer una parte.",
     ),
   },
   {
     open: false,
     question: copy(
-      "Can you move my app off Lovable or Replit so I can keep using Claude Code or Codex?",
-      "¿Podés sacar mi app de Lovable o Replit para seguir usando Claude Code o Codex?",
+      "How do NDA, read-only access, and code ownership work?",
+      "¿Cómo funcionan el NDA, el acceso de solo lectura y la propiedad del código?",
     ),
     answer: copy(
-      "Yes. During a five-day migration sprint, I move your code into your own GitHub repository with standard hosting, separate test and live setups, automated tests, and written rules, then walk you through working on it safely with Claude Code, Codex, or Antigravity.",
-      "Sí. En un sprint de migración de cinco días paso tu código a tu propio repositorio de GitHub con hosting estándar, entornos separados de prueba y producción, pruebas automatizadas y reglas escritas, y te muestro cómo seguir editándolo con seguridad usando Claude Code, Codex o Antigravity.",
+      "Send your NDA or ask for my standard mutual NDA before sharing anything. During the audit, you invite me with read-only permissions—never passwords. Every commit, database, payment account, and App Store or Play Store listing stays in your own accounts from day one, and you keep the full report even if you hire someone else for the fixes.",
+      "Podés enviarme tu NDA o pedirme mi acuerdo de confidencialidad mutuo antes de compartir nada. Durante la auditoría me invitás con permisos de solo lectura—nunca contraseñas. Cada commit, base de datos, cuenta de pagos y ficha en App Store o Play Store queda a tu nombre desde el día uno, y el informe es tuyo aunque contrates a otra persona para arreglarlo.",
     ),
   },
   {
     open: false,
     question: copy(
-      "Will you sign an NDA before I share my code?",
-      "¿Firmás un NDA antes de que te comparta el código?",
+      "How does the $1,000 audit ($500/$500) and $2,500 sprint credit work?",
+      "¿Cómo funcionan la auditoría de US$1.000 (US$500/US$500) y el crédito para el sprint de US$2.500?",
     ),
     answer: copy(
-      "Yes. Send yours or ask for my standard mutual NDA before you share code access, screenshots, or credentials.",
-      "Sí. Podés enviarme el tuyo o pedirme mi acuerdo de confidencialidad mutuo estándar antes de compartir acceso al código, capturas o credenciales.",
-    ),
-  },
-  {
-    open: false,
-    question: copy(
-      "Who owns the code, database, and accounts?",
-      "¿Quién es dueño del código, la base de datos y las cuentas?",
-    ),
-    answer: copy(
-      "You do. Every commit, database, payment account, and app store listing stays in your own GitHub, Supabase, Stripe, hosting, Apple, and Google accounts from day one.",
-      "Vos. Cada commit, base de datos, cuenta de pagos y ficha de tienda queda en tus propias cuentas de GitHub, Supabase, Stripe, hosting, Apple y Google desde el primer día.",
-    ),
-  },
-  {
-    open: false,
-    question: copy(
-      "How does the $450 audit credit work?",
-      "¿Cómo funciona el crédito de la auditoría de US$450?",
-    ),
-    answer: copy(
-      "If you book a five-day sprint or ongoing ownership within 14 days of receiving your audit report, I deduct the full $450 from your first invoice.",
-      "Si contratás un sprint de cinco días o el mantenimiento mensual dentro de los 14 días posteriores a recibir el informe, descuento los US$450 completos de tu primera factura.",
-    ),
-  },
-  {
-    open: false,
-    question: copy(
-      "What if my app needs less than a week, or more than one sprint?",
-      "¿Qué pasa si mi app necesita menos de una semana o más de un sprint?",
-    ),
-    answer: copy(
-      "We agree on the exact boundary before I start. If a fix is small, I quote a smaller fixed price; if an app has several independent flows or web-and-mobile release work, we split it into clear weekly milestones.",
-      "Definimos el alcance exacto antes de empezar. Si el arreglo es chico, paso un precio fijo menor; si la app tiene varios flujos independientes o lanzamientos web y móvil, lo dividimos en etapas semanales claras.",
+      "You pay $500 to start the 48-hour audit and $500 when the written report lands. If you book a $2,500 five-day rescue sprint within 14 days of receiving the report, I credit the full $1,000 toward the sprint—so your net cost for the sprint is $1,500 ($750 at kickoff, $750 on delivery). If the honest verdict is to stop spending or rebuild later, you keep the report and owe nothing else.",
+      "Pagás US$500 al iniciar la auditoría de 48 horas y US$500 cuando recibís el informe escrito. Si contratás un sprint de rescate de cinco días (US$2.500) dentro de los 14 días posteriores al informe, descuento los US$1.000 completos—así que el sprint queda en US$1.500 netos (US$750 al arrancar, US$750 al entregar). Si el diagnóstico honesto es frenar o rehacer más adelante, te quedás con el informe y no debés nada más.",
     ),
   },
 ];
@@ -413,22 +354,27 @@ const jsonLd = {
 >
   <header slot="header" class="ar-site-header" id="top">
     <div class="ar-header-inner">
-      <a class="ar-site-brand" href="#top">Hanif Carroll</a>
+      <a class="ar-site-brand" href={localizedPath("/", locale)}>Hanif Carroll</a>
       <div class="ar-header-actions">
+        <a class="ar-header-link" href="#sample-report">
+          {copy("Example report", "Ejemplo")}
+        </a>
         <a class="ar-header-link" href="#pricing">{copy("Pricing", "Precios")}</a>
         <a
           class="ar-header-cta"
-          href="#contact"
-          data-track-event="contact_page_clicked"
+          href={APP_RESCUE_CALL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-event="book_call_clicked"
           data-track-location="app_rescue_header"
         >
-          {copy("Tell me what’s stuck", "Contame qué está trabado")}
+          {copy("Book 20-min call", "Agendar llamada")}
         </a>
       </div>
     </div>
   </header>
 
-  <!-- HERO + AT-A-GLANCE CARD -->
+  <!-- BAND 1: HERO (WHITE) -->
   <section class="ar-hero" aria-labelledby="hero-title">
     <div class="ar-shell">
       <Image
@@ -443,19 +389,24 @@ const jsonLd = {
         loading="eager"
       />
       <div class="ar-hero-label">
-        {copy("Hanif Carroll · App rescue", "Hanif Carroll · Rescate de apps")}
+        {
+          copy(
+            "Hanif Carroll · App rescue · U.S. Eastern hours",
+            "Hanif Carroll · Rescate de apps · Horario del este de EE. UU.",
+          )
+        }
       </div>
       <h1 id="hero-title">
         {
           locale === "es" ? (
             <>
-              Arreglá la app creada con IA
-              <br /> en la que confían tus <em>clientes</em>
+              Tu dev desapareció, o tu app
+              <br /> con IA falló en <em>producción</em>
             </>
           ) : (
             <>
-              Fix the AI&#8209;built app
-              <br /> your <em>customers</em> rely on
+              Your dev vanished, or your
+              <br /> AI app broke in <em>production</em>
             </>
           )
         }
@@ -463,483 +414,164 @@ const jsonLd = {
       <p class="ar-hero-deck">
         {
           copy(
-            "Whether edits break other pages or customer data and payments aren’t safe, I fix the root cause. Fixed pricing, without paying to rebuild from scratch.",
-            "Ya sea que cada cambio rompa otras pantallas o que los datos y pagos no estén seguros, arreglo el problema de raíz. Precio fijo, sin pagar para rehacer todo desde cero.",
+            "Get a straight technical verdict in 48 hours and fix the root cause inside your own repository, without paying to rebuild from scratch.",
+            "Recibí un diagnóstico técnico claro en 48 horas y arreglá el problema de raíz dentro de tu propio repositorio, sin pagar para rehacer todo desde cero.",
           )
         }
       </p>
       <div class="ar-hero-actions">
         <a
           class="ar-btn-primary"
-          href="#contact"
-          data-track-event="contact_page_clicked"
+          href={APP_RESCUE_CALL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-event="book_call_clicked"
           data-track-location="app_rescue_hero"
         >
-          {copy("Tell me what’s stuck", "Contame qué está trabado")}
+          {copy("Book a free 20-min triage call", "Agendar llamada gratis (20 min)")}
         </a>
-        <a class="ar-btn-secondary" href="#pricing">
-          {copy("See fixed pricing", "Ver precios fijos")}
+        <a
+          class="ar-btn-secondary"
+          href="#sample-report"
+          data-track-event="audit_sample_clicked"
+          data-track-location="app_rescue_hero"
+        >
+          {copy("See example 48-hour report", "Ver ejemplo de informe (48 h)")}
         </a>
       </div>
       <p class="ar-hero-compat">
         {
           copy(
-            "Works with Lovable, Bolt, Cursor, Replit, v0, Claude Code, React Native, and code an earlier developer left behind.",
-            "Funciona con Lovable, Bolt, Cursor, Replit, v0, Claude Code, React Native y código que dejó un desarrollador anterior.",
+            "For abandoned agency code, React/Next.js, React Native, Supabase, Stripe, Lovable, Bolt, Cursor, and Replit. Direct with a senior engineer (building software since 2017).",
+            "Para código abandonado por agencias, React/Next.js, React Native, Supabase, Stripe, Lovable, Bolt, Cursor y Replit. Directo con un ingeniero sénior (construyendo software desde 2017).",
           )
         }
       </p>
-
-      <div class="ar-glance-card">
-        <div>
-          <h3>{copy("What an app rescue actually is", "Qué es realmente un rescate de app")}</h3>
-          <p>
-            {
-              copy(
-                "A senior engineer (building software since 2017) steps directly into your existing code, finds what’s broken or exposed, and fixes it so real customers can rely on it.",
-                "Un ingeniero sénior (construyendo software desde 2017) entra directo en tu código actual, detecta qué falla o está expuesto y lo corrige para que tus clientes puedan confiar en tu app.",
-              )
-            }
-          </p>
-        </div>
-        <ul class="ar-glance-list">
-          <li>
-            {
-              locale === "es" ? (
-                <>
-                  <strong>Empezá con una auditoría de US$450</strong> en 48 horas—se descuenta por
-                  completo si contratás un sprint
-                </>
-              ) : (
-                <>
-                  <strong>Start with a $450 audit</strong> delivered in 48 hours—credited in full if
-                  you book a sprint
-                </>
-              )
-            }
-          </li>
-          <li>
-            {
-              locale === "es" ? (
-                <>
-                  <strong>Trabajás directo conmigo</strong>, con NDA mutuo disponible antes de
-                  compartir código
-                </>
-              ) : (
-                <>
-                  <strong>You work directly with me</strong>, with a mutual NDA available before you
-                  share code
-                </>
-              )
-            }
-          </li>
-          <li>
-            {
-              locale === "es" ? (
-                <>
-                  <strong>Sos dueño de todo</strong> dentro de tus propias cuentas de GitHub, base
-                  de datos, Stripe y tiendas
-                </>
-              ) : (
-                <>
-                  <strong>You own everything</strong> inside your own GitHub, database, Stripe, and
-                  app store accounts
-                </>
-              )
-            }
-          </li>
-        </ul>
-      </div>
     </div>
   </section>
 
-  <!-- IS THIS YOUR APP? -->
-  <section class="ar-band ar-band-tint" aria-labelledby="is-this-your-app">
-    <div class="ar-shell-narrow">
-      <div class="ar-section-head">
-        <h2 id="is-this-your-app">{copy("Is this your app?", "¿Te suena conocido?")}</h2>
-      </div>
-
-      <div class="ar-situation-stack">
-        <div class="ar-situation-item ar-sit-row">
-          <div class="ar-sit-dot" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
-          </div>
-          <div>
-            <h3>{copy("You already have live users", "Ya tenés usuarios reales")}</h3>
-            <p>
-              {
-                locale === "es" ? (
-                  <>
-                    Hay personas registrándose o pagando, y te preocupa que{" "}
-                    <strong>
-                      inicios de sesión rotos, datos abiertos o el próximo cambio
-                    </strong>{" "}
-                    afecten a clientes reales.
-                  </>
-                ) : (
-                  <>
-                    People are signing up or paying, and you’re worried{" "}
-                    <strong>broken logins, open customer data, or the next edit</strong> will affect
-                    real customers.
-                  </>
-                )
-              }
-            </p>
-          </div>
-        </div>
-
-        <div class="ar-situation-item ar-sit-row">
-          <div class="ar-sit-dot" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
-              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
-            </svg>
-          </div>
-          <div>
-            <h3>{copy("You’re ready to charge or launch", "Estás listo para cobrar o lanzar")}</h3>
-            <p>
-              {
-                locale === "es" ? (
-                  <>
-                    Tu app anda cuando la probás vos. Ahora necesitás que{" "}
-                    <strong>
-                      los pagos, las reglas de datos y las compilaciones de App Store o Play Store
-                    </strong>{" "}
-                    estén listas antes de salir.
-                  </>
-                ) : (
-                  <>
-                    Your app works when you test it yourself. Now you need{" "}
-                    <strong>
-                      payments, customer data rules, and App Store or Play Store builds
-                    </strong>{" "}
-                    ready before launch.
-                  </>
-                )
-              }
-            </p>
-          </div>
-        </div>
-
-        <div class="ar-situation-item ar-sit-row">
-          <div class="ar-sit-dot" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-              <path d="M3 3v5h5"></path>
-              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
-              <path d="M16 16h5v5"></path>
-            </svg>
-          </div>
-          <div>
-            <h3>{copy("You’re stuck in a fix loop", "Estás atrapado en un bucle de arreglos")}</h3>
-            <p>
-              {
-                locale === "es" ? (
-                  <>
-                    Seguís gastando créditos en el mismo error mientras{" "}
-                    <strong>cada cambio rompe una pantalla que ni tocaste</strong>, o un
-                    desarrollador anterior dejó código que no podés publicar.
-                  </>
-                ) : (
-                  <>
-                    You keep spending credits on the same error while{" "}
-                    <strong>each change breaks a page you didn’t touch</strong>, or an earlier
-                    developer left code you can’t ship.
-                  </>
-                )
-              }
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHAT BREAKS FIRST IN PRODUCTION -->
-  <section class="ar-band ar-band-white" aria-labelledby="what-breaks-first">
+  <!-- BAND 2: EXAMPLE 48-HOUR AUDIT REPORT (TINT) -->
+  <section class="ar-band ar-band-tint" id="sample-report" aria-labelledby="sample-report-title">
     <div class="ar-shell">
       <div class="ar-section-head">
-        <h2 id="what-breaks-first">
-          {copy("What breaks first in production", "Qué se rompe primero en producción")}
+        <h2 id="sample-report-title">
+          {
+            copy(
+              "What your 48-hour audit report looks like",
+              "Cómo es el informe de auditoría de 48 horas",
+            )
+          }
         </h2>
         <p>
           {
             copy(
-              "Most serious bugs in AI-built apps don’t show up when you test the app by yourself. They show up once real customers and real payments arrive.",
-              "La mayoría de los errores graves en apps creadas con IA no aparecen cuando las probás solo. Aparecen cuando llegan clientes y pagos reales.",
+              "Example deliverable format. Within 48 hours of read-only access, you get a plain-English report like this—yours to keep and hand to me or any other engineer.",
+              "Ejemplo del formato de entrega. Dentro de las 48 horas de recibir acceso de solo lectura, tenés un informe claro como este—tuyo para quedártelo o pasárselo a cualquier otro ingeniero.",
             )
           }
         </p>
       </div>
 
-      <div class="ar-stat-row">
-        {
-          stats.map(({ num, text, source }) => (
-            <div class="ar-stat-card">
-              <span class="ar-stat-num">{num}</span>
-              <p>{text}</p>
-              <span class="ar-stat-source">{source}</span>
-            </div>
-          ))
-        }
-      </div>
-
-      <div class="ar-grid-2">
-        <div class="ar-point">
-          <div class="ar-point-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
-            </svg>
-          </div>
-          <h3>{copy("Customer data left open", "Datos de clientes expuestos")}</h3>
-          <p>
-            {
-              copy(
-                "Secret keys shipped in your site’s code, missing database permissions, and unprotected admin pages can let one customer read or edit another customer’s records.",
-                "Claves privadas incluidas en el navegador, permisos faltantes en la base de datos y paneles sin protección pueden dejar que un cliente lea o edite registros de otro.",
-              )
-            }
-          </p>
+      <div class="ar-sample-report">
+        <div class="ar-report-topbar">
+          <span class="ar-report-badge">
+            {copy("Example deliverable · Sample format", "Ejemplo de entrega · Formato modelo")}
+          </span>
+          <span class="ar-report-turnaround">
+            {copy("48-hour turnaround", "Entrega en 48 horas")}
+          </span>
         </div>
 
-        <div class="ar-point">
-          <div class="ar-point-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-              <line x1="12" x2="12" y1="9" y2="13"></line>
-              <line x1="12" x2="12.01" y1="17" y2="17"></line>
-            </svg>
+        <div class="ar-report-verdict">
+          <div>
+            <strong>{copy("Verdict: Fix in place (do not rebuild)", "Veredicto: Reparar en el lugar (no rehacer)")}</strong>
           </div>
-          <h3>
+          <div class="ar-report-scope">
             {
               copy(
-                "Errors you only hear about from customers",
-                "Errores de los que te enterás por tus clientes",
+                "Estimated scope: 5-day rescue sprint ($2,500 fixed; $1,000 audit credited in full)",
+                "Alcance estimado: sprint de rescate de 5 días (US$2.500 fijos; US$1.000 de auditoría descontados)",
               )
             }
-          </h3>
-          <p>
-            {
-              copy(
-                "Most AI-built apps ship without error alerts or a separate test version. A broken form, failed email, or crashed checkout can sit broken for days until a customer complains.",
-                "Muchas apps hechas con IA salen sin alertas de errores ni entorno de prueba separado. Un formulario roto, un correo que no sale o un cobro caído pueden pasar días sin avisar hasta que alguien se queja.",
-              )
-            }
-          </p>
+          </div>
         </div>
 
-        <div class="ar-point">
-          <div class="ar-point-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="20" height="14" x="2" y="5" rx="2"></rect>
-              <line x1="2" x2="22" y1="10" y2="10"></line>
-            </svg>
-          </div>
-          <h3>{copy("Payments that don’t match accounts", "Pagos que no coinciden con las cuentas")}</h3>
-          <p>
-            {
-              copy(
-                "Checkout can work in test mode while live payment updates fail quietly—leaving paying customers locked out or letting someone edit their own plan.",
-                "El checkout puede andar en modo prueba mientras los eventos reales fallan en silencio—dejando afuera a clientes que ya pagaron o permitiendo que alguien modifique su propio plan.",
-              )
-            }
-          </p>
-        </div>
-
-        <div class="ar-point">
-          <div class="ar-point-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="18" cy="18" r="3"></circle>
-              <circle cx="6" cy="6" r="3"></circle>
-              <path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
-              <line x1="6" x2="6" y1="9" y2="21"></line>
-            </svg>
-          </div>
-          <h3>{copy("Edits that break another page", "Cambios que rompen otra pantalla")}</h3>
-          <p>
-            {
-              copy(
-                "Undoing a code change doesn’t undo database changes. Without tests, separate test and live setups, and real backups, one edit can break checkout or block an App Store update.",
-                "Deshacer un cambio en el código no revierte cambios en la base de datos. Sin pruebas, entornos separados y copias reales, un solo cambio puede romper el checkout o trabar una actualización en App Store.",
-              )
-            }
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="ar-band ar-band-tint" id="howItWorks" aria-labelledby="how-the-rescue-works">
-    <div class="ar-shell-narrow">
-      <div class="ar-section-head">
-        <h2 id="how-the-rescue-works">{copy("How the rescue works", "Cómo funciona el rescate")}</h2>
-        <p>
+        <div class="ar-access-grid" aria-label={copy("Ownership and access summary", "Resumen de propiedad y accesos")}>
           {
-            copy(
-              "Three clear steps, with a written scope and fixed price before anything changes.",
-              "Tres pasos claros, con alcance por escrito y precio fijo antes de cambiar nada.",
-            )
-          }
-        </p>
-      </div>
-
-      <div class="ar-steps-stack">
-        {
-          steps.map(({ num, title, body }) => (
-            <div class="ar-step-row">
-              <div class="ar-step-badge" aria-hidden="true">
-                {num}
-              </div>
-              <div class="ar-step-body">
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </div>
-            </div>
-          ))
-        }
-      </div>
-
-      <figure class="ar-inline-quote">
-        <blockquote>“{joshuaQuote}”</blockquote>
-        <figcaption>
-          <strong>{jiecTestimonial.name}</strong> · {joshuaRole}
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- WHAT I CHECK IN THE AUDIT -->
-  <section class="ar-band ar-band-white" aria-labelledby="what-i-check">
-    <div class="ar-shell">
-      <div class="ar-section-head">
-        <h2 id="what-i-check">{copy("What I check in the audit", "Qué reviso en la auditoría")}</h2>
-        <p>
-          {
-            copy(
-              "Every audit covers four areas in plain English, with an honest recommendation on what I can fix as-is and what, if anything, needs to be rebuilt.",
-              "Cada auditoría cubre cuatro áreas en lenguaje claro, con una recomendación honesta sobre qué se puede arreglar como está y qué, si hace falta, conviene rehacer.",
-            )
-          }
-        </p>
-      </div>
-
-      <div class="ar-grid-2">
-        <div class="ar-point">
-          <div class="ar-point-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-          </div>
-          <h3>{copy("Customer data and sign-ins", "Datos de clientes e inicios de sesión")}</h3>
-          <p>
-            {
-              copy(
-                "Whether every page and server route checks who’s logged in, whether customer data stays private, and whether backups actually restore.",
-                "Si cada pantalla y ruta del servidor valida quién inició sesión, si los datos siguen privados y si las copias de seguridad realmente se pueden restaurar.",
-              )
-            }
-          </p>
-        </div>
-
-        <div class="ar-point">
-          <div class="ar-point-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="20" height="14" x="2" y="5" rx="2"></rect>
-              <line x1="2" x2="22" y1="10" y2="10"></line>
-            </svg>
-          </div>
-          <h3>{copy("Payments and emails", "Pagos y correos")}</h3>
-          <p>
-            {
-              copy(
-                "Whether live Stripe charges, cancellations, credits, and sign-up emails work reliably instead of failing quietly.",
-                "Si los cobros reales con Stripe, cancelaciones, créditos y correos de registro funcionan de forma confiable en lugar de fallar en silencio.",
-              )
-            }
-          </p>
-        </div>
-
-        <div class="ar-point">
-          <div class="ar-point-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
-              <path d="M12 18h.01"></path>
-            </svg>
-          </div>
-          <h3>{copy("Launches and mobile builds", "Lanzamientos y compilaciones móviles")}</h3>
-          <p>
-            {
-              copy(
-                "Whether you have separate test and live setups, error alerts, a safe way to undo changes, and working App Store or Play Store builds.",
-                "Si tenés entornos separados de prueba y producción, alertas de errores, una forma segura de revertir cambios y compilaciones listas para App Store o Play Store.",
-              )
-            }
-          </p>
-        </div>
-
-        <div class="ar-point">
-          <div class="ar-point-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 11l3 3L22 4"></path>
-              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-            </svg>
-          </div>
-          <h3>{copy("Keeping it safe to edit", "Seguir editando sin romper nada")}</h3>
-          <p>
-            {
-              copy(
-                "Automated checks around sign-up and checkout, plus written rules so future AI edits don’t undo the fixes.",
-                "Controles automáticos alrededor del registro y el checkout, más reglas escritas para que futuros cambios con IA no deshagan los arreglos.",
-              )
-            }
-          </p>
-        </div>
-      </div>
-
-      <details class="ar-audit-details">
-        <summary class="ar-audit-summary">
-          {
-            copy(
-              "See the full 16-point technical checklist +",
-              "Ver la lista técnica completa de 16 puntos +",
-            )
-          }
-        </summary>
-        <div class="ar-audit-checklist-grid">
-          {
-            auditGroups.map(({ title, items }) => (
-              <div class="ar-audit-group">
-                <h4>{title}</h4>
-                <ul>
-                  {items.map((item) => <li>{item}</li>)}
-                </ul>
+            accessRows.map(({ label, status, tone }) => (
+              <div class="ar-access-item">
+                <span class="ar-access-label">{label}</span>
+                <span class:list={["ar-access-status", `ar-access-${tone}`]}>{status}</span>
               </div>
             ))
           }
         </div>
-      </details>
+
+        <div class="ar-findings-list">
+          {
+            sampleFindings.map(({ severity, tone, title, detail, fix }) => (
+              <div class="ar-finding-row">
+                <span class:list={["ar-severity", `ar-severity-${tone}`]}>{severity}</span>
+                <div class="ar-finding-body">
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                  <p class="ar-finding-fix">{fix}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="ar-report-footer">
+          <details class="ar-audit-details" data-track-details="audit_checklist_toggled">
+            <summary class="ar-audit-summary">
+              {
+                copy(
+                  "See all 16 technical checks included +",
+                  "Ver los 16 controles técnicos incluidos +",
+                )
+              }
+            </summary>
+            <div class="ar-audit-checklist-grid">
+              {
+                auditGroups.map(({ title, items }) => (
+                  <div class="ar-audit-group">
+                    <h4>{title}</h4>
+                    <ul>
+                      {items.map((item) => <li>{item}</li>)}
+                    </ul>
+                  </div>
+                ))
+              }
+            </div>
+          </details>
+
+          <a
+            class="ar-report-call-link"
+            href={APP_RESCUE_CALL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="book_call_clicked"
+            data-track-location="app_rescue_sample"
+          >
+            {copy("Book a 20-min triage call →", "Agendar llamada de diagnóstico (20 min) →")}
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- APPS + PAIRED CLIENT QUOTES -->
-  <section class="ar-band ar-band-white" aria-labelledby="apps-launched">
+  <!-- BAND 3: PRODUCTION LAUNCHES & CLIENT WORDS (WHITE) -->
+  <section class="ar-band ar-band-white" id="apps-launched" aria-labelledby="apps-launched-title">
     <div class="ar-shell">
       <div class="ar-section-head">
-        <h2 id="apps-launched">
-          {copy("Apps I’ve taken to launch", "Apps que llevé a lanzamiento")}
+        <h2 id="apps-launched-title">
+          {copy("Production apps I’ve taken to launch", "Apps en producción que llevé a lanzamiento")}
         </h2>
       </div>
 
-      <div class="ar-case-stack">
-        <article class="ar-case-featured">
+      <div class="ar-case-grid">
+        <article class="ar-case-card">
           <Image
             class="ar-case-img"
             src={getProjectImage(projects.genrupt, "feature")}
@@ -948,15 +580,16 @@ const jsonLd = {
               "Vista de proyectos de Genrupt para vendedores de Amazon",
             )}
             widths={[480, 720, 1120]}
-            sizes="(min-width: 861px) 520px, calc(100vw - 2.5rem)"
+            sizes="(min-width: 861px) 500px, calc(100vw - 2.5rem)"
+            loading="eager"
           />
           <div class="ar-case-content">
             <h3>Genrupt</h3>
             <p class="ar-case-desc">
               {
                 copy(
-                  "An AI image and video app for Amazon sellers. I built shared organization accounts, Stripe subscriptions, and credit billing for its first 200 paying customers.",
-                  "Una app de imagen y video con IA para vendedores de Amazon. Construí cuentas compartidas de organización, suscripciones con Stripe y facturación por créditos para sus primeros 200 clientes pagos.",
+                  "AI image and video app for Amazon sellers—shared organization accounts, Stripe subscriptions, and credit billing for its first 200 paying customers.",
+                  "App de imagen y video con IA para vendedores de Amazon—cuentas de organización compartidas, suscripciones con Stripe y facturación por créditos para sus primeros 200 clientes pagos.",
                 )
               }
             </p>
@@ -969,7 +602,7 @@ const jsonLd = {
           </div>
         </article>
 
-        <article class="ar-case-featured">
+        <article class="ar-case-card">
           <Image
             class="ar-case-img"
             src={getProjectImage(projects.palabruno, "feature")}
@@ -978,7 +611,8 @@ const jsonLd = {
               "Palabruno en la computadora y el celular",
             )}
             widths={[480, 720, 1120]}
-            sizes="(min-width: 861px) 520px, calc(100vw - 2.5rem)"
+            sizes="(min-width: 861px) 500px, calc(100vw - 2.5rem)"
+            loading="eager"
           />
           <div class="ar-case-content">
             <h3>Palabruno</h3>
@@ -1000,60 +634,25 @@ const jsonLd = {
         </article>
       </div>
 
-      <div class="ar-case-secondary-grid">
-        <article class="ar-case-small">
-          <Image
-            class="ar-case-img"
-            src={getProjectImage(projects.casamo, "feature")}
-            alt={copy("Casamo homepage", "Página de inicio de Casamo")}
-            widths={[480, 720, 1120]}
-            sizes="(min-width: 861px) 490px, calc(100vw - 2.5rem)"
-          />
-          <h3>Casamo</h3>
-          <p>
-            {
-              copy(
-                "Checks Airbnb and Booking.com listings against what a traveler needs, with automated monitoring in production.",
-                "Comprueba si un alojamiento de Airbnb o Booking.com cumple lo que buscás, con monitoreo automático en producción.",
-              )
-            }
-          </p>
-        </article>
-
-        <article class="ar-case-small">
-          <Image
-            class="ar-case-img"
-            src={getProjectImage(projects["ba-eventos"], "feature")}
-            alt={copy("BA Eventos on a phone", "BA Eventos en un celular")}
-            widths={[480, 720, 1120]}
-            sizes="(min-width: 861px) 490px, calc(100vw - 2.5rem)"
-          />
-          <h3>BA Eventos</h3>
-          <p>
-            {
-              copy(
-                "One search for Buenos Aires events by mood, neighborhood, and time, updated daily from automated sources.",
-                "Un buscador de eventos en Buenos Aires por ambiente, barrio y horario, actualizado a diario con fuentes automáticas.",
-              )
-            }
-          </p>
-        </article>
-      </div>
+      <figure class="ar-inline-quote">
+        <blockquote>“{joshuaQuote}”</blockquote>
+        <figcaption>
+          <strong>{jiecTestimonial.name}</strong> · {joshuaRole}
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- PRICING -->
-  <section class="ar-band ar-band-tint" id="pricing" aria-labelledby="three-ways-to-start">
+  <!-- BAND 4: TWO-STEP FIXED PRICING & SAFEGUARDS (TINT) -->
+  <section class="ar-band ar-band-tint" id="pricing" aria-labelledby="pricing-title">
     <div class="ar-shell">
       <div class="ar-section-head">
-        <h2 id="three-ways-to-start">
-          {copy("Three ways to start", "Tres formas de empezar")}
-        </h2>
+        <h2 id="pricing-title">{copy("Two steps, fixed prices", "Dos pasos, precios fijos")}</h2>
         <p>
           {
             copy(
-              "Every option has a written scope and a fixed price before I start. You keep every repository, database, payment, and app store account.",
-              "Cada opción tiene alcance por escrito y precio fijo antes de empezar. Mantenés cada repositorio, base de datos, cuenta de pagos y cuenta de tiendas.",
+              "Start with a free 20-minute triage call. No hourly meter, no forced rebuild, and no monthly retainer required.",
+              "Empezá con una llamada de diagnóstico gratuita de 20 minutos. Sin cobro por hora, sin rehacer todo de cero y sin abono mensual obligatorio.",
             )
           }
         </p>
@@ -1061,13 +660,12 @@ const jsonLd = {
 
       <div class="ar-pricing-grid">
         {
-          tiers.map(({ badge, title, price, unit, meta, featured, bullets, cta }) => (
+          tiers.map(({ badge, title, price, meta, featured, bullets, cta, trackLocation }) => (
             <div class:list={["ar-tier", featured && "ar-tier-featured"]}>
               <div class="ar-tier-badge">{badge}</div>
               <h3>{title}</h3>
               <div class="ar-price-row">
                 <span class="ar-price-amount">{price}</span>
-                {unit && <span class="ar-price-unit">{unit}</span>}
               </div>
               <div class="ar-tier-meta">{meta}</div>
               <ul>
@@ -1076,9 +674,11 @@ const jsonLd = {
               <div class="ar-tier-cta">
                 <a
                   class="ar-btn-primary"
-                  href="#contact"
-                  data-track-event="contact_page_clicked"
-                  data-track-location="app_rescue_pricing"
+                  href={APP_RESCUE_CALL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-event="book_call_clicked"
+                  data-track-location={trackLocation}
                 >
                   {cta}
                 </a>
@@ -1088,44 +688,21 @@ const jsonLd = {
         }
       </div>
 
-      <p class="ar-pricing-footnote">
+      <div class="ar-safeguards">
         {
-          copy(
-            "The five-day sprint clock starts once code and account access are ready. Ongoing retainers can be cancelled anytime with a complete written handoff.",
-            "Los cinco días hábiles del sprint empiezan cuando el código y los accesos están listos. El abono mensual se puede cancelar en cualquier momento con una entrega completa por escrito.",
-          )
+          safeguards.map(({ title, body }) => (
+            <div class="ar-safeguard-item">
+              <strong>{title}</strong>
+              <span>{body}</span>
+            </div>
+          ))
         }
-      </p>
-    </div>
-  </section>
-
-  <!-- IS THIS RIGHT FOR YOUR APP? -->
-  <section class="ar-band ar-band-white" aria-labelledby="is-this-right">
-    <div class="ar-shell">
-      <div class="ar-section-head">
-        <h2 id="is-this-right">
-          {copy("Is this right for your app?", "¿Es la opción adecuada para tu app?")}
-        </h2>
-      </div>
-      <div class="ar-grid-2">
-        <div class="ar-fit-card">
-          <h3>{copy("When to hire me", "Cuándo conviene contratarme")}</h3>
-          <ul class="ar-fit-list ar-fit-good">
-            {fitGood.map((item) => <li>{item}</li>)}
-          </ul>
-        </div>
-        <div class="ar-fit-card">
-          <h3>{copy("When to hold off", "Cuándo conviene esperar")}</h3>
-          <ul class="ar-fit-list ar-fit-not">
-            {fitHoldOff.map((item) => <li>{item}</li>)}
-          </ul>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="ar-band ar-band-tint" aria-labelledby="common-questions">
+  <!-- BAND 5: THREE SHARP QUESTIONS (WHITE) -->
+  <section class="ar-band ar-band-white" aria-labelledby="common-questions">
     <div class="ar-shell-narrow">
       <div class="ar-section-head">
         <h2 id="common-questions">{copy("Common questions", "Preguntas frecuentes")}</h2>
@@ -1148,219 +725,67 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- CLEAN LIGHT CLOSING BLOCK & REAL CONTACT FORM -->
+  <!-- BAND 6: CLOSING LIVE CAL.COM TRIAGE BOOKING (TINT) -->
   <footer
     slot="footer"
-    class="ar-band ar-closing-band"
+    class="ar-band ar-band-tint ar-closing-band"
     id="contact"
     aria-labelledby="rescue-contact-title"
   >
     <div class="ar-shell">
-      <div class="ar-closing-grid">
-        <div>
-          <h2 id="rescue-contact-title">
-            {copy("Tell me what’s stuck", "Contame qué está trabado")}
-          </h2>
-          <p class="ar-closing-lead">
-            {
-              copy(
-                "Share your app link, what broke, and which tool or stack you used. I’ll reply within one business day with what I think is causing it and which option fits.",
-                "Compartime el enlace de tu app, qué falló y con qué herramienta o stack la construiste. Te respondo en un día hábil con la causa probable y qué opción encaja mejor.",
-              )
-            }
-          </p>
-          <ul class="ar-closing-checks">
-            <li>
-              {
-                locale === "es" ? (
-                  <>
-                    <strong>Precios fijos:</strong> auditoría de US$450 (descontable del sprint),
-                    sprint de cinco días de US$2.500 o mantenimiento mensual de US$2.500
-                  </>
-                ) : (
-                  <>
-                    <strong>Fixed pricing:</strong> $450 audit (credited to a sprint), $2,500
-                    five-day sprint, or $2,500/month ownership
-                  </>
-                )
-              }
-            </li>
-            <li>
-              {
-                locale === "es" ? (
-                  <>
-                    <strong>NDA mutuo disponible</strong> antes de compartir acceso al código o al
-                    hosting
-                  </>
-                ) : (
-                  <>
-                    <strong>Mutual NDA available</strong> before you share code or hosting access
-                  </>
-                )
-              }
-            </li>
-            <li>
-              {
-                locale === "es" ? (
-                  <>
-                    <strong>Directo conmigo</strong>—sin ejecutivos de cuenta ni intermediarios
-                  </>
-                ) : (
-                  <>
-                    <strong>Direct with me</strong>—no account managers or handoffs
-                  </>
-                )
-              }
-            </li>
-          </ul>
-          <p class="ar-closing-alt">
-            {copy("Prefer email or a quick call? Write to ", "¿Preferís correo o una llamada corta? Escribime a ")}
-            <a
-              href={EMAIL_URL}
-              data-track-event="mailto_clicked"
-              data-track-location="app_rescue_contact"
-            >{EMAIL}</a>
-            {copy(" or ", " o ")}
-            <a
-              href={APP_RESCUE_CALL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track-event="book_call_clicked"
-              data-track-location="app_rescue_contact"
-            >
-              {copy("book a 20-minute app rescue call", "agendá una llamada de 20 minutos")}
-            </a>.
-          </p>
-        </div>
-
-        <div class="ar-intake-card" data-contact-root>
-          <form
-            method="post"
-            action={contactAction(locale)}
-            novalidate={locale === "es"}
-            class="ar-intake-form"
-            data-contact-form
-            data-contact-sent={locale === "es" ? localizedPath(SENT_PATH, locale) : undefined}
-          >
-            <div class="ar-field-row">
-              <div class="ar-field">
-                <label for="rescue-contact-name">{copy("Your name", "Tu nombre")}</label>
-                <input
-                  id="rescue-contact-name"
-                  name="name"
-                  type="text"
-                  autocomplete="name"
-                  placeholder={copy("Alex Rivera", "Alex Rivera")}
-                  required
-                  maxlength={CONTACT_LIMITS.name}
-                  aria-describedby="rescue-contact-name-error"
-                />
-                <p id="rescue-contact-name-error" class="ar-field-error" data-contact-error="name"></p>
-              </div>
-              <div class="ar-field">
-                <label for="rescue-contact-email">{copy("Your email", "Tu correo")}</label>
-                <input
-                  id="rescue-contact-email"
-                  name="email"
-                  type="email"
-                  autocomplete="email"
-                  placeholder={copy("you@company.com", "vos@empresa.com")}
-                  required
-                  maxlength={CONTACT_LIMITS.email}
-                  aria-describedby="rescue-contact-email-error"
-                />
-                <p id="rescue-contact-email-error" class="ar-field-error" data-contact-error="email"></p>
-              </div>
-            </div>
-
-            <div class="ar-field">
-              <label for="rescue-contact-business">
-                {
-                  copy(
-                    "App link or repository (optional)",
-                    "Enlace de la app o repositorio (opcional)",
-                  )
-                }
-              </label>
-              <input
-                id="rescue-contact-business"
-                name="business"
-                type="text"
-                autocomplete="url"
-                placeholder="https://yourapp.com"
-                maxlength={CONTACT_LIMITS.business}
-                aria-describedby="rescue-contact-business-error"
-              />
-              <p
-                id="rescue-contact-business-error"
-                class="ar-field-error"
-                data-contact-error="business"
-              >
-              </p>
-            </div>
-
-            <div class="ar-field">
-              <label for="rescue-contact-message">
-                {
-                  copy(
-                    "What broke and which tool did you use?",
-                    "¿Qué falló y qué herramienta usaste?",
-                  )
-                }
-              </label>
-              <textarea
-                id="rescue-contact-message"
-                name="message"
-                rows="4"
-                placeholder={copy(
-                  "Example: Built with Lovable and Supabase. Live users get logged out and Stripe subscriptions aren’t activating.",
-                  "Ejemplo: Hecha con Lovable y Supabase. Los usuarios se desconectan y las suscripciones de Stripe no se activan.",
-                )}
-                required
-                maxlength={CONTACT_LIMITS.message}
-                aria-describedby="rescue-contact-message-error"
-              ></textarea>
-              <p
-                id="rescue-contact-message-error"
-                class="ar-field-error"
-                data-contact-error="message"
-              >
-              </p>
-            </div>
-
-            <div class="ar-honeypot" aria-hidden="true">
-              <label for={`rescue-contact-${HONEYPOT_FIELD}`}>{contact.honeypot}</label>
-              <input
-                id={`rescue-contact-${HONEYPOT_FIELD}`}
-                type="text"
-                name={HONEYPOT_FIELD}
-                tabindex="-1"
-                autocomplete="off"
-              />
-            </div>
-            <input type="hidden" name="source" value={sourcePath} />
-
-            <div class="ar-form-actions">
-              <ContactVerification {locale} />
-              <p class="ar-form-alert" role="alert" hidden data-contact-failure>
-                {contact.failure}
-              </p>
-              <button type="submit" class="ar-btn-primary" data-contact-submit>
-                {contact.submit}
-              </button>
-            </div>
-          </form>
-
+      <div class="ar-section-head">
+        <h2 id="rescue-contact-title">
           {
-            locale === "en" && (
-              <div hidden tabindex="-1" class="ar-form-success" data-contact-success>
-                <h3>{contact.successHeading}</h3>
-                <p>{contact.successBody}</p>
-              </div>
+            copy(
+              "Book your 20-minute triage call",
+              "Agendá tu llamada de diagnóstico de 20 minutos",
             )
           }
-        </div>
+        </h2>
+        <p>
+          {
+            copy(
+              "Show me what broke, what your last developer left behind, or where your launch is stuck. You’ll leave the call knowing whether a 48-hour audit makes sense.",
+              "Mostrame qué falló, qué dejó el desarrollador anterior o dónde se trabó tu lanzamiento. Salís de la llamada sabiendo si tiene sentido hacer una auditoría de 48 horas.",
+            )
+          }
+        </p>
       </div>
+
+      <div class="ar-cal-frame">
+        <iframe
+          class="ar-cal-embed"
+          src={APP_RESCUE_EMBED_URL}
+          title={copy(
+            "Book a 20-minute app rescue triage call",
+            "Agendar una llamada de diagnóstico de 20 minutos",
+          )}
+          loading="eager"
+          data-cal-embed
+        ></iframe>
+      </div>
+
+      <p class="ar-closing-alt">
+        {copy("Calendar didn’t load? ", "¿No cargó el calendario? ")}
+        <a
+          href={APP_RESCUE_CALL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-event="book_call_clicked"
+          data-track-location="app_rescue_closing_fallback"
+        >
+          {copy("Open Cal.com directly", "Abrí Cal.com directo")}
+        </a>
+        {" · "}
+        {copy("Prefer email? ", "¿Preferís escribir por correo? ")}
+        <a
+          href={EMAIL_URL}
+          data-track-event="mailto_clicked"
+          data-track-location="app_rescue_closing"
+        >
+          {EMAIL}
+        </a>
+      </p>
 
       <div class="ar-footer-meta">
         <span>&copy; {currentYear} Hanif Carroll</span>
@@ -1377,110 +802,54 @@ const jsonLd = {
 </BaseLayout>
 
 <script>
-  import { getDictionary, getLocale } from "../i18n";
-  import { TURNSTILE_FIELD } from "../lib/contact-fields";
-  import { resetContactVerification } from "../lib/contact-verification-client";
-  import { validateContact, type ContactErrors, type ContactField } from "../lib/contact";
-  import { readFirstTouch } from "../lib/analytics/client";
-
-  const locale = getLocale(document.documentElement.lang);
-  const { contact } = getDictionary(locale);
-  const root = document.querySelector<HTMLElement>("[data-contact-root]");
-  const form = root?.querySelector<HTMLFormElement>("[data-contact-form]");
-
-  if (root && form) {
-    const submit = form.querySelector<HTMLButtonElement>("[data-contact-submit]")!;
-    const failure = form.querySelector<HTMLElement>("[data-contact-failure]")!;
-    const success = root.querySelector<HTMLElement>("[data-contact-success]");
-    const sentPath = form.dataset.contactSent;
-    const fieldNames: ContactField[] = ["name", "email", "business", "message"];
-
-    form.noValidate = true;
-
-    const showErrors = (errors: ContactErrors) => {
-      for (const name of fieldNames) {
-        const control = form.elements.namedItem(name) as
-          | HTMLInputElement
-          | HTMLTextAreaElement
-          | null;
-        const message = form.querySelector<HTMLElement>(`[data-contact-error="${name}"]`);
-        if (!control || !message) continue;
-        message.textContent = errors[name] ?? "";
-        if (errors[name]) control.setAttribute("aria-invalid", "true");
-        else control.removeAttribute("aria-invalid");
-      }
-      const first = fieldNames.find((name) => errors[name]);
-      if (first) (form.elements.namedItem(first) as HTMLElement | null)?.focus();
-    };
-
-    const setSending = (sending: boolean) => {
-      submit.disabled = sending;
-      submit.textContent = sending ? contact.sending : contact.submit;
-      form.setAttribute("aria-busy", String(sending));
-    };
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      failure.hidden = true;
-      failure.textContent = contact.failure;
-
-      const data = new FormData(form);
-      const firstTouch = readFirstTouch();
-      for (const [key, value] of Object.entries(firstTouch)) {
-        if (value) data.set(key, value);
-      }
-      const check = validateContact(data, locale);
-      if (!check.ok) {
-        showErrors(check.errors);
-        return;
-      }
-      showErrors({});
-      if (!check.spam && !data.get(TURNSTILE_FIELD)) {
-        failure.textContent = contact.verificationFailure;
-        failure.hidden = false;
-        return;
-      }
-      setSending(true);
-      let accepted = false;
-
-      try {
-        const response = await fetch(form.action, {
-          method: "POST",
-          body: data,
-          headers: { Accept: "application/json" },
-        });
-        const body = (await response.json().catch(() => ({}))) as {
-          ok?: boolean;
-          errors?: ContactErrors;
-        };
-        if (response.ok && body.ok) {
-          accepted = true;
-          window.hcTrackEvent?.("contact_form_submitted", {
-            event_location: "app_rescue_page",
-            page_source: window.location.pathname,
+  const sampleSection = document.getElementById("sample-report");
+  if (sampleSection && "IntersectionObserver" in window) {
+    let viewed = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (viewed) return;
+        if (entries.some((entry) => entry.isIntersecting)) {
+          viewed = true;
+          observer.disconnect();
+          window.hcTrackEvent?.("audit_sample_viewed", {
+            event_location: "app_rescue_sample",
           });
-          if (sentPath) window.location.assign(sentPath);
-          else if (success) {
-            form.hidden = true;
-            success.hidden = false;
-            success.focus();
-          }
-          return;
         }
-        if (response.status === 400 && body.errors) {
-          showErrors(body.errors);
-          return;
-        }
-        if (response.status === 403 || response.status === 503) {
-          failure.textContent = contact.verificationFailure;
-        }
-        failure.hidden = false;
-      } catch {
-        failure.hidden = false;
-      } finally {
-        setSending(false);
-        if (!accepted) resetContactVerification();
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(sampleSection);
+  }
+
+  const checklistDetails = document.querySelector<HTMLDetailsElement>(
+    'details[data-track-details="audit_checklist_toggled"]',
+  );
+  if (checklistDetails) {
+    let opened = false;
+    checklistDetails.addEventListener("toggle", () => {
+      if (!opened && checklistDetails.open) {
+        opened = true;
+        window.hcTrackEvent?.("audit_sample_opened", {
+          event_location: "app_rescue_checklist_toggle",
+        });
       }
+    });
+  }
+
+  const calIframe = document.querySelector<HTMLIFrameElement>("iframe[data-cal-embed]");
+  if (calIframe) {
+    let trackedEmbed = false;
+    window.addEventListener("blur", () => {
+      if (trackedEmbed) return;
+      window.setTimeout(() => {
+        if (!trackedEmbed && document.activeElement === calIframe) {
+          trackedEmbed = true;
+          window.hcTrackEvent?.("book_call_clicked", {
+            event_location: "app_rescue_cal_embed",
+            link_url: "https://cal.com/hanifcarroll/app-rescue",
+          });
+        }
+      }, 0);
     });
   }
 </script>
