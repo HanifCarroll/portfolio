@@ -27,6 +27,8 @@ Los proyectos parten de USD 500, así que siempre sabés el costo de antemano si
 
 En vez de desaparecer semanas y volver con todo terminado, te muestro avances reales desde temprano para que puedas opinar sobre pantallas y flujos concretos mientras es fácil ajustar.
 
+En desarrollos móviles, te comparto [este mapa interactivo de pantallas](https://demo-map.hanifcarroll.com) para que revises pantallas reales de iOS y Android, mires animaciones cortas, compares íconos de la aplicación y dejes comentarios fijados desde el celular sin instalar versiones de prueba.
+
 Antes de publicar nada, pruebo cada página, formulario y automatización tal como los van a usar tus clientes y tu equipo: en celulares, en navegadores de escritorio y con ejemplos reales. Cuando algo falla, corrijo lo que causó el error en vez de taparlo con parches temporales.
 
 ## Todo queda a nombre de tu negocio <!-- heading-id: you-own-everything-at-handoff -->

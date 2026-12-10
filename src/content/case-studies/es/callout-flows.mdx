@@ -1,0 +1,64 @@
+---
+---
+
+import CaseSection from "@src/components/case-study/CaseSection.astro";
+import DecisionBlock from "@src/components/case-study/DecisionBlock.astro";
+import ImagePlate from "@src/components/case-study/ImagePlate.astro";
+import sideBySidePins from "@src/assets/img/projects/callout-flows/side-by-side-pins.png";
+import appIcons from "@src/assets/img/projects/callout-flows/app-icons.png";
+
+<CaseSection title="Revisá cada pantalla móvil en el navegador">
+  Callout es una aplicación móvil de nueve pantallas acompañada de un visor web interactivo para que clientes y equipos revisen versiones reales de iOS y Android desde cualquier dispositivo, sin instalar TestFlight ni archivos APK.
+
+Diseñé y desarrollé las dos partes: una aplicación móvil de coordinación de trabajos en Expo Router y React Native, y un visor web donde podés recorrer los flujos, comparar plataformas, mirar animaciones cortas, evaluar opciones de íconos y dejar comentarios fijados sobre cada detalle.
+
+</CaseSection>
+
+<CaseSection title="Qué podés revisar en el visor">
+  <DecisionBlock title="Mapa interactivo y recorrido guiado">
+    Podés alternar entre un mapa con zoom de las nueve pantallas y un recorrido paso a paso organizado en tres flujos: ruta del día, cierre del trabajo y despacho y alertas. El buscador y los filtros por categoría achican el mapa a las pantallas que querés revisar.
+  </DecisionBlock>
+
+<DecisionBlock title="Pantallas reales de iOS y Android lado a lado">
+  En lugar de bocetos estáticos, el visor muestra capturas reales tomadas del simulador de iOS y del
+  emulador de Android. Podés cambiar entre iPhone, Android o vista comparada lado a lado en
+  cualquier pantalla para detectar diferencias entre plataformas desde temprano.
+</DecisionBlock>
+
+<DecisionBlock title="Animaciones y opciones de ícono en la pantalla de inicio">
+  Las pantallas con transiciones incluyen animaciones grabadas que se reproducen dentro del marco
+  del teléfono, y la pestaña de íconos compara dos propuestas directamente sobre pantallas de inicio
+  reales de iOS y Android.
+</DecisionBlock>
+
+  <DecisionBlock title="Comentarios fijados sobre la pantalla con guardado local">
+    Cualquier persona puede fijar un comentario numerado sobre una pantalla, responder en el hilo o marcarlo como resuelto. La demo pública carga comentarios de ejemplo y guarda tus anotaciones de prueba en el navegador, para que pruebes todo el flujo de revisión sin crear una cuenta.
+  </DecisionBlock>
+</CaseSection>
+
+<CaseSection title="Comparación entre plataformas y comentarios fijados" media>
+  Podés poner las capturas de iPhone y Android una al lado de la otra, abrir el panel de comentarios e ir directo al botón o campo al que apunta cada nota.
+
+  <ImagePlate
+    image={sideBySidePins}
+    alt="Recorrido comparado de Callout entre iPhone y Android en la pantalla de detalles del trabajo, con comentarios numerados y el panel de comentarios abierto"
+  />
+</CaseSection>
+
+<CaseSection title="Comparación de íconos en pantallas reales" media>
+  Evaluar un ícono sobre un cuadrado en blanco no muestra cómo se distingue junto a otras aplicaciones. La vista de íconos ubica las dos opciones sobre pantallas de inicio reales de iPhone y Android para elegir la más clara y dejar comentarios directo sobre el ícono.
+
+  <ImagePlate
+    image={appIcons}
+    alt="Pestaña de íconos de Callout comparando la Opción A y la Opción B en pantallas de inicio reales de iPhone y Android con un comentario fijado"
+  />
+</CaseSection>
+
+<CaseSection title="Cómo está hecha la demo">
+  La aplicación móvil está hecha con Expo Router y React Native y usa datos de ejemplo sintéticos de Northstar Mechanical & HVAC en las nueve pantallas. Las capturas salen directo de ejecuciones en el simulador de iOS y el emulador de Android, no de plantillas dibujadas a mano.
+
+El visor web combina React, TypeScript y Tailwind CSS con `@xyflow/react` y `elkjs` para ordenar el mapa de pantallas automáticamente. Cloudflare Workers aloja el sitio estático y el visor guarda los cambios de comentarios en el navegador, sin base de datos externa.
+
+Abrí el [mapa interactivo](https://demo-map.hanifcarroll.com/) para recorrer todas las pantallas, o explorá el [código fuente en GitHub](https://github.com/HanifCarroll/callout-flows).
+
+</CaseSection>

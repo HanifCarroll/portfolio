@@ -1,0 +1,64 @@
+---
+---
+
+import CaseSection from "@src/components/case-study/CaseSection.astro";
+import DecisionBlock from "@src/components/case-study/DecisionBlock.astro";
+import ImagePlate from "@src/components/case-study/ImagePlate.astro";
+import sideBySidePins from "@src/assets/img/projects/callout-flows/side-by-side-pins.png";
+import appIcons from "@src/assets/img/projects/callout-flows/app-icons.png";
+
+<CaseSection title="Review every mobile screen in a browser">
+  Callout is a nine-screen mobile app paired with an interactive browser viewer so clients and teams can inspect real iOS and Android builds from any device without installing TestFlight or APK files.
+
+I designed and built both parts: a field dispatch mobile app in Expo Router and React Native, and a web viewer where reviewers walk through flows, compare platforms, watch motion clips, compare app icon options, and drop pinned comments on specific details.
+
+</CaseSection>
+
+<CaseSection title="What reviewers can inspect">
+  <DecisionBlock title="Interactive flow map and walkthrough">
+    Reviewers can switch between a zoomable flow map of all nine screens and a step-by-step walkthrough grouped into three journeys: Today’s Route, Job Completion, and Dispatch and Alerts. Search and category chips narrow down the map to the screens under review.
+  </DecisionBlock>
+
+<DecisionBlock title="Real iOS and Android screens side by side">
+  Instead of static mockups, the viewer displays real captures taken from an iOS Simulator and an
+  Android Emulator. Reviewers can toggle between iPhone, Android, or a side-by-side comparison on
+  any screen to spot platform differences early.
+</DecisionBlock>
+
+<DecisionBlock title="Motion clips and home-screen icon options">
+  Screens with transitions include recorded motion clips that play inside the phone frame, and a
+  dedicated App Icons tab compares two launcher icon directions directly on real iOS and Android
+  home screens.
+</DecisionBlock>
+
+  <DecisionBlock title="Inline comment pins with a local sandbox">
+    Any reviewer can drop a numbered comment pin on a screen, reply in a thread, or resolve an item. The public demo loads seeded review notes and stores your test pins in your browser, so visitors can try the full review flow without creating an account.
+  </DecisionBlock>
+</CaseSection>
+
+<CaseSection title="Side-by-side platform review and comment pins" media>
+  Reviewers can place the iPhone and Android captures next to each other, open the comment drawer, and jump straight to the exact button or field a note refers to.
+
+  <ImagePlate
+    image={sideBySidePins}
+    alt="Callout side-by-side walkthrough comparing iPhone and Android Job Details screens with numbered comment pins and the open comments drawer"
+  />
+</CaseSection>
+
+<CaseSection title="App icon comparison on real home screens" media>
+  Evaluating an icon inside a blank square doesn’t show how it stands out next to other apps. The App Icons view places both candidates onto real iPhone and Android home screens so teams can pick the clearer option and pin feedback right on the icon.
+
+  <ImagePlate
+    image={appIcons}
+    alt="Callout App Icons tab comparing Option A and Option B launcher icons on real iPhone and Android home screens with a feedback pin"
+  />
+</CaseSection>
+
+<CaseSection title="How the demo is built">
+  The underlying mobile app is built with Expo Router and React Native and uses synthetic Northstar Mechanical and HVAC sample data across all nine screens. Captures come directly from iOS Simulator and Android Emulator runs rather than hand-drawn templates.
+
+The web viewer pairs React, TypeScript, and Tailwind CSS with `@xyflow/react` and `elkjs` to lay out the screen graph automatically. Cloudflare Workers hosts the static viewer, and the viewer saves comment edits in a browser-local sandbox with no backend database.
+
+Open the [live screen map](https://demo-map.hanifcarroll.com/) to inspect every screen, or explore the [source code on GitHub](https://github.com/HanifCarroll/callout-flows).
+
+</CaseSection>

@@ -3,7 +3,7 @@ import { BOOK_CALL_URL, EMAIL_URL } from '../consts';
 import { testimonials } from '../data/testimonials';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getDictionary, getLocale } from '../i18n';
-import { closingActionsClass, closingButtonClass, closingClass, closingLinkClass, closingTitleClass, metaClass, pageTitleClass, sectionHeadingClass, shellClass } from '../lib/ui';
+import { closingActionsClass, closingButtonClass, closingClass, closingLinkClass, closingTitleClass, metaClass, pageTitleClass, sectionHeadingClass, shellClass, underlineClass } from '../lib/ui';
 
 const locale = getLocale(Astro.currentLocale);
 const { action } = getDictionary(locale);
@@ -20,6 +20,11 @@ const copy = {
 			'Fixing or extending a site that’s already live',
 			'Adding a feature or integration to a client’s project',
 		],
+		reviewDemo: {
+			before: 'For mobile projects, you and your clients can use ',
+			linkText: 'an interactive screen map',
+			after: ' in any browser to review real iOS and Android screens, animations, and app icons and leave pinned comments, without installing TestFlight or APKs.',
+		},
 		hours: 'I’m based in Buenos Aires and work U.S. Eastern hours, so I’m online when you and your clients are.',
 		closing: 'Have a build you need help with?',
 	},
@@ -33,6 +38,11 @@ const copy = {
 			'Arreglar o ampliar un sitio que ya está publicado',
 			'Agregar una función o integración al proyecto de un cliente',
 		],
+		reviewDemo: {
+			before: 'Para proyectos móviles, vos y tus clientes pueden usar ',
+			linkText: 'un mapa interactivo de pantallas',
+			after: ' desde cualquier navegador para revisar pantallas reales de iOS y Android, animaciones e íconos de la aplicación y dejar comentarios fijados, sin instalar TestFlight ni archivos APK.',
+		},
 		hours: 'Estoy en Buenos Aires y trabajo en el horario de la costa este de Estados Unidos. Así estoy disponible a la misma hora que vos y tus clientes.',
 		closing: '¿Necesitás ayuda con el desarrollo de un proyecto?',
 	},
@@ -67,7 +77,10 @@ const jsonLd = {
 			<ul class='mt-6 mb-0 list-disc space-y-2 pl-5'>
 				{copy.items.map((item) => <li>{item}</li>)}
 			</ul>
-			<p class='mt-8 mb-0'>{copy.hours}</p>
+			<p class='mt-8 mb-0'>
+				{copy.reviewDemo.before}<a class={`text-ink ${underlineClass}`} href='https://demo-map.hanifcarroll.com/' target='_blank' rel='noopener noreferrer'>{copy.reviewDemo.linkText}</a>{copy.reviewDemo.after}
+			</p>
+			<p class='mt-6 mb-0'>{copy.hours}</p>
 
 			<blockquote class='mx-0 mt-[clamp(3.5rem,7vw,5rem)] mb-0 max-w-[44rem] border-l-[3px] border-accent pl-5'>
 				<p class='m-0 font-display text-[clamp(1.15rem,1.6vw,1.35rem)] font-semibold leading-[1.5] text-ink'>“{quote}”</p>

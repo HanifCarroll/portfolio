@@ -21,6 +21,7 @@ export const PROJECT_ARCHIVE_GROUPS = [
       "casamo",
       "ba-eventos",
       "neden",
+      "callout-flows",
       "switchboard",
       "process-scribe",
       "tidal-spa-concierge",

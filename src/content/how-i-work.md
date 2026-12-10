@@ -27,6 +27,8 @@ Projects start at $500, so you always know the cost upfront instead of worrying 
 
 Instead of disappearing for weeks and returning with a finished surprise, I share working progress early so you can react to real screens and workflows while changes are easy.
 
+On mobile builds, I share [this interactive screen map](https://demo-map.hanifcarroll.com) so you can inspect real iOS and Android screens, watch short animations, compare app icons, and leave pinned comments from your phone without installing beta builds.
+
 Before anything goes live, I test every page, form, and automation the way your customers and team actually use it—on phones, in desktop browsers, and with realistic examples rather than empty placeholders. When something breaks, I fix what caused it instead of stacking temporary patches on top.
 
 ## You own everything at handoff
