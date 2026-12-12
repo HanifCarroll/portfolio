@@ -1,7 +1,7 @@
 ---
 title: "Have AI pretend to be your pickiest customer before you launch"
 seoTitle: "Use AI as Your Pickiest Customer to Review Your Website"
-description: "How to run a 10-minute website, pricing, or signup review using ChatGPT or Claude—with a copy-paste prompt based on a real test that caught 11 usability issues."
+description: "How to run a 10-minute website, pricing, or signup review with ChatGPT or Claude using a prompt based on a test that caught 11 issues."
 pubDate: "2026-12-06T09:30:00-03:00"
 tags:
   - ai

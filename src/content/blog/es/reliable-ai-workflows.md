@@ -1,7 +1,7 @@
 ---
 title: "Cómo aprendés a armar flujos de trabajo confiables con IA a partir de las fallas"
-seoTitle: "Cómo aprendés a armar flujos de trabajo confiables con IA a partir de las fallas"
-description: "Entendés mejor cómo hacer confiable un flujo de trabajo con IA cuando revisás una ejecución fallida y detectás qué decisión, aprobación o condición de detención llegó demasiado tarde."
+seoTitle: "Cómo armar flujos de trabajo confiables con IA | Hanif Carroll"
+description: "Entendés cómo hacer confiable un flujo con IA cuando revisás una falla y ves qué decisión o límite de parada llegó demasiado tarde."
 pubDate: "2026-07-16"
 tags:
   - AI workflows

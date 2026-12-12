@@ -1,7 +1,7 @@
 ---
 title: "Cómo mapear un proceso de negocio: un ejemplo antes y después"
 seoTitle: "Cómo mapear un proceso de servicio antes y después de un cambio"
-description: "Un ejemplo completo de cómo mapear un proceso en una empresa de servicios: de pedidos repartidos entre varios canales y copias en planillas a un registro compartido por trabajo."
+description: "Un ejemplo completo de mapeo de procesos en una empresa de servicios: de pedidos dispersos y planillas manuales a un registro compartido."
 pubDate: "2026-07-27"
 tags:
   - business process mapping

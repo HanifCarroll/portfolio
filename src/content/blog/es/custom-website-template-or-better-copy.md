@@ -1,7 +1,7 @@
 ---
 title: "¿Necesitás un sitio a medida, una plantilla o solo mejores textos?"
 seoTitle: "Sitio web a medida, plantilla o mejores textos: cómo elegir"
-description: "Una guía honesta para dueños de negocios chicos y freelancers: cuándo alcanza una plantilla, cuándo tu sitio actual solo necesita textos claros y cuándo conviene desarrollar a medida."
+description: "Guía honesta para negocios chicos y freelancers: cuándo alcanza una plantilla, cuándo solo faltan textos claros y cuándo conviene a medida."
 pubDate: "2026-12-06T10:00:00-03:00"
 updatedDate: "2026-12-08"
 tags:

@@ -1,5 +1,6 @@
 ---
 title: "Especificaciones formales y verificación"
+seoDescription: "Usá especificaciones formales y verificadores de modelos (Quint, TLA+, Alloy) para detectar errores de orden y concurrencia antes de programar."
 section: tests
 summary: "Usá especificaciones formales y verificadores de modelos (Quint, TLA+, Alloy y chequeos de máquinas de estados) para verificar caminos modelados y detectar errores de orden como cobros duplicados."
 ---

@@ -1,5 +1,6 @@
 ---
 title: "Property-based testing"
+seoDescription: "Property-based testing in TypeScript with fast-check and Python Hypothesis: check invariants across hundreds of generated inputs instead of few examples."
 section: tests
 summary: "Property-based testing in TypeScript with fast-check (and Hypothesis in Python): verify invariants across hundreds of generated inputs instead of a few hand-picked examples."
 ---

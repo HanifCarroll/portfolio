@@ -3,7 +3,7 @@ title: "Programación de publicaciones en redes sociales"
 group: get-found
 summary: "Aplicaciones en las que escribís publicaciones con anticipación y definís en qué día y horario se publica cada una."
 seoTitle: "Cómo programar publicaciones en redes"
-description: "Qué hacen las herramientas para programar publicaciones en redes sociales, cuándo las necesita un negocio chico, qué opciones se usan y qué revisar antes de pagar."
+description: "Qué hacen las herramientas para programar redes sociales, cuándo las necesita un negocio chico, qué opciones usar y qué revisar antes de pagar."
 ---
 
 ## Qué es <!-- heading-id: what-it-is -->

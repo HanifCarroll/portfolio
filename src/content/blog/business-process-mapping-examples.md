@@ -1,6 +1,6 @@
 ---
 title: "Business process mapping examples: One service workflow before and after"
-seoTitle: "Business Process Mapping Example: A Service Workflow Before and After"
+seoTitle: "Business Process Mapping Example: Before and After"
 description: "See one complete business process mapping example for a service company, from scattered requests and spreadsheet handoffs to one shared job record."
 pubDate: "2026-07-27"
 tags:

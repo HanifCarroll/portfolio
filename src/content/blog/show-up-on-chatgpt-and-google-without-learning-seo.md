@@ -1,7 +1,7 @@
 ---
 title: "How to show up on ChatGPT and Google without learning SEO"
 seoTitle: "How to Show Up on ChatGPT and Google for Small Businesses"
-description: "A plain-English guide for small-business owners and freelancers: how Google and ChatGPT decide which businesses to show, a 5-minute self-test, and the basic fixes that matter."
+description: "A plain-English guide for small businesses and freelancers on how Google and ChatGPT pick businesses to show, with a 5-minute self-test."
 pubDate: "2026-12-06T12:00:00-03:00"
 tags:
   - seo

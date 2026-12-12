@@ -1,7 +1,7 @@
 ---
 title: "Por qué tu sitio web no aparece en Google: 6 correcciones comunes"
 seoTitle: "Por qué tu sitio web no aparece en Google: 6 soluciones"
-description: "Lista práctica en lenguaje simple con los 6 motivos más frecuentes por los que un sitio de negocio chico o freelancer no aparece en Google y cómo corregir cada uno."
+description: "Lista práctica con los 6 motivos más comunes por los que un sitio de negocio chico o freelancer no aparece en Google y cómo corregirlos."
 pubDate: "2026-12-06T11:30:00-03:00"
 updatedDate: "2026-12-08"
 tags:

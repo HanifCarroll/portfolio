@@ -1,7 +1,7 @@
 ---
 title: "5 small-business tasks AI helps with (and 5 that waste your time)"
 seoTitle: "5 Small-Business Tasks AI Helps With (and 5 to Skip)"
-description: "A practical, anti-hype guide for small-business owners and freelancers on where AI actually saves hours today—and where chasing AI automation creates more cleanup than value."
+description: "A practical guide for small-business owners and freelancers on where AI saves real hours today—and where AI automation creates extra cleanup."
 pubDate: "2026-12-06T09:00:00-03:00"
 tags:
   - ai

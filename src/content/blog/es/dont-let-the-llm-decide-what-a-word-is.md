@@ -1,8 +1,9 @@
 ---
 title: "No dejes que el modelo de lenguaje decida qué cuenta como una palabra"
+seoTitle: "No dejes que el LLM decida qué es una palabra | Hanif Carroll"
 subtitle: "Qué decidir en código y qué delegar al modelo"
 pubDate: "2026-05-21"
-description: "Al desarrollar una aplicación de lectura para estudiantes de español, aprendí qué decisiones delegar a un modelo de lenguaje y cuáles dejar en el código. La diferencia es más clara de lo que pensaba."
+description: "Al desarrollar una app de lectura en español, aprendí qué decisiones delegar a un modelo de lenguaje y cuáles conviene dejar en el código."
 hidden: true
 ctaVariant: systemsBuild
 ---

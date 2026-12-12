@@ -1,7 +1,7 @@
 ---
 title: "Should you rescue your AI-built app or rebuild it from scratch?"
 seoTitle: "Rescue or Rebuild Your AI-Built App? A Practical Guide"
-description: "A plain-English framework to decide between a fix sprint, a targeted refactor, or a full rebuild for your Lovable, Bolt, or Cursor app—with cost and timeline tradeoffs."
+description: "A plain-English framework to choose a fix sprint, targeted refactor, or full rebuild for a Lovable, Bolt, or Cursor app—with cost tradeoffs."
 pubDate: "2026-12-06"
 tags:
   - app rescue

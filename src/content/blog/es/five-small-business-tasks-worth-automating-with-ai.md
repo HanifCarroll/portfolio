@@ -1,7 +1,7 @@
 ---
 title: "5 tareas de un negocio chico donde la IA ayuda (y 5 que te hacen perder tiempo)"
 seoTitle: "5 tareas de negocio donde la IA ayuda y 5 para evitar"
-description: "Guía práctica y sin humo para dueños de negocios chicos y freelancers: dónde ahorra horas reales la IA hoy y dónde automatizar con IA genera más trabajo que beneficios."
+description: "Guía práctica para negocios chicos y freelancers: dónde ahorra horas reales la IA hoy y dónde automatizar genera más trabajo manual."
 pubDate: "2026-12-06T09:00:00-03:00"
 updatedDate: "2026-12-08"
 tags:

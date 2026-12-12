@@ -1,7 +1,7 @@
 ---
 title: "Built a website or tool with AI and got stuck? What to check first"
 seoTitle: "Stuck on an AI-Built Website or Tool? What to Check First"
-description: "A plain-English guide for small-business owners and freelancers who built a site, booking tool, or app with Lovable, Bolt, v0, or ChatGPT and hit the 90% wall."
+description: "A plain-English guide for small-business owners and freelancers who built a site or tool with Lovable, Bolt, or ChatGPT and got stuck."
 pubDate: "2026-12-06T08:30:00-03:00"
 tags:
   - ai

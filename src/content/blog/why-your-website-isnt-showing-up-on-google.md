@@ -1,7 +1,7 @@
 ---
 title: "Why your website isn't showing up on Google: 6 common fixes"
 seoTitle: "Why Your Website Isn't Showing Up on Google: 6 Fixes"
-description: "A plain-English diagnostic checklist covering the 6 most common reasons small-business and freelancer websites stay invisible on Google—and how to fix each one."
+description: "A plain-English checklist of the 6 common reasons small-business and freelancer websites stay invisible on Google—and how to fix each one."
 pubDate: "2026-12-06T11:30:00-03:00"
 tags:
   - seo

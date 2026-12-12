@@ -3,7 +3,7 @@ title: "Inicio de sesión con dos factores"
 group: stay-safe
 summary: "Una segunda verificación al iniciar sesión, como un código de una aplicación. Si alguien te roba la contraseña, no puede entrar solo con eso."
 seoTitle: "Inicio de sesión con dos factores"
-description: "Qué es el inicio de sesión con dos factores, en qué cuentas del negocio conviene activarlo primero, cómo configurarlo y cómo conservar el acceso si perdés el celular."
+description: "Qué es la verificación en dos pasos, en qué cuentas del negocio activarla primero, cómo configurarla y cómo no perder el acceso."
 ---
 
 ## Qué es <!-- heading-id: what-it-is -->

@@ -43,7 +43,7 @@ export const en = {
     indexTitle: "Build Atlas | Hanif Carroll",
     entryTitleSuffix: "Build Atlas",
     description:
-      "A vocabulary of the components a software project needs, from product to code to the agents that build it. Each entry says what a component is, when you need it, popular choices, and what to tell your agent.",
+      "Software components for AI-built projects: what each part does, when to add it, popular options, and what to tell your coding agent.",
     intro:
       "System design has shared words like database, queue and cache. Building with AI needs the same kind of words for everything else, so you can name what you need and tell an agent to build it. Each entry says what a component is, when you need it, the popular choices, and what to tell your agent.",
     problems: "What are you trying to do?",

@@ -1,7 +1,7 @@
 ---
 title: "¿Conviene rescatar tu app hecha con IA o rehacerla desde cero?"
 seoTitle: "¿Rescatar o rehacer tu app hecha con IA? Guía práctica"
-description: "Un marco claro para decidir entre un sprint de arreglos, una refactorización puntual o rehacer desde cero tu app hecha con Lovable, Bolt o Cursor, con costos y plazos."
+description: "Un marco claro para elegir entre un sprint de arreglos, una refactorización puntual o rehacer tu app de Lovable, Bolt o Cursor."
 pubDate: "2026-12-06"
 tags:
   - app rescue

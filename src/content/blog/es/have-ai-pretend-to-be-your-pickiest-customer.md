@@ -1,7 +1,7 @@
 ---
 title: "Hacé que la IA finja ser tu cliente más exigente antes de publicar"
 seoTitle: "Usá la IA como tu cliente más exigente para revisar tu sitio web"
-description: "Cómo revisar tu sitio web, precios o formulario en 10 minutos con ChatGPT o Claude, usando un prompt listo para copiar basado en una prueba real que encontró 11 fallas."
+description: "Cómo revisar tu sitio, precios o formulario en 10 minutos con ChatGPT o Claude, con un prompt basado en una prueba que detectó 11 fallas."
 pubDate: "2026-12-06T09:30:00-03:00"
 updatedDate: "2026-12-08"
 tags:

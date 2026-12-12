@@ -3,7 +3,7 @@ title: "Quién es dueño de tus cuentas y tu dominio"
 group: stay-safe
 summary: "Cómo asegurarte de que el negocio controle su dominio, su sitio web y sus otras cuentas en vez de un diseñador o un exempleado."
 seoTitle: "De quién son las cuentas y el dominio"
-description: "Por qué un negocio chico debería ser dueño de su dominio, su sitio web, su correo y sus cuentas en redes sociales, cómo verificar quién las controla y qué hacer si no es así."
+description: "Por qué tu negocio debería ser dueño de su dominio, sitio, correo y redes sociales, cómo verificar el control y qué hacer si no lo tenés."
 ---
 
 ## Qué es <!-- heading-id: what-it-is -->

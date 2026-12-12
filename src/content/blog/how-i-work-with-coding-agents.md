@@ -1,7 +1,7 @@
 ---
 title: "How I work with coding agents"
 seoTitle: "How I Work With Coding Agents Across 3,400 Sessions"
-description: "What a year of 3,400 coding-agent sessions taught me about understanding problems first, fixing root causes, testing in the real product, and reviewing AI-written code."
+description: "What 3,400 coding-agent sessions taught me about understanding problems first, fixing root causes, testing in the app, and reviewing AI code."
 pubDate: "2026-12-07T09:00:00-03:00"
 tags:
   - ai

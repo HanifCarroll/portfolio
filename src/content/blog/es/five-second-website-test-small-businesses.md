@@ -1,7 +1,7 @@
 ---
 title: "La prueba de los 5 segundos para sitios de negocios chicos y freelancers"
 seoTitle: "La prueba de los 5 segundos para tu sitio web"
-description: "Cómo saber si tu portada pierde consultas en los primeros cinco segundos, con ejemplos de antes y después, una fórmula simple para el titular y una autoevaluación de 7 puntos."
+description: "Cómo saber si tu portada pierde consultas en cinco segundos, con ejemplos de antes y después, una fórmula simple y una guía de 7 puntos."
 pubDate: "2026-12-06T10:30:00-03:00"
 updatedDate: "2026-12-08"
 tags:

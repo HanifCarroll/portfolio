@@ -1,7 +1,7 @@
 ---
 title: "¿Armaste un sitio o herramienta con IA y te trabaste? Qué revisar primero"
 seoTitle: "Te trabaste con un sitio o app hecha con IA: qué revisar primero"
-description: "Guía en lenguaje simple para dueños de negocios chicos y freelancers que armaron un sitio, formulario o herramienta con Lovable, Bolt, v0 o ChatGPT y chocaron contra el muro del 90%."
+description: "Guía simple para negocios chicos y freelancers que armaron un sitio o herramienta con Lovable, Bolt, v0 o ChatGPT y se trabaron al 90%."
 pubDate: "2026-12-06T08:30:00-03:00"
 updatedDate: "2026-12-08"
 tags:

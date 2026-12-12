@@ -57,7 +57,9 @@ const pages = new Map();
 for (const pathname of JSON.parse(readFileSync(pageInventory, "utf8"))) {
   const route = `/${pathname}`.replace(/^\/+/, "/").replace(/\/?$/, "/");
   // Astro's directory build emits top-level error pages as status-code.html.
-  const output = /^\/(404|500)\/$/.test(route) ? `${route.slice(1, -1)}.html` : `${route.slice(1)}index.html`;
+  const output = /^\/(404|500)\/$/.test(route)
+    ? `${route.slice(1, -1)}.html`
+    : `${route.slice(1)}index.html`;
   const file = join("dist", output);
   if (existsSync(join("public", output))) errors.push(`${route} is shadowed by public/${output}`);
   if (!existsSync(file)) {
@@ -94,17 +96,23 @@ function* videoObjects(node) {
 const buenosAiresDateTime = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?-03:00$/;
 let videosChecked = 0;
 function checkVideoUploadDates(doc, path) {
-  const scripts = elements(doc, (node) =>
-    node.tagName === "script" && attr(node, "type") === "application/ld+json",
+  const scripts = elements(
+    doc,
+    (node) => node.tagName === "script" && attr(node, "type") === "application/ld+json",
   );
   for (const script of scripts) {
     try {
       const data = JSON.parse(script.childNodes[0]?.value ?? "");
       for (const { uploadDate } of videoObjects(data)) {
         videosChecked++;
-        if (typeof uploadDate !== "string" || !buenosAiresDateTime.test(uploadDate) ||
-          Number.isNaN(Date.parse(uploadDate))) {
-          errors.push(`${path} VideoObject.uploadDate needs an ISO 8601 datetime with -03:00; got ${JSON.stringify(uploadDate)}`);
+        if (
+          typeof uploadDate !== "string" ||
+          !buenosAiresDateTime.test(uploadDate) ||
+          Number.isNaN(Date.parse(uploadDate))
+        ) {
+          errors.push(
+            `${path} VideoObject.uploadDate needs an ISO 8601 datetime with -03:00; got ${JSON.stringify(uploadDate)}`,
+          );
         }
       }
     } catch (error) {
@@ -126,7 +134,11 @@ for (const [route, file] of pages) {
     errors.push(`${route} has no Spanish page`);
     continue;
   }
-  const expected = { en: `${origin}${route}`, es: `${origin}${esRoute}`, "x-default": `${origin}${route}` };
+  const expected = {
+    en: `${origin}${route}`,
+    es: `${origin}${esRoute}`,
+    "x-default": `${origin}${route}`,
+  };
   const enDoc = parse(readFileSync(file, "utf8"));
   const esDoc = parse(readFileSync(esFile, "utf8"));
   for (const [doc, path, lang] of [
@@ -178,6 +190,23 @@ for (const [route, file] of pages) {
   ) {
     errors.push(`${esRoute} needs its own title and description`);
   }
+  if (!/^\/(404|es\/404)\/$/.test(route)) {
+    for (const [doc, pagePath] of [
+      [enDoc, route],
+      [esDoc, esRoute],
+    ]) {
+      const pageTitle = title(doc);
+      const pageDescription = meta(doc, "name", "description") ?? "";
+      if (pageTitle.length > 65) {
+        errors.push(`${pagePath} title is ${pageTitle.length} chars (max 65): ${pageTitle}`);
+      }
+      if (pageDescription.length > 155) {
+        errors.push(
+          `${pagePath} description is ${pageDescription.length} chars (max 155): ${pageDescription}`,
+        );
+      }
+    }
+  }
   const spanishIds = new Set(headingIds(esDoc));
   for (const id of headingIds(enDoc)) {
     if (!spanishIds.has(id)) errors.push(`${esRoute} is missing heading id #${id}`);
@@ -188,12 +217,25 @@ for (const locale of ["en", "es"]) {
   try {
     const notes = getPublicNotes(locale);
     const doc = parse(readFileSync(pages.get(route), "utf8"));
-    const text = (node) => node.nodeName === "#text" ? node.value : (node.childNodes ?? []).map(text).join("");
+    const text = (node) =>
+      node.nodeName === "#text" ? node.value : (node.childNodes ?? []).map(text).join("");
     const [menu] = elements(doc, (node) => attr(node, "class") === "hc-notes-mobile-toc");
-    const sectionTitles = menu ? elements(menu, (node) => node.tagName === "summary").map((node) => text(node).trim()) : [];
-    const entries = menu ? elements(menu, (node) => node.tagName === "a").map((node) => [attr(node, "href"), text(node).trim()]) : [];
-    if (JSON.stringify(sectionTitles) !== JSON.stringify(notes.map(({ title }) => title)) ||
-        JSON.stringify(entries) !== JSON.stringify(notes.flatMap(({ entries }) => entries.map(({ id, title }) => [`#${id}`, title])))) {
+    const sectionTitles = menu
+      ? elements(menu, (node) => node.tagName === "summary").map((node) => text(node).trim())
+      : [];
+    const entries = menu
+      ? elements(menu, (node) => node.tagName === "a").map((node) => [
+          attr(node, "href"),
+          text(node).trim(),
+        ])
+      : [];
+    if (
+      JSON.stringify(sectionTitles) !== JSON.stringify(notes.map(({ title }) => title)) ||
+      JSON.stringify(entries) !==
+        JSON.stringify(
+          notes.flatMap(({ entries }) => entries.map(({ id, title }) => [`#${id}`, title])),
+        )
+    ) {
       errors.push(`${route} has incorrect mobile contents titles or links`);
     }
   } catch (error) {
@@ -202,13 +244,19 @@ for (const locale of ["en", "es"]) {
 }
 // The same catalog drives Atlas links in the index, both menus, and article pagination.
 const atlasEntryPath = /^\/(?:es\/)?atlas\/[^/]+\/$/;
-const atlasLinks = (node) => elements(node, (el) => el.tagName === "a" && atlasEntryPath.test(attr(el, "href")));
-const atlasProseLinks = (node) => elements(node, (el) => attr(el, "class")?.split(/\s+/).includes("atlas-prose"))
-  .flatMap((prose) => elements(prose, (el) => el.tagName === "a" && attr(el, "href")));
-const atlasText = (node) => node.nodeName === "#text" ? node.value : (node.childNodes ?? []).map(atlasText).join("");
+const atlasLinks = (node) =>
+  elements(node, (el) => el.tagName === "a" && atlasEntryPath.test(attr(el, "href")));
+const atlasProseLinks = (node) =>
+  elements(node, (el) => attr(el, "class")?.split(/\s+/).includes("atlas-prose")).flatMap((prose) =>
+    elements(prose, (el) => el.tagName === "a" && attr(el, "href")),
+  );
+const atlasText = (node) =>
+  node.nodeName === "#text" ? node.value : (node.childNodes ?? []).map(atlasText).join("");
 const hrefs = (links) => links.map((link) => attr(link, "href"));
 const sameList = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const atlasPaths = [...pages.keys()].filter((path) => path.startsWith("/atlas/") && atlasEntryPath.test(path));
+const atlasPaths = [...pages.keys()].filter(
+  (path) => path.startsWith("/atlas/") && atlasEntryPath.test(path),
+);
 const atlasDocument = (path) => parse(readFileSync(pages.get(path), "utf8"));
 
 for (const locale of ["en", "es"]) {
@@ -217,21 +265,37 @@ for (const locale of ["en", "es"]) {
   const index = atlasDocument(indexPath);
   const articles = atlasPaths.map((path) => localizedPath(path, locale));
   const localArticles = articles.filter((path) => locale === "en" || path.startsWith("/es/"));
-  const entries = atlasSections.flatMap(({ id }) => elements(index, (el) => el.tagName === "section" && attr(el, "id") === id).flatMap(atlasLinks));
+  const entries = atlasSections.flatMap(({ id }) =>
+    elements(index, (el) => el.tagName === "section" && attr(el, "id") === id).flatMap(atlasLinks),
+  );
   const order = hrefs(entries);
   const { atlas, nav } = dictionaries[locale];
-  if (!sameList([...order].sort(), [...articles].sort())) errors.push(`${indexPath} has incorrect catalog entries`);
-  const problemLinks = elements(index, (el) => attr(el, "aria-labelledby") === "problems-title").flatMap(atlasLinks);
-  if (!sameList(hrefs(problemLinks), atlasProblems.flatMap(({ entries }) => entries.map((id) => localizedPath(`/atlas/${id}/`, locale))))) {
+  if (!sameList([...order].sort(), [...articles].sort()))
+    errors.push(`${indexPath} has incorrect catalog entries`);
+  const problemLinks = elements(
+    index,
+    (el) => attr(el, "aria-labelledby") === "problems-title",
+  ).flatMap(atlasLinks);
+  if (
+    !sameList(
+      hrefs(problemLinks),
+      atlasProblems.flatMap(({ entries }) =>
+        entries.map((id) => localizedPath(`/atlas/${id}/`, locale)),
+      ),
+    )
+  ) {
     errors.push(`${indexPath} has incorrect problem links`);
   }
   function verifyLinks(links, page) {
     for (const link of links) {
       const path = attr(link, "href");
       const fallback = locale === "es" && path.startsWith("/atlas/");
-      if (!pages.has(path) || localizedPath(path, locale) !== path ||
-          attr(link, "hreflang") !== (fallback ? "en" : undefined) ||
-          atlasText(link).includes(nav.englishFallback) !== fallback) {
+      if (
+        !pages.has(path) ||
+        localizedPath(path, locale) !== path ||
+        attr(link, "hreflang") !== (fallback ? "en" : undefined) ||
+        atlasText(link).includes(nav.englishFallback) !== fallback
+      ) {
         errors.push(`${page} has an incorrect Atlas destination or fallback label: ${path}`);
       }
     }
@@ -246,8 +310,11 @@ for (const locale of ["en", "es"]) {
       const links = atlasLinks(menu);
       const current = links.filter((link) => attr(link, "aria-current") === "page");
       const [input] = elements(menu, (el) => el.tagName === "input");
-      if (!sameList(hrefs(links), order) || !sameList(hrefs(current), page === indexPath ? [] : [page]) ||
-          attr(input, "placeholder") !== atlas.searchPlaceholder) {
+      if (
+        !sameList(hrefs(links), order) ||
+        !sameList(hrefs(current), page === indexPath ? [] : [page]) ||
+        attr(input, "placeholder") !== atlas.searchPlaceholder
+      ) {
         errors.push(`${page} has incorrect Atlas navigation or search copy`);
       }
       verifyLinks(links, page);
@@ -258,25 +325,38 @@ for (const locale of ["en", "es"]) {
       errors.push(`${page} needs an Atlas article`);
       continue;
     }
-    const pagination = elements(article, (el) => el.tagName === "nav" && attr(el, "aria-label") === atlas.paginationLabel).flatMap(atlasLinks);
+    const pagination = elements(
+      article,
+      (el) => el.tagName === "nav" && attr(el, "aria-label") === atlas.paginationLabel,
+    ).flatMap(atlasLinks);
     const position = order.indexOf(page);
-    if (!sameList(hrefs(pagination), [order[position - 1], order[position + 1]].filter(Boolean)) ||
-        attr(article, "data-atlas-copy") !== atlas.copy || attr(article, "data-atlas-copied") !== atlas.copied) {
+    if (
+      !sameList(hrefs(pagination), [order[position - 1], order[position + 1]].filter(Boolean)) ||
+      attr(article, "data-atlas-copy") !== atlas.copy ||
+      attr(article, "data-atlas-copied") !== atlas.copied
+    ) {
       errors.push(`${page} has incorrect Atlas pagination or copy-button labels`);
     }
     verifyLinks(pagination, page);
     const proseLinks = atlasProseLinks(article);
     if (locale === "es" && pages.has(englishPath(page))) {
       const sourceLinks = hrefs(atlasProseLinks(atlasDocument(englishPath(page))));
-      const expected = sourceLinks.map((href) => href.replace(/^\/[^?#]*/, (path) =>
-        pages.has(englishPath(path)) ? localizedPath(path, locale) : path,
-      ));
-      if (!sameList(hrefs(proseLinks), expected)) errors.push(`${page} has Atlas prose links that differ from its English source`);
+      const expected = sourceLinks.map((href) =>
+        href.replace(/^\/[^?#]*/, (path) =>
+          pages.has(englishPath(path)) ? localizedPath(path, locale) : path,
+        ),
+      );
+      if (!sameList(hrefs(proseLinks), expected))
+        errors.push(`${page} has Atlas prose links that differ from its English source`);
     }
     for (const link of proseLinks.filter((el) => atlasEntryPath.test(attr(el, "href")))) {
       const path = attr(link, "href");
       const fallback = locale === "es" && path === englishPath(path);
-      if (!pages.has(path) || path !== localizedPath(path, locale) || atlasText(link).endsWith(nav.englishFallback) !== fallback) {
+      if (
+        !pages.has(path) ||
+        path !== localizedPath(path, locale) ||
+        atlasText(link).endsWith(nav.englishFallback) !== fallback
+      ) {
         errors.push(`${page} has an incorrect Atlas article link: ${path}`);
       }
     }

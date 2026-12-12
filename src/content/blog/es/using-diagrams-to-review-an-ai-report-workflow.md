@@ -1,7 +1,8 @@
 ---
 title: "Cómo ayudar a los agentes de IA a detectar trabajo innecesario con diagramas"
+seoTitle: "Usá diagramas para detectar trabajo extra de IA | Hanif Carroll"
 subtitle: "Le pedí a un agente que dibujara el flujo de generación de informes de Casamo. Después usé esos diagramas para decidir dónde buscar trabajo innecesario en el código."
-description: "Le pedí a un agente que dibujara el flujo de generación de informes de Casamo. Después usé esos diagramas para decidir dónde buscar trabajo innecesario en el código."
+description: "Le pedí a un agente que dibujara el flujo de informes de Casamo y usé esos diagramas para detectar trabajo innecesario en el código."
 pubDate: "2026-10-11"
 tags: ["AI workflows", "Architecture", "Casamo"]
 ctaVariant: systemsBuild

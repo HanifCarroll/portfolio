@@ -31,6 +31,8 @@ const atlas = defineCollection({
     title: z.string(),
     section: z.enum(["code", "ai", "tests", "guardrails", "production", "agent"]),
     summary: z.string(),
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
   }),
 });
 

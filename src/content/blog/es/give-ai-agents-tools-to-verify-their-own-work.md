@@ -1,5 +1,6 @@
 ---
 title: "En vez de revisar el código de IA, dale herramientas para comprobarlo"
+seoTitle: "Dale a tus agentes herramientas para comprobar | Hanif Carroll"
 pubDate: "2026-01-22"
 description: "Pasar de revisar el código que genera la IA a darles a los agentes formas de comprobar los resultados y detectar sus propios errores."
 ctaVariant: systemsBuild

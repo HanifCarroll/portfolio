@@ -1,7 +1,7 @@
 ---
 title: "Automatización del navegador con agentes de IA: ChatGPT Chrome, Playwriter y agent-browser"
-seoTitle: "Automatización de navegadores con IA (2026): ChatGPT Chrome, Playwriter y agent-browser"
-description: "Prueba práctica de 2026 en una búsqueda real de Wikipedia entre ChatGPT Chrome Extension, Playwriter y agent-browser de Vercel, con tiempos y recomendaciones para sesiones abiertas o scripts."
+seoTitle: "Automatización web con IA (2026): comparativa | Hanif Carroll"
+description: "Prueba práctica de 2026 en Wikipedia entre ChatGPT Chrome, Playwriter y Vercel agent-browser, con tiempos y recomendaciones según tu caso."
 pubDate: 2026-01-16
 updatedDate: 2026-07-27
 tags: ["ai", "browser-automation", "tools", "comparison", "playwright"]

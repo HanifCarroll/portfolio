@@ -1,5 +1,6 @@
 ---
 title: "¿Qué es la gestión de procesos de negocio? Un ejemplo de alta de clientes de SaaS"
+seoTitle: "Gestión de procesos de negocio: ejemplo en SaaS | Hanif Carroll"
 description: "Seguí un ejemplo de alta de clientes de SaaS por las seis etapas del ciclo de BPM, desde identificar demoras hasta probar un proceso mejor."
 pubDate: "2026-10-08"
 tags: ["business process management", "SaaS", "operations"]

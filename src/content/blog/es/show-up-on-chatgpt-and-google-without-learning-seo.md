@@ -1,7 +1,7 @@
 ---
 title: "Cómo aparecer en ChatGPT y Google sin estudiar SEO"
 seoTitle: "Cómo aparecer en ChatGPT y Google para negocios chicos"
-description: "Guía en lenguaje simple para dueños de negocios chicos y freelancers: cómo deciden Google y ChatGPT qué negocios mostrar, una prueba de 5 minutos y las mejoras básicas que importan."
+description: "Guía simple para negocios chicos y freelancers: cómo eligen Google y ChatGPT qué negocios mostrar, una prueba de 5 minutos y mejoras básicas."
 pubDate: "2026-12-06T12:00:00-03:00"
 updatedDate: "2026-12-08"
 tags:

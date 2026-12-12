@@ -1,7 +1,7 @@
 ---
 title: "Cómo trabajo con agentes de programación"
 seoTitle: "Cómo trabajo con agentes de programación en 3.400 sesiones"
-description: "Lo que aprendí en un año de 3.400 sesiones con agentes de programación sobre entender el problema primero, corregir causas de raíz, probar en el producto real y revisar código escrito con IA."
+description: "Lo que aprendí en 3.400 sesiones con agentes de programación: entender el problema, corregir causas reales, probar en la app y revisar código."
 pubDate: "2026-12-07T09:00:00-03:00"
 tags:
   - ia

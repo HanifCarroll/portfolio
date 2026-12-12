@@ -17,7 +17,7 @@ const { Content } = await render(entry);
 const section = getAtlasSections(locale).find(({ id }) => id === entry.data.section)!;
 ---
 
-<AtlasLayout title={`${entry.data.title} | ${copy.entryTitleSuffix}`} description={entry.data.summary}>
+<AtlasLayout title={`${entry.data.seoTitle ?? entry.data.title} | ${copy.entryTitleSuffix}`} description={entry.data.seoDescription ?? entry.data.summary}>
 	<article class='max-w-[44rem]' data-atlas-copy={copy.copy} data-atlas-copied={copy.copied}>
 		<p class:list={[metaClass, 'mb-4']}>{section.title}</p>
 		<header class='mb-12'>

@@ -1,6 +1,6 @@
 ---
 title: "Choosing a Backend in 2026: Convex, InsForge, or Supabase?"
-description: "A practical comparison of three backend platforms for indie devs and startup CTOs. When to use each, code examples, and my honest take after building with Supabase."
+description: "A practical comparison of three backend platforms for indie developers and startup CTOs—when to use each, code examples, and lessons from Supabase."
 pubDate: 2026-01-15
 hidden: true
 tags: ["backend", "supabase", "convex", "insforge", "comparison"]

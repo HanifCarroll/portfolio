@@ -1,5 +1,6 @@
 ---
 title: "Gestor de tareas para agentes"
+seoDescription: "Compará gestores de tareas para agentes (planes en archivos, GitHub Issues, Beads, Linear y Jira) para coordinar trabajo entre sesiones."
 section: agent
 summary: "Compará gestores de tareas para agentes de programación (planes en archivos, GitHub Issues, Beads y Linear o Jira) para coordinar trabajo entre sesiones sin choques."
 ---

@@ -1,5 +1,6 @@
 ---
 title: "Pruebas basadas en propiedades"
+seoDescription: "Pruebas basadas en propiedades con fast-check y Hypothesis: verificá invariantes con cientos de entradas generadas en vez de pocos ejemplos."
 section: tests
 summary: "Pruebas basadas en propiedades en TypeScript con fast-check (y Hypothesis en Python): verificá invariantes con cientos de entradas generadas en vez de unos pocos ejemplos elegidos a mano."
 ---

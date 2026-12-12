@@ -1,5 +1,6 @@
 ---
 title: "Feature flags"
+seoTitle: "Feature flags en apps"
 section: production
 summary: "Permiten activar y desactivar funciones sin hacer otro deploy y habilitarlas primero para unos pocos usuarios."
 ---

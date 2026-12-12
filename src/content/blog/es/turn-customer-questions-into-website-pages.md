@@ -1,7 +1,7 @@
 ---
 title: "Convertí 10 preguntas de clientes en páginas que Google y ChatGPT citan"
 seoTitle: "Convertí preguntas de clientes en páginas para Google y ChatGPT"
-description: "Una plantilla práctica para freelancers y negocios chicos: cómo convertir consultas reales de WhatsApp, correo y llamadas en páginas claras que atraen clientes."
+description: "Plantilla práctica para freelancers y negocios chicos: convertí dudas reales de WhatsApp, correo y llamadas en páginas claras para clientes."
 pubDate: "2026-12-06T11:00:00-03:00"
 updatedDate: "2026-12-08"
 tags:

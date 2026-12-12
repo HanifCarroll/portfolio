@@ -3,7 +3,7 @@ title: "Copias de seguridad"
 group: stay-safe
 summary: "Copias adicionales de tus archivos y registros. Se guardan en otro lugar para que puedas recuperarlos si los perdés."
 seoTitle: "Copias de seguridad para negocios chicos"
-description: "Qué es una copia de seguridad, por qué sincronizar no equivale a hacer una copia, qué dice la regla 3-2-1 y cómo respaldar los archivos y datos de tu negocio."
+description: "Qué es una copia de seguridad, por qué sincronizar no alcanza, cómo aplicar la regla 3-2-1 y cómo respaldar los datos de tu negocio."
 ---
 
 ## Qué es <!-- heading-id: what-it-is -->

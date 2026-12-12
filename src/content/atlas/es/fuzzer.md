@@ -1,5 +1,6 @@
 ---
 title: "Fuzzer"
+seoTitle: "Fuzzer y pruebas aleatorias"
 section: tests
 summary: "Prueba tu código con una gran cantidad de entradas generadas, muchas con formato inválido, para detectar caídas."
 ---

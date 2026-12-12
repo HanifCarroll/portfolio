@@ -1,7 +1,7 @@
 ---
 title: "Turn 10 customer questions into website pages Google and ChatGPT quote"
 seoTitle: "Turn Customer Questions Into Pages Google and ChatGPT Quote"
-description: "A simple fill-in-the-blank worksheet for freelancers and small businesses to turn real inbox, WhatsApp, and phone questions into plain-English pages that attract clients."
+description: "A fill-in-the-blank worksheet for freelancers and small businesses to turn real inbox, WhatsApp, and phone questions into client-winning pages."
 pubDate: "2026-12-06T11:00:00-03:00"
 tags:
   - seo

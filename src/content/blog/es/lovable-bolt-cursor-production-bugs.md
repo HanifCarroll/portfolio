@@ -1,7 +1,7 @@
 ---
 title: "¿Tu app hecha con Lovable, Bolt o Cursor se trabó antes de lanzar? 7 bugs de producción para revisar primero"
 seoTitle: "Bugs en apps de Lovable, Bolt y Cursor: 7 revisiones clave"
-description: "Siete fallas de producción que frenan apps creadas con Lovable, Bolt o Cursor antes de lanzar: permisos, webhooks de Stripe, lógica duplicada, migraciones y falta de pruebas."
+description: "Siete fallas de producción en apps de Lovable, Bolt o Cursor: permisos, webhooks de Stripe, lógica duplicada, migraciones y falta de pruebas."
 pubDate: "2026-12-06"
 tags:
   - app rescue

@@ -1,7 +1,7 @@
 ---
 title: "Lovable, Bolt, or Cursor app stuck before launch? 7 production bugs to check first"
 seoTitle: "Lovable, Bolt & Cursor Production Bugs: 7 Fixes Before Launch"
-description: "Seven production bugs that stall Lovable, Bolt, and Cursor apps before launch—auth leaks, Stripe webhooks, duplicate logic, migration drift, and missing checks—plus why prompting loops fail."
+description: "Seven production bugs that stall Lovable, Bolt, and Cursor apps—auth leaks, webhooks, duplicate logic, and missing checks—plus why prompts loop."
 pubDate: "2026-12-06"
 tags:
   - app rescue

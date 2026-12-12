@@ -42,9 +42,9 @@ export const es = {
   },
   atlas: {
     indexTitle: "Build Atlas | Componentes de software | Hanif Carroll",
-    entryTitleSuffix: "Build Atlas en español",
+    entryTitleSuffix: "Build Atlas",
     description:
-      "Un vocabulario de los componentes que necesita un proyecto de software, desde el producto y el código hasta los agentes que lo desarrollan. Qué es cada componente, cuándo lo necesitás, cuáles son las opciones populares y qué pedirle a tu agente.",
+      "Componentes de software para proyectos desarrollados con IA: qué es cada pieza, cuándo sumarla, opciones populares y qué pedirle a tu agente.",
     intro:
       "En el diseño de sistemas usamos palabras en común, como base de datos, cola y caché. Para desarrollar con IA necesitamos un vocabulario así para todo lo demás, para que puedas nombrar lo que necesitás y pedirle a un agente que lo desarrolle. En cada entrada te cuento qué es el componente, cuándo lo necesitás, cuáles son las opciones populares y qué pedirle a tu agente.",
     problems: "¿Qué querés hacer?",

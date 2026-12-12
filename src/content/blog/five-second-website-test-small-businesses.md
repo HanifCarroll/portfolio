@@ -1,7 +1,7 @@
 ---
 title: "The 5-second website test for small businesses and freelancers"
 seoTitle: "The 5-Second Website Test for Small Businesses and Freelancers"
-description: "How to tell if your homepage loses inquiries in the first five seconds—with before-and-after headline rewrites, a fill-in-the-blank formula, and a 7-point self-audit."
+description: "How to tell if your homepage loses inquiries in five seconds, with before-and-after headline rewrites, a simple formula, and a 7-point audit."
 pubDate: "2026-12-06T10:30:00-03:00"
 tags:
   - websites

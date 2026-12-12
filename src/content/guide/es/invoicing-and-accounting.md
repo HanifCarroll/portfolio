@@ -3,7 +3,7 @@ title: "Facturación y contabilidad"
 group: get-paid
 summary: "Aplicaciones que emiten facturas, registran tus ingresos y gastos, y generan los informes que necesita tu contador."
 seoTitle: "Facturación y contabilidad para negocios"
-description: "Qué hacen las aplicaciones de facturación y contabilidad, cuándo las necesita un negocio chico, qué opciones se usan y qué preguntarle primero a tu contador."
+description: "Qué hacen las apps de facturación y contabilidad, cuándo las necesita un negocio chico, qué opciones existen y qué preguntarle a tu contador."
 ---
 
 ## Qué es <!-- heading-id: what-it-is -->

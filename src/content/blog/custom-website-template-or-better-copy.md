@@ -1,7 +1,7 @@
 ---
 title: "Do you need a custom website, a template, or just better copy?"
 seoTitle: "Custom Website vs. Template vs. Better Copy for Small Businesses"
-description: "An honest decision guide for small-business owners and freelancers: when a template is enough, when your current site only needs clearer copy, and when custom work actually pays off."
+description: "A decision guide for small businesses and freelancers: when a template works, when clearer copy helps most, and when custom work pays off."
 pubDate: "2026-12-06T10:00:00-03:00"
 tags:
   - websites

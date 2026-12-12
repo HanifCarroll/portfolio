@@ -3,7 +3,7 @@ title: "Cobros y punto de venta"
 group: get-paid
 summary: "Lectores de tarjetas, enlaces de pago y aplicaciones para cobrarles a tus clientes y registrar cada venta."
 seoTitle: "Cobros con tarjeta y punto de venta"
-description: "Qué hacen los proveedores de pagos y las aplicaciones de punto de venta, cuándo los necesita un negocio chico, qué opciones se usan y qué comisiones revisar."
+description: "Qué hacen los proveedores de pagos y puntos de venta, cuándo los necesita un negocio chico, qué opciones existen y qué comisiones revisar."
 ---
 
 ## Qué es <!-- heading-id: what-it-is -->

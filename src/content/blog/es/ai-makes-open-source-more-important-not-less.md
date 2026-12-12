@@ -2,7 +2,7 @@
 title: "Con la IA, el código abierto es más importante"
 seoTitle: "Con la IA, el código abierto es más importante"
 pubDate: "2026-06-30"
-description: "La IA facilita el desarrollo de software a medida, pero los componentes confiables de código abierto valen más a medida que los equipos arman sistemas más ambiciosos."
+description: "La IA facilita armar software a medida, pero los componentes de código abierto confiables valen más cuando los equipos crean sistemas complejos."
 hidden: true
 ctaVariant: systemsBuild
 tags:
