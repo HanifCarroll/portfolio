@@ -52,7 +52,6 @@ Set these in your hosting environment (and optionally local `.env`). The site us
 
 - `PUBLIC_POSTHOG_KEY` – PostHog project token used by the browser SDK and server-side conversion functions
 - `CAL_WEBHOOK_SECRET` – Optional HMAC-SHA256 signing secret for `POST /api/cal-webhook` (`BOOKING_CREATED` → `cal_booking_created`)
-- `PUBLIC_CLARITY_PROJECT_ID` – Optional Microsoft Clarity project ID (unset in production)
 - `PUBLIC_GSC_VERIFICATION` – Google Search Console verification token for `<meta name="google-site-verification" />`
 
 Client CTA events include `book_call_clicked`, `resume_downloaded`, `contact_page_clicked`, and `mailto_clicked` with `event_location`. Server-side conversions emit `contact_form_submitted` from `/api/contact` and `cal_booking_created` from `/api/cal-webhook`.
