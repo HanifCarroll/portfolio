@@ -3,8 +3,10 @@ import { Image } from 'astro:assets';
 import Portrait from '../../assets/img/hanif-hero-portrait.jpg';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomeProjects from '../../components/home/HomeProjects.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
 import { BOOK_CALL_URL, EMAIL_URL } from '../../consts';
 import { testimonials } from '../../data/testimonials';
+import { getBlogCatalog } from '../../lib/blog';
 import {
 	buttonClass,
 	deckClass,
@@ -14,6 +16,7 @@ import {
 	sectionHeadingClass,
 	shellClass,
 	textLinkClass,
+	titleHoverClass,
 	underlineClass,
 } from '../../lib/ui';
 
@@ -80,6 +83,15 @@ const work = [
 
 const markis = testimonials.find(({ name }) => name === 'Markis Zarate')!;
 const sarah = testimonials.find(({ name }) => name === 'Sarah Hibner')!;
+
+const agencySlugs = [
+	'white-label-web-development-partner-checklist',
+	'mobile-app-client-review-without-testflight',
+];
+const allPosts = await getBlogCatalog('en');
+const posts = agencySlugs
+	.map((slug) => allPosts.find((post) => post.slug === slug))
+	.filter((post): post is (typeof allPosts)[number] => Boolean(post));
 
 const faqs = [
 	{
@@ -249,7 +261,30 @@ const jsonLd = [
 		</div>
 	</section>
 
-	<section class='bg-canvas pt-4 pb-16 lg:pb-24' aria-labelledby='agencies-faq-title'>
+	<section class='bg-surface-tint py-16 lg:py-24' aria-labelledby='agencies-guides-title'>
+		<div class={shellClass}>
+			<h2 id='agencies-guides-title' class={sectionHeadingClass}>Guides for agency teams</h2>
+			<p class:list={[deckClass, 'mt-4']}>
+				Practical notes on evaluating engineering partners and running cleaner mobile client reviews.
+			</p>
+			<ol class='m-0 mt-10 grid list-none gap-6 p-0'>
+				{posts.map((post) => (
+					<li>
+						<a class='group grid items-baseline gap-x-8 gap-y-1.5 text-inherit no-underline md:grid-cols-[minmax(0,1fr)_auto]' href={post.href}>
+							<h3 class:list={[itemTitleClass, titleHoverClass]}>{post.title}</h3>
+							<span class='text-sm text-ink-subtle tabular-nums'><FormattedDate date={post.entry.data.pubDate} /></span>
+							<p class='m-0 max-w-[44rem] text-base leading-[1.6] text-ink-muted'>{post.description}</p>
+						</a>
+					</li>
+				))}
+			</ol>
+			<p class='mt-8 mb-0 text-base'>
+				<a class:list={['font-medium text-ink', underlineClass]} href='/blog/?audience=agencies'>More agency posts</a>
+			</p>
+		</div>
+	</section>
+
+	<section class='bg-canvas py-16 lg:py-24' aria-labelledby='agencies-faq-title'>
 		<div class={shellClass}>
 			<div class='max-w-[46rem]'>
 				<h2 id='agencies-faq-title' class={sectionHeadingClass}>Common questions</h2>
