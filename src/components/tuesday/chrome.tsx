@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
-import { getDictionary, localizedPath, type Locale } from "../../i18n";
-import { getTuesdayCopy, ONE_TUESDAY_PATH } from "../../lib/tuesday-sim/copy";
+import type { Locale } from "../../i18n";
+import { getTuesdayCopy } from "../../lib/tuesday-sim/copy";
 import { formatClock, type DayMetrics } from "../../lib/tuesday-sim/engine";
-import { buttonClass, headerLinkClass } from "../../lib/ui";
+import { buttonClass } from "../../lib/ui";
 
 /** Fixed chrome for the experience: where you are, and the exit to prose. */
 export function Hud({ act, onRead, locale }: { act: string; onRead: () => void; locale: Locale }) {
   const copy = getTuesdayCopy(locale);
-  const otherLocale = locale === "en" ? "es" : "en";
   return (
     <div className="t-hud">
       <span className="t-hud__brand">{copy.title}</span>
@@ -15,9 +14,6 @@ export function Hud({ act, onRead, locale }: { act: string; onRead: () => void; 
         {act}
       </span>
       <span className="t-hud__actions">
-        <a className={headerLinkClass} href={localizedPath(ONE_TUESDAY_PATH, otherLocale)} lang={otherLocale} hrefLang={otherLocale}>
-          {getDictionary(otherLocale).locale.label}
-        </a>
         <button type="button" className="t-hud__read" onClick={onRead}>
           {copy.chrome.read}
         </button>

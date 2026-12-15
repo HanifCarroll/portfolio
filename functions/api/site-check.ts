@@ -1,4 +1,4 @@
-import { getLocale, type Locale } from "../../src/i18n";
+import { getLocale } from "../../src/i18n";
 import { captureServerEvent, type ServerAnalyticsEnv } from "../../src/lib/analytics/server";
 import {
   analyzeSite,
@@ -19,7 +19,9 @@ const json = (body: unknown, status: number) =>
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
   });
 
-function errorMessage(code: string, locale: Locale, status?: number): string {
+type SiteCheckLocale = "en" | "es";
+
+function errorMessage(code: string, locale: SiteCheckLocale, status?: number): string {
   const isEs = locale === "es";
   switch (code) {
     case "empty":
