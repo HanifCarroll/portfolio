@@ -7,25 +7,19 @@ import { BOOK_CALL_URL } from '../consts';
 import FormattedDate from '../components/FormattedDate.astro';
 import HomeProjects from '../components/home/HomeProjects.astro';
 import HomeSection from '../components/home/HomeSection.astro';
-import { fridaTestimonial, jiecTestimonial, puntoDePartidaTestimonial } from '../data/testimonials';
-import { getDictionary, getLocale, localizedPath } from '../i18n';
+import { fridaTestimonial, testimonials } from '../data/testimonials';
+import { getDictionary } from '../i18n';
 import '../styles/home.css';
 
-const locale = getLocale(Astro.currentLocale);
-const { action, nav, price, locale: localeCopy } = getDictionary(locale);
-const homePath = localizedPath('/', locale);
-const copy = (en: string, es: string) => locale === 'es' ? es : en;
-const title = copy('Websites, tools, and automations | Hanif Carroll', 'Sitios web, herramientas y automatizaciones | Hanif Carroll');
-const description = copy(
-	'Websites, custom tools, and automations for small businesses. Based in Buenos Aires, working U.S. Eastern hours. Free look at one problem.',
-	'Sitios web, herramientas y automatizaciones para negocios chicos. Desde Buenos Aires, en horario del este de EE. UU. Reviso un problema gratis.'
-);
-const socialTitle = copy('Hanif Carroll | Websites, tools, and automations for small businesses', title);
-const socialDescription = copy(
-	'I help small businesses work better with technology: websites that bring in customers, plus tools and automations so you do less by hand.',
-	'Ayudo a negocios chicos a trabajar mejor con tecnología: sitios web para conseguir clientes, además de herramientas y automatizaciones para hacer menos a mano.'
-);
+const { action, nav } = getDictionary();
+const title = 'Websites, Custom Tools & App Engineering | Hanif Carroll';
+const description =
+	'Freelance software engineer for small businesses, agencies, and startups. Websites, internal tools, and web or mobile apps in U.S. Eastern hours.';
+const socialTitle = 'Hanif Carroll | Websites, Custom Tools & App Engineering';
+const socialDescription =
+	'Software engineering for small businesses, agencies, and startups: websites, internal tools, automations, and web or mobile apps.';
 const jobTitle = nav.job;
+
 const homepageJsonLd = [
 	{
 		'@context': 'https://schema.org',
@@ -38,116 +32,132 @@ const homepageJsonLd = [
 			'https://github.com/hanifcarroll',
 			'https://linkedin.com/in/hanifcarroll',
 			'https://x.com/hanifcarroll',
-			'https://www.threads.com/@hanifcarroll'
+			'https://www.threads.com/@hanifcarroll',
 		],
 		knowsAbout: [
-			copy('Client discovery', 'Entrevistas con clientes'),
-			copy('Workflow analysis', 'Análisis de procesos'),
-			copy('Workflow automation', 'Automatización de procesos'),
-			copy('Small business software', 'Software para negocios chicos'),
-			copy('Business process mapping', 'Mapeo de procesos de negocio'),
-			copy('Prototyping', 'Desarrollo de prototipos'),
-			copy('Website development', 'Desarrollo de sitios web'),
-			copy('Web app development', 'Desarrollo de aplicaciones web'),
-			copy('Custom software', 'Software a medida'),
-			copy('AI features', 'Funciones con IA'),
-			copy('Internal tools', 'Herramientas internas'),
-			copy('Integrations', 'Integraciones'),
+			'Small business software',
+			'Website development',
+			'Workflow automation',
+			'Business process mapping',
+			'Internal tools',
+			'White-label web development',
+			'Web app development',
+			'Mobile app development',
+			'App rescue',
+			'AI workflows',
 			'TypeScript',
 			'React',
+			'Next.js',
+			'Expo',
 			'Node.js',
-			'Python'
-		]
+			'Python',
+		],
 	},
 	{
 		'@context': 'https://schema.org',
 		'@type': 'WebSite',
 		name: 'Hanif Carroll',
-		url: new URL(homePath, Astro.site).href,
-		...(locale === 'es' ? { inLanguage: 'es' } : {}),
-		description
-	}
+		url: 'https://www.hanifcarroll.com/',
+		description,
+	},
 ];
 
-const featuredPosts = ['bpm-lifecycle-saas-onboarding', 'spreadsheet-vs-database-internal-tool', 'business-process-mapping-examples'];
-const blogPosts = (await getBlogCatalog(locale)).filter(({ slug }) => featuredPosts.includes(slug));
-
-const help = [
+const audiences = [
 	{
-		title: copy('Websites', 'Sitios web'),
-		body: copy('A new site, or changes to the one you have, so more visitors call, book, or buy.', 'Un sitio nuevo o mejoras al que ya tenés para que más personas te llamen, hagan una reserva o compren.')
+		label: 'Small businesses',
+		title: 'Websites, tools, and operations',
+		body: 'Websites that bring in inquiries, simple systems replacing spreadsheets and WhatsApp, and automations so your team stops copying data by hand.',
+		href: '/for/small-businesses/',
+		cta: 'Explore small-business help',
 	},
 	{
-		title: copy('Tools', 'Herramientas'),
-		body: copy('Simple systems for orders, bookings, quotes, or inventory, instead of paper, spreadsheets, and WhatsApp threads.', 'Sistemas simples para registrar pedidos, reservas, presupuestos o stock sin usar papel, planillas ni chats de WhatsApp.')
+		label: 'Agencies',
+		title: 'White-label web and mobile builds',
+		body: 'Marketing sites, React and Next.js web apps, and iOS or Android mobile builds delivered under your agency’s name during U.S. Eastern hours.',
+		href: '/for/agencies/',
+		cta: 'Explore agency builds',
 	},
 	{
-		title: copy('Automations', 'Automatizaciones'),
-		body: copy('Your apps and spreadsheets update each other on their own, often with tools you already pay for, so your team stops copying by hand.', 'Tus aplicaciones y planillas se actualizan entre sí para que tu equipo no tenga que copiar datos a mano. Muchas veces alcanza con las herramientas que ya pagás.')
-	}
+		label: 'Startups',
+		title: 'Product engineering and app rescue',
+		body: 'Ongoing feature work and scaling for existing web and mobile apps, new product launches, and fixed-price rescue for stalled or AI-built codebases.',
+		href: '/for/startups/',
+		cta: 'Explore startup engineering',
+	},
 ];
 
-const work = [
+const selectedWork = [
 	{
-		slug: 'desarmadero-la-torre', name: 'Desarmadero La Torre',
-		alt: copy('Desarmadero La Torre’s online parts catalog.', 'Catálogo de repuestos de Desarmadero La Torre.'),
-		body: copy('A parts catalog customers could search before calling. The owner came back to map sales and payments into a working prototype.', 'Un catálogo de repuestos que los clientes podían consultar antes de llamar. Después, el dueño volvió para que armáramos un prototipo funcional para registrar ventas y pagos.')
+		slug: 'desarmadero-la-torre',
+		name: 'Desarmadero La Torre',
+		alt: 'Desarmadero La Torre’s online parts catalog.',
+		body: 'A parts catalog customers could search before calling, followed by a working prototype for tracking sales and payments.',
 	},
 	{
-		slug: 'online-store-conversion-review', name: 'JIEC Labs',
-		alt: copy('The online-store review prepared for JIEC Labs.', 'Revisión de la tienda online de JIEC Labs.'),
-		body: copy("A shopper's review of a skincare store, then the fixes the owner picked, built and launched.", 'Revisé una tienda de productos para el cuidado de la piel como si fuera un cliente. Después implementé y publiqué las mejoras que eligió el dueño.')
+		slug: 'online-store-conversion-review',
+		name: 'JIEC Labs',
+		alt: 'The online-store review prepared for JIEC Labs.',
+		body: 'A shopper’s review of a skincare store, then the fixes the owner picked, built and launched on Shopify.',
 	},
 	{
-		slug: 'sales-funnel-solo-coach', name: copy('Solo coach', 'Coach independiente'),
-		alt: copy('The sales funnel planned for a solo coach.', 'Proceso de venta que diseñé para una coach independiente.'),
-		body: copy("A step-by-step plan that connected a coach's posts, emails, and offers. A week later her courses were on sale.", 'Le preparé a una coach un plan para que quienes veían sus publicaciones pudieran anotarse para recibir sus correos y conocer sus cursos y servicios. Una semana después, sus cursos ya se podían comprar.')
+		slug: 'genrupt',
+		name: 'Genrupt',
+		alt: 'Genrupt’s project grid for Amazon sellers.',
+		body: 'AI workflows, shared organization accounts, and Stripe billing for a startup’s first 200 paying customers.',
 	},
 	{
-		slug: 'casa-elaria', name: 'Casa Elaria',
-		alt: copy('The Casa Elaria beauty storefront.', 'Tienda de productos de belleza de Casa Elaria.'),
-		body: copy('A storefront that tested demand before the brand bought inventory.', 'Una tienda online para que los fundadores midieran el interés de los visitantes antes de comprar stock.')
+		slug: 'palabruno',
+		name: 'Palabruno',
+		alt: 'Palabruno’s Spanish reader on desktop and mobile.',
+		body: 'A Spanish-reading app taken from early prototype to iOS, Android, and web launch in under two months.',
 	},
 	{
-		slug: 'maximo-interiorismo', name: 'Maximo Interiorismo',
-		alt: copy('Interiors featured on Maximo Interiorismo’s portfolio site.', 'Ambientes que muestra el sitio de Maximo Interiorismo.'),
-		body: copy('A portfolio site for an interior designer.', 'Un sitio para mostrar el trabajo de un diseñador de interiores.')
-	}
+		slug: 'callout-flows',
+		name: 'Callout screen map',
+		alt: 'Callout interactive screen map for reviewing mobile app builds.',
+		body: 'An interactive browser map for reviewing real iOS and Android screens, motion, and pinned comments without TestFlight.',
+	},
+	{
+		slug: 'casamo',
+		name: 'Casamo',
+		alt: 'Casamo’s homepage on a desktop display.',
+		body: 'A shipped web product that checks Airbnb and Booking.com listings against what a traveler needs.',
+	},
+];
+
+const markis = testimonials.find(({ name }) => name === 'Markis Zarate')!;
+const michael = testimonials.find(({ name }) => name === 'Michael Shackelford')!;
+const feedback = [
+	{ name: fridaTestimonial.name, role: fridaTestimonial.role, quote: fridaTestimonial.quote },
+	{ name: markis.name, role: markis.role, quote: markis.quote },
+	{ name: michael.name, role: michael.role, quote: michael.quote },
 ];
 
 const process = [
-	{ title: copy('Tell me about it', 'Contame qué pasa'), body: copy('By email or on a call.', 'Por correo o en una llamada.') },
-	{ title: copy('I take a free look', 'Reviso el problema gratis'), body: copy('I look at how the work happens now, then tell you how I’d fix it and what it would cost.', 'Veo cómo trabajan hoy. Después te cuento cómo resolvería el problema y cuánto costaría.') },
-	{ title: copy('I build it', 'Desarrollo la solución'), body: copy('Then I set it up with your team and show you how it works.', 'Después la configuro con tu equipo y les muestro cómo funciona.') }
+	{
+		title: 'Start with the real goal',
+		body: 'Tell me what you’re building or fixing—whether it’s a messy workflow, an agency client build, or a product launch.',
+	},
+	{
+		title: 'Get a clear plan and price',
+		body: 'I look at the workflow or codebase first, suggest the simplest path, and quote a clear scope before work begins.',
+	},
+	{
+		title: 'Ship in short loops',
+		body: 'You see working screens early, test on real devices, and keep full ownership of every repo, domain, and account.',
+	},
 ];
 
-const apps = [
-	{
-		slug: 'palabruno', name: 'Palabruno',
-		alt: copy('Palabruno’s Spanish reader on desktop and mobile.', 'Lector de español de Palabruno en la computadora y el celular.'),
-		body: copy('A Spanish-reading app launched on iOS, Android, and web in under two months.', 'Una app para leer en español que publicamos en iOS, Android y la web en menos de dos meses.')
-	},
-	{
-		slug: 'genrupt', name: 'Genrupt',
-		alt: copy('Genrupt’s project grid for Amazon sellers.', 'Vista de proyectos de Genrupt para vendedores de Amazon.'),
-		body: copy('AI tools and billing for a startup’s first 200 paying customers.', 'Herramientas con inteligencia artificial y un sistema de cobro para los primeros 200 clientes pagos de una startup.')
-	},
-	{
-		slug: 'ba-eventos', name: 'BA Eventos',
-		alt: copy('BA Eventos on a phone.', 'BA Eventos en un celular.'),
-		body: copy('One search for Buenos Aires events, by mood, neighborhood, and time.', 'Un buscador de eventos en Buenos Aires para encontrar un plan según lo que tengas ganas de hacer, el barrio y el horario.')
-	},
-	{
-		slug: 'casamo', name: 'Casamo',
-		alt: copy('Casamo’s homepage on a desktop display.', 'Página de inicio de Casamo en la computadora.'),
-		body: copy('Checks Airbnb and Booking.com listings against what a traveler needs.', 'Con Casamo, podés comprobar si un alojamiento de Airbnb o Booking.com cumple tus requisitos.')
-	}
+const featuredPosts = [
+	'show-up-on-chatgpt-and-google-without-learning-seo',
+	'spreadsheet-vs-database-internal-tool',
+	'rescue-or-rebuild-ai-built-app',
+	'how-i-work-with-coding-agents',
 ];
-
-const feedback = [fridaTestimonial, jiecTestimonial, puntoDePartidaTestimonial].map((testimonial) => {
-	const { role, quote } = locale === 'es' ? testimonial.es : testimonial;
-	return { name: testimonial.name, role, quote };
-});
+const allPosts = await getBlogCatalog('en');
+const blogPosts = featuredPosts
+	.map((slug) => allPosts.find((post) => post.slug === slug))
+	.filter((post): post is (typeof allPosts)[number] => Boolean(post));
 ---
 
 <BaseLayout
@@ -156,40 +166,63 @@ const feedback = [fridaTestimonial, jiecTestimonial, puntoDePartidaTestimonial].
 	socialTitle={socialTitle}
 	socialDescription={socialDescription}
 	jsonLd={homepageJsonLd}
-	footerCtaLocation='home_blog_footer'
+	footerCtaLocation='home_footer'
+	showAgencyPrompt={false}
 >
 	<div class='home'>
 		<section class='home-hero' data-section='hero' aria-labelledby='hero-title'>
 			<div class='home-shell'>
 				<Image class='home-portrait' data-visual src={Portrait} alt='Hanif Carroll' width={132} height={165} densities={[1, 2, 3]} quality={90} fit='cover' loading='eager' />
-				<p class='home-label'><span>{jobTitle}</span><span class='home-label-sep' aria-hidden='true'> · </span><span>{copy('Since 2017', 'Desde 2017')}</span></p>
-				<h1 id='hero-title'>{copy('I help', 'Ayudo a')}{' '}<span class='home-hl home-hl--1'>{copy('small businesses', 'negocios chicos')}</span>{' '}<br />{copy('work', 'a trabajar')}{' '}<em class='home-hl home-hl--2'>{copy('better', 'mejor')}</em>{' '}{copy('with', 'con')}{' '}<span class='home-hl home-hl--3'>{copy('technology', 'tecnología')}</span></h1>
-				<p class='home-deck' data-deck>{copy('Websites that bring in customers, plus tools and automations so you do less by hand.', 'Sitios web para conseguir clientes, además de herramientas y automatizaciones para hacer menos a mano.')}</p>
+				<p class='home-label'><span>{jobTitle}</span><span class='home-label-sep' aria-hidden='true'> · </span><span>Since 2017</span></p>
+				<h1 id='hero-title'>
+					Software engineering for <span class='home-hl home-hl--1'>small businesses</span>,<br />
+					<em class='home-hl home-hl--2'>agencies</em>, and <span class='home-hl home-hl--3'>startups</span>
+				</h1>
+				<p class='home-deck' data-deck>
+					Websites that bring in inquiries, custom tools and automations for operations, and production web and mobile apps built in U.S. Eastern hours.
+				</p>
 				<div class='home-actions' data-cta>
-					<a class='home-primary' href={localizedPath('/contact/', locale)} data-track-event='contact_page_clicked' data-track-location='home_hero'>{action.emailProblem}</a>
+					<a class='home-primary' href='/contact/' data-track-event='contact_page_clicked' data-track-location='home_hero'>{action.emailProblem}</a>
 					<a class='home-link' href={BOOK_CALL_URL} target='_blank' rel='noopener noreferrer' data-track-event='book_call_clicked' data-track-location='home_hero'>{action.bookCall}</a>
 				</div>
-				<p class='home-note'>{copy('Free look at one problem. Fixed price before I start.', 'Reviso un problema gratis. Precio fijo antes de empezar.')}</p>
+				<p class='home-note'>Free initial look at your project. Fixed-price options available.</p>
 			</div>
 		</section>
 
-		<HomeSection name='help' title={copy('What I build', 'Qué hago')}>
-			<ul class='home-points' role='list'>
-				{help.map(({ title, body }) => (
-					<li>
-						<h3>{title}</h3>
-						<p>{body}</p>
+		<HomeSection name='help' title='Who I help' intro='Pick the path that matches what you’re working on.'>
+			<ul class='home-audience-grid' role='list'>
+				{audiences.map((item) => (
+					<li class='home-audience-card'>
+						<div>
+							<p class='home-label'>{item.label}</p>
+							<h3>{item.title}</h3>
+							<p>{item.body}</p>
+						</div>
+						<div class='home-audience-links'>
+							<a class='home-link' href={item.href} data-track-event='service_page_clicked' data-track-location={`home_audience_${item.label.toLowerCase().replace(/\s+/g, '_')}`}>
+								{item.cta} →
+							</a>
+						</div>
 					</li>
 				))}
 			</ul>
-			<p class='home-more'>{copy('Not sure which you need? Tell me about a problem in your business, and I’ll suggest the simplest fix.', '¿No sabés qué necesitás? Contame qué problema tenés en tu negocio y te propongo la solución más simple.')}</p>
+			<p class='home-more'>
+				<a class='home-link' href='/services/' data-track-event='service_page_clicked' data-track-location='home_audiences_all_services'>See all services and starting prices</a>
+				{' · '}
+				<a class='home-link' href='/how-i-work/'>How I work</a>
+			</p>
 		</HomeSection>
 
-		<HomeSection name='work' id='projects' title={copy('Work for small businesses', 'Proyectos para negocios chicos')}>
-			<HomeProjects items={work} />
+		<HomeSection name='work' id='projects' title='Selected work' intro='Client websites, operations tools, mobile review systems, and launched web and mobile apps.'>
+			<HomeProjects items={selectedWork} />
+			<p class='home-more'>
+				<a class='home-link' href='/projects/'>See all projects</a>
+				{' · '}
+				<a class='home-link' href='/services/app-rescue/' data-track-event='service_page_clicked' data-track-location='home_work_app_rescue'>Need to fix a broken app? See app rescue</a>
+			</p>
 		</HomeSection>
 
-		<HomeSection name='feedback' title={copy('What clients say', 'Qué dicen mis clientes')}>
+		<HomeSection name='feedback' title='What clients say'>
 			<div class='home-feedback'>
 				{feedback.map(({ name, role, quote }) => (
 					<figure class='home-quote'>
@@ -208,60 +241,57 @@ const feedback = [fridaTestimonial, jiecTestimonial, puntoDePartidaTestimonial].
 			</div>
 		</HomeSection>
 
-		<HomeSection name='process' title={copy('How we’d work together', 'Cómo trabajaríamos juntos')} intro={copy('You can start with just one problem.', 'Podés empezar con un solo problema.')}>
+		<HomeSection name='process' title='How we’d work together' intro='One senior engineer from the first conversation through launch and handoff.'>
 			<ol class='home-points' role='list'>
 				{process.map(({ title, body }, index) => (
 					<li>
-						<span class='home-step' aria-hidden='true'>{(index + 1).toLocaleString(localeCopy.format)}</span>
+						<span class='home-step' aria-hidden='true'>{index + 1}</span>
 						<h3>{title}</h3>
 						<p>{body}</p>
 					</li>
 				))}
 			</ol>
-			<p class='home-more'>{price}</p>
-		</HomeSection>
-
-		<HomeSection name='apps' title={copy('I also build apps and products', 'También desarrollo apps y productos')} intro={copy('I’ve built apps with founders, and I run two products of my own.', 'Desarrollé apps con fundadores y hoy gestiono dos productos propios.')}>
-			<HomeProjects items={apps} />
 			<p class='home-more'>
-				<a class='home-link' href={localizedPath('/projects/', locale)}>{copy('See all projects', 'Ver todos los proyectos')}</a>
+				<a class='home-link' href='/how-i-work/'>Read how I work</a>
 				{' · '}
-				<a class='home-link' href={localizedPath('/app-rescue/', locale)} data-track-event='service_page_clicked' data-track-location='home_apps'>{copy('Need help fixing an AI-built app? See app rescue', '¿Necesitás arreglar una app hecha con IA? Ver rescate de aplicaciones')}</a>
+				<a class='home-link' href='/services/'>See services and pricing</a>
 			</p>
 		</HomeSection>
 
-		<HomeSection name='about' title={copy('About me', 'Sobre mí')}>
-			<p>{copy('I’m Hanif, a freelance software engineer in Buenos Aires, and I’ve been building software since 2017. I worked at ', 'Soy Hanif, ingeniero de software independiente en Buenos Aires. Desarrollo software desde 2017. Trabajé en ')}<a class='home-link' href='https://www.8base.com/' target='_blank' rel='noopener noreferrer'>8base</a>, <a class='home-link' href='https://www.capgemini.com/' target='_blank' rel='noopener noreferrer'>Capgemini</a>{copy(', and ', ' y ')}<a class='home-link' href='https://www.leagueapps.com/' target='_blank' rel='noopener noreferrer'>LeagueApps</a>{copy(' before starting HC Studio.', ' antes de fundar HC Studio.')}</p>
-			<p>{copy('What I enjoy most is working together to understand how people actually work and then decide what’s worth building. Outside of work, I like to ', 'Lo que más disfruto es entender cómo trabaja cada equipo y decidir juntos qué conviene desarrollar. Fuera del trabajo me gusta ')}<a class='home-link' href='https://www.youtube.com/shorts/sQZoQeXo53o' data-lifting-video-trigger>{copy('lift weights', 'levantar pesas')}</a>{copy(' and have merienda in cozy coffee shops.', ' y merendar en cafés tranquilos.')}</p>
+		<HomeSection name='about' title='About me'>
+			<p>I’m Hanif, a freelance software engineer in Buenos Aires, and I’ve been building software since 2017. I worked at <a class='home-link' href='https://www.8base.com/' target='_blank' rel='noopener noreferrer'>8base</a>, <a class='home-link' href='https://www.capgemini.com/' target='_blank' rel='noopener noreferrer'>Capgemini</a>, and <a class='home-link' href='https://www.leagueapps.com/' target='_blank' rel='noopener noreferrer'>LeagueApps</a> before starting HC Studio.</p>
+			<p>What I enjoy most is working together to understand how people actually work and then decide what’s worth building. Outside of work, I like to <a class='home-link' href='https://www.youtube.com/shorts/sQZoQeXo53o' data-lifting-video-trigger>lift weights</a> and have merienda in cozy coffee shops.</p>
 			<div class='home-more'>
-				<a class='home-link' href={localizedPath('/how-i-work/', locale)}>{nav.work}</a>
-				<a class='home-link' href={localizedPath('/notes/', locale)}>{copy('Read my notes', 'Leé mis notas')}</a>
+				<a class='home-link' href='/guide/'>Business tools guide</a>
+				<a class='home-link' href='/atlas/'>Build Atlas</a>
+				<a class='home-link' href='/tools/site-check/'>Free website check</a>
+				<a class='home-link' href='/notes/'>Read my notes</a>
 			</div>
 		</HomeSection>
 
-		<HomeSection name='writing' id='blog' title={copy('Writing', 'Artículos')}>
+		<HomeSection name='writing' id='blog' title='Writing' intro='Practical guides for small-business owners, agencies, and startup founders.'>
 			<ol class='home-writing' role='list'>
 				{blogPosts.map((post) => (
 					<li>
-						<a href={post.href} hreflang={post.fallback ? 'en' : undefined}>
-							<h3>{post.title}{post.fallback && nav.englishFallback}</h3>
+						<a href={post.href}>
+							<h3>{post.title}</h3>
 							<FormattedDate date={post.entry.data.pubDate} />
 						</a>
 					</li>
 				))}
 			</ol>
-			<p class='home-more'><a class='home-link' href={localizedPath('/blog/', locale)}>{copy('More posts', 'Más artículos')}</a></p>
+			<p class='home-more'><a class='home-link' href='/blog/'>All blog posts</a></p>
 		</HomeSection>
 	</div>
 
-	<dialog class='hc-home-video-modal' aria-label={copy('Lifting weights video', 'Video de levantamiento de pesas')} data-lifting-video-modal>
+	<dialog class='hc-home-video-modal' aria-label='Lifting weights video' data-lifting-video-modal>
 		<div class='hc-home-video-modal__surface'>
 			<form method='dialog'>
-				<button class='hc-home-video-modal__close' type='submit' aria-label={copy('Close video', 'Cerrar el video')}>
+				<button class='hc-home-video-modal__close' type='submit' aria-label='Close video'>
 					<svg viewBox='0 0 24 24' aria-hidden='true'><path d='m6 6 12 12M18 6 6 18'></path></svg>
 				</button>
 			</form>
-			<iframe class='hc-home-video-modal__frame' title={copy('Hanif Carroll lifting weights', 'Hanif Carroll levantando pesas')} allow='autoplay; encrypted-media; picture-in-picture' allowfullscreen data-lifting-video-frame></iframe>
+			<iframe class='hc-home-video-modal__frame' title='Hanif Carroll lifting weights' allow='autoplay; encrypted-media; picture-in-picture' allowfullscreen data-lifting-video-frame></iframe>
 		</div>
 	</dialog>
 </BaseLayout>

@@ -224,7 +224,7 @@ const readerClass = [
     ]).then(([{ default: TuesdayExperience }, { createElement }, { createRoot }]) => {
       experienceContainer = container;
       experienceRoot = createRoot(container);
-      experienceRoot.render(createElement(TuesdayExperience, { locale: container.dataset.locale === 'es' ? 'es' : 'en' }));
+      experienceRoot.render(createElement(TuesdayExperience, { locale: 'en' }));
       window.requestAnimationFrame(() => {
         window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
       });

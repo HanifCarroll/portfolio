@@ -1,5 +1,6 @@
-import type { Locale } from "../../i18n/index.ts";
 import type { CheckId, CheckStatus, SiteAnalysis, SiteCheckItemAnalysis } from "./analyzer.ts";
+
+export type SiteCheckLocale = "en" | "es";
 
 export interface FormattedCheckItem {
   id: CheckId;
@@ -24,7 +25,7 @@ export interface SiteCheckReport {
   checks: FormattedCheckItem[];
 }
 
-function formatSignals(signals: string[], locale: Locale): string {
+function formatSignals(signals: string[], locale: SiteCheckLocale): string {
   const labels: Record<string, { en: string; es: string }> = {
     email: { en: "direct email link", es: "enlace de correo" },
     phone: { en: "tap-to-call phone link", es: "enlace de teléfono" },
@@ -36,7 +37,7 @@ function formatSignals(signals: string[], locale: Locale): string {
   return signals.map((s) => labels[s]?.[locale] ?? s).join(", ");
 }
 
-function formatCheck(item: SiteCheckItemAnalysis, locale: Locale): FormattedCheckItem {
+function formatCheck(item: SiteCheckItemAnalysis, locale: SiteCheckLocale): FormattedCheckItem {
   const isEs = locale === "es";
   const statusLabel =
     item.status === "pass"
@@ -452,7 +453,10 @@ function formatCheck(item: SiteCheckItemAnalysis, locale: Locale): FormattedChec
   }
 }
 
-export function formatSiteCheckReport(analysis: SiteAnalysis, locale: Locale): SiteCheckReport {
+export function formatSiteCheckReport(
+  analysis: SiteAnalysis,
+  locale: SiteCheckLocale,
+): SiteCheckReport {
   const isEs = locale === "es";
   const checks = analysis.checks.map((item) => formatCheck(item, locale));
   const byPriority = [...analysis.checks]

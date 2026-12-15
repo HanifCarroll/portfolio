@@ -19,21 +19,33 @@ const { project: source, caseStudy } = Astro.props;
 const locale = getLocale(Astro.currentLocale);
 const { nav, projectDetail: labels } = getDictionary(locale);
 const project = localizeProject(source, locale);
-const deliveryEntry = clientDelivery[project.slug as ClientDeliverySlug];
-const delivery = locale === 'es' ? deliveryEntry?.es : deliveryEntry;
+const delivery = clientDelivery[project.slug as ClientDeliverySlug];
 const testimonialsBySlug: Record<string, (typeof testimonials)[number] | undefined> = {
 	genrupt: testimonials.find((item) => item.name === 'Michael Shackelford'),
 	palabruno: testimonials.find((item) => item.name === 'Valentin Zach'),
 	'online-store-conversion-review': jiecTestimonial,
 };
 const testimonial = testimonialsBySlug[project.slug];
-const clientTestimonial = testimonial && (locale === 'es' ? testimonial.es : testimonial);
+const clientTestimonial = testimonial;
 const appRescueSlugs = [
 	'codex-telegram-bridge',
 	'genrupt',
 	'palabruno',
 	'casamo',
 	'ba-eventos',
+];
+const agencySlugs = ['callout-flows'];
+const startupSlugs = ['mucho-hangouts'];
+const smallBusinessSlugs = [
+	'desarmadero-la-torre',
+	'desarmadero-operations-prototype',
+	'online-store-conversion-review',
+	'sales-funnel-solo-coach',
+	'casa-elaria',
+	'maximo-interiorismo',
+	'redwriter-comics',
+	'riowell',
+	'tidal-spa-concierge',
 ];
 const developerToolSlugs = [
 	'acquire',
@@ -42,11 +54,17 @@ const developerToolSlugs = [
 	'job-application-assistant',
 	'linkedin-tools',
 ];
-const caseStudyVariant = appRescueSlugs.includes(project.slug)
-	? 'appRescue'
-	: developerToolSlugs.includes(project.slug)
-		? 'systemsBuild'
-		: 'general';
+const caseStudyVariant = agencySlugs.includes(project.slug)
+	? 'agencies'
+	: appRescueSlugs.includes(project.slug)
+		? 'appRescue'
+		: startupSlugs.includes(project.slug)
+			? 'startups'
+			: smallBusinessSlugs.includes(project.slug)
+				? 'smallBusinesses'
+				: developerToolSlugs.includes(project.slug)
+					? 'systemsBuild'
+					: 'general';
 const { Content } = await render(caseStudy);
 const heroImage = getProjectImage(project, 'hero');
 const heroWidths = [640, 960, 1280, 1600, 2000].filter((width) => width < heroImage.width);

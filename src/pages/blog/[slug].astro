@@ -30,9 +30,7 @@ const wordCount = post.body?.replace(/<[^>]*>/g, '').split(/\s+/).filter(Boolean
 const readingMinutes = Math.max(1, Math.round(wordCount / 225));
 const tocHeadings = headings.filter((heading) => heading.depth === 2).map((heading) => ({
   ...heading,
-  text: !isBpm ? heading.text : locale === 'es'
-    ? heading.text.replace(/^(\d+\. [^:]+):.*$/, '$1')
-    : heading.text.replace(/^(\d+\.) Process ([^:]+):.*$/, '$1 $2').replace(/^Quick-Reference:.*$/, 'Quick reference')
+  text: !isBpm ? heading.text : heading.text.replace(/^(\d+\.) Process ([^:]+):.*$/, '$1 $2').replace(/^Quick-Reference:.*$/, 'Quick reference')
 }));
 const showContents = wordCount >= 1000 && tocHeadings.length >= 3;
 // Markdown typography. The wrapper keeps `blog-post-prose` as a hook for the image lightbox.
@@ -65,7 +63,6 @@ const blogJsonLd = {
 	headline: title,
 	description,
 	url: canonicalUrl,
-	...(locale === 'es' ? { inLanguage: 'es' } : {}),
 	datePublished: pubDate.toISOString(),
 	dateModified: (updatedDate ?? pubDate).toISOString(),
 	author: {
@@ -111,7 +108,7 @@ const blogJsonLd = {
 			{
 				coverImage && (
 					<figure class='mx-0 mt-10 mb-0'>
-						<Image class='block h-auto w-full' src={coverImage} alt={title} loading='eager' />
+						<Image class='block h-auto w-full' src={coverImage} alt={title} widths={[640, 960, 1280]} sizes='(min-width: 56rem) 896px, 100vw' loading='eager' />
 					</figure>
 				)
 			}

@@ -1,0 +1,166 @@
+---
+import { Image } from 'astro:assets';
+import Portrait from '../../assets/img/hanif-hero-portrait.jpg';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BOOK_CALL_URL } from '../../consts';
+import {
+	buttonClass,
+	deckClass,
+	itemTitleClass,
+	metaClass,
+	pageTitleClass,
+	sectionHeadingClass,
+	shellClass,
+	textLinkClass,
+	underlineClass,
+} from '../../lib/ui';
+
+const title = 'Software Engineering & Website Services | Hanif Carroll';
+const description =
+	'Fixed-price services for small businesses, agencies, and startups: website audits, custom tools, white-label agency builds, and app rescue.';
+
+const offers = [
+	{
+		audience: 'Small businesses',
+		title: 'Website Lead Diagnostic',
+		price: '$750 fixed · 5 business days',
+		body: 'A structured review of up to 3 core pages plus 1 inquiry or booking journey, form and analytics verification, Google and ChatGPT visibility checks, and the top 3 fixes to make first. Credited in full toward implementation within 14 days.',
+		href: '/services/website-audit/',
+		cta: 'See Website Lead Diagnostic',
+	},
+	{
+		audience: 'Small businesses',
+		title: 'Custom tools and workflow automations',
+		price: 'Starting at $500 · Fixed quote',
+		body: 'Replace fragile spreadsheets, paper tracking, and manual copying between apps with either a cleaner setup of tools you already pay for or a focused internal tool built around how your team works.',
+		href: '/services/custom-tools/',
+		cta: 'See custom tools and automations',
+	},
+	{
+		audience: 'Startups & agencies',
+		title: 'App Rescue',
+		price: '$1,000 48h audit · $2,500 5-day sprint',
+		body: 'Audit, stabilize, and launch broken AI-built apps (Lovable, Bolt, Cursor, Replit) or abandoned developer and agency codebases inside your own repository—without rebuilding from scratch.',
+		href: '/services/app-rescue/',
+		cta: 'See App Rescue',
+	},
+	{
+		audience: 'Agencies',
+		title: 'White-label web and mobile builds',
+		price: 'Fixed milestone or pilot build',
+		body: 'Marketing sites, React and Next.js web apps, Shopify themes, and Expo iOS/Android builds delivered under your agency’s name in U.S. Eastern hours, with browser-based screen reviews for mobile projects.',
+		href: '/for/agencies/',
+		cta: 'See agency engineering',
+	},
+	{
+		audience: 'Startups & founders',
+		title: 'Product engineering for startups',
+		price: 'Ongoing development or scoped milestones',
+		body: 'Ongoing feature development, scaling, and reliability work for existing web and mobile apps—plus new product launches, authentication, database security, and Stripe billing.',
+		href: '/for/startups/',
+		cta: 'See startup engineering',
+	},
+];
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: 'Services',
+	description,
+	url: 'https://www.hanifcarroll.com/services/',
+	author: {
+		'@type': 'Person',
+		name: 'Hanif Carroll',
+		url: 'https://www.hanifcarroll.com/',
+	},
+};
+---
+
+<BaseLayout
+	title={title}
+	description={description}
+	jsonLd={jsonLd}
+	footerCtaTitle='Not sure which option fits best?'
+	footerCtaBody='Send a short note describing what you’re working on, or book a quick call. I’ll suggest the simplest starting step and quote a clear price.'
+	footerCtaLocation='services_index_closing'
+	showAgencyPrompt={false}
+>
+	<section class='bg-canvas pt-12 pb-16 lg:pt-20 lg:pb-24' aria-labelledby='services-title'>
+		<div class:list={[shellClass, 'lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12 xl:gap-16']}>
+			<div class='mb-6 lg:order-2 lg:mb-0 lg:justify-self-end'>
+				<Image
+					src={Portrait}
+					alt='Hanif Carroll'
+					width={260}
+					height={325}
+					densities={[1, 2, 3]}
+					quality={90}
+					fit='cover'
+					loading='eager'
+					class='block aspect-[4/5] w-[92px] rounded-xl object-cover sm:w-[108px] lg:w-[240px] lg:rounded-2xl xl:w-[260px]'
+				/>
+			</div>
+			<div class='min-w-0 lg:order-1'>
+				<p class:list={[metaClass, 'mb-4']}>Services</p>
+				<h1 id='services-title' class:list={[pageTitleClass, 'max-w-[44rem]']}>
+					Clear scopes, fixed prices where possible, and direct senior engineering
+				</h1>
+				<p class:list={[deckClass, 'mt-6']}>
+					Every engagement starts by understanding the real workflow or codebase first. Pick a bounded offer below, or browse by who you’re building for.
+				</p>
+				<div class='mt-8 flex flex-wrap items-center gap-x-6 gap-y-3'>
+					<a class={buttonClass()} href='/contact/' data-track-event='contact_page_clicked' data-track-location='services_index_hero'>
+						Tell me about your project
+					</a>
+					<a class={textLinkClass} href={BOOK_CALL_URL} target='_blank' rel='noopener noreferrer' data-track-event='book_call_clicked' data-track-location='services_index_hero'>
+						Book a call
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class='bg-surface-tint py-16 lg:py-24' aria-labelledby='services-offers-title'>
+		<div class={shellClass}>
+			<h2 id='services-offers-title' class={sectionHeadingClass}>Ways we can work together</h2>
+			<ul class='m-0 mt-10 grid list-none gap-6 p-0 md:grid-cols-2'>
+				{offers.map((offer) => (
+					<li class='flex flex-col justify-between gap-6 rounded-2xl border border-line bg-canvas p-6 sm:p-8'>
+						<div>
+							<p class={metaClass}>{offer.audience}</p>
+							<h3 class:list={[itemTitleClass, 'mt-2']}>{offer.title}</h3>
+							<p class='mt-2 mb-0 text-base font-semibold text-ink'>{offer.price}</p>
+							<p class='mt-3 mb-0 text-[1.03125rem] leading-[1.65] text-ink-muted'>{offer.body}</p>
+						</div>
+						<p class='m-0 border-t border-line pt-4 text-base'>
+							<a class:list={['font-medium text-ink', underlineClass]} href={offer.href}>{offer.cta} →</a>
+						</p>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<section class='bg-canvas py-16 lg:py-24' aria-labelledby='services-browse-title'>
+		<div class={shellClass}>
+			<h2 id='services-browse-title' class={sectionHeadingClass}>Or browse by who you’re building for</h2>
+			<div class='mt-8 grid gap-5 md:grid-cols-3'>
+				<a class='block rounded-2xl border border-line bg-surface-tint p-6 text-inherit no-underline transition-colors hover:border-line-strong' href='/for/small-businesses/'>
+					<h3 class={itemTitleClass}>Small businesses</h3>
+					<p class='mt-2 mb-0 text-base leading-[1.6] text-ink-muted'>Websites, operations tools, automations, and the 28-entry Business tools guide.</p>
+				</a>
+				<a class='block rounded-2xl border border-line bg-surface-tint p-6 text-inherit no-underline transition-colors hover:border-line-strong' href='/for/agencies/'>
+					<h3 class={itemTitleClass}>Agencies</h3>
+					<p class='mt-2 mb-0 text-base leading-[1.6] text-ink-muted'>White-label web and mobile builds, Figma implementation, and browser-based mobile reviews.</p>
+				</a>
+				<a class='block rounded-2xl border border-line bg-surface-tint p-6 text-inherit no-underline transition-colors hover:border-line-strong' href='/for/startups/'>
+					<h3 class={itemTitleClass}>Startups</h3>
+					<p class='mt-2 mb-0 text-base leading-[1.6] text-ink-muted'>Ongoing development for live web and mobile apps, new product launches, App Rescue, and Build Atlas.</p>
+				</a>
+			</div>
+			<p class='mt-8 mb-0 text-base text-ink-muted'>
+				Want to see how engagements run from first message to handoff? Read <a class:list={['font-medium text-ink', underlineClass]} href='/how-i-work/'>how I work</a> or inspect <a class:list={['font-medium text-ink', underlineClass]} href='/projects/'>past projects</a>.
+			</p>
+		</div>
+	</section>
+</BaseLayout>

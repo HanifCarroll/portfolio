@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomeProjects from '../../components/home/HomeProjects.astro';
+import { BOOK_CALL_URL } from '../../consts';
+import {
+	buttonClass,
+	deckClass,
+	itemTitleClass,
+	metaClass,
+	pageTitleClass,
+	sectionHeadingClass,
+	shellClass,
+	textLinkClass,
+	underlineClass,
+} from '../../lib/ui';
+
+const title = 'Custom Tools & Workflow Automation | Hanif Carroll';
+const description =
+	'Replace fragile spreadsheets and WhatsApp order threads with custom internal tools and automations. Free look at one problem; starting at $500.';
+
+const signs = [
+	{
+		title: 'Orders, quotes, or inventory tracked in WhatsApp or paper',
+		body: 'Finding the status of a job means searching chat threads or asking whoever handled it last.',
+	},
+	{
+		title: 'Hours spent copying the same data between apps',
+		body: 'Someone re-types customer details from forms or emails into spreadsheets, invoices, and calendars every week.',
+	},
+	{
+		title: 'A spreadsheet everyone is afraid to edit',
+		body: 'Formulas break, rows get overwritten, and nobody trusts the totals when two people work in the file at once.',
+	},
+	{
+		title: 'People who ask for a quote and never hear back',
+		body: 'Inquiries arrive across email, phone, and chat with no single queue to confirm or follow up.',
+	},
+];
+
+const approach = [
+	{
+		title: 'Simplest fix first',
+		body: 'If setting up or connecting software you already pay for solves the problem, I recommend that instead of building custom code.',
+	},
+	{
+		title: 'Focused internal tools',
+		body: 'When off-the-shelf software fights how you operate, I build a clean web tool tailored to your exact steps—without enterprise bloat.',
+	},
+	{
+		title: 'Full ownership and training',
+		body: 'Your accounts, data, and code stay in your business’s name, and I walk your team through every screen before handoff.',
+	},
+];
+
+const work = [
+	{
+		slug: 'desarmadero-la-torre',
+		name: 'Desarmadero La Torre',
+		alt: 'Desarmadero La Torre’s online parts catalog.',
+		body: 'An online parts catalog customers could search before calling, followed by a working prototype for tracking sales and payments.',
+	},
+	{
+		slug: 'one-tuesday',
+		name: 'One Tuesday, twice',
+		alt: 'Laptop showing the One Tuesday workflow simulation.',
+		body: 'An interactive walkthrough showing how six small workflow changes eliminate forgotten jobs and hours of manual coordination.',
+	},
+];
+
+const faqs = [
+	{
+		question: 'How do we know whether an automation or a custom tool makes more sense?',
+		answer: 'I look at your current workflow for free first. If connecting tools you already pay for fixes the bottleneck cleanly, we do that. If spreadsheets and off-the-shelf apps are forcing workarounds every day, I quote a focused custom tool.',
+	},
+	{
+		question: 'What does a custom tool or automation cost?',
+		answer: 'Projects start at $500, and I quote a fixed price before I start. Most teams begin with one clear bottleneck rather than trying to rebuild every process at once.',
+	},
+	{
+		question: 'Will we have to pay ongoing monthly fees to you?',
+		answer: 'No mandatory retainer. You own the accounts, code, and data directly. Any hosting or third-party tool subscriptions stay under your own billing.',
+	},
+];
+
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		name: 'Custom Internal Tools and Workflow Automations',
+		serviceType: 'Workflow Automation and Custom Software Development',
+		description,
+		url: 'https://www.hanifcarroll.com/services/custom-tools/',
+		areaServed: ['US', 'AR', 'Worldwide'],
+		provider: {
+			'@type': 'Person',
+			name: 'Hanif Carroll',
+			url: 'https://www.hanifcarroll.com/',
+		},
+		offers: {
+			'@type': 'Offer',
+			priceCurrency: 'USD',
+			price: '500',
+			description: 'Fixed-price workflow automations and focused internal tools starting at $500.',
+		},
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: faqs.map(({ question, answer }) => ({
+			'@type': 'Question',
+			name: question,
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: answer,
+			},
+		})),
+	},
+];
+---
+
+<BaseLayout
+	title={title}
+	description={description}
+	jsonLd={jsonLd}
+	footerCtaTitle='Tired of running operations out of spreadsheets and chat threads?'
+	footerCtaBody='Tell me about one workflow that costs your team time every week. I’ll look at it for free and reply with how I’d simplify it and what it would cost.'
+	footerCtaPrimaryLabel='Tell me about a workflow'
+	footerCtaLocation='custom_tools_closing'
+	showAgencyPrompt={false}
+>
+	<section class='bg-canvas pt-12 pb-16 lg:pt-20 lg:pb-24' aria-labelledby='tools-title'>
+		<div class={shellClass}>
+			<p class:list={[metaClass, 'mb-4']}>
+				<a class='text-inherit no-underline hover:text-ink' href='/services/'>Services</a> · Small businesses
+			</p>
+			<h1 id='tools-title' class:list={[pageTitleClass, 'max-w-[46rem]']}>
+				Custom tools and workflow automations
+			</h1>
+			<p class:list={[deckClass, 'mt-6']}>
+				Replace fragile spreadsheets, paper order pads, and repetitive manual copying with simple systems built around how your team actually works.
+			</p>
+			<div class='mt-8 flex flex-wrap items-center gap-x-6 gap-y-3'>
+				<a class={buttonClass()} href='/contact/?audience=small-business' data-track-event='contact_page_clicked' data-track-location='custom_tools_hero'>
+					Tell me about a problem
+				</a>
+				<a class={textLinkClass} href={BOOK_CALL_URL} target='_blank' rel='noopener noreferrer' data-track-event='book_call_clicked' data-track-location='custom_tools_hero'>
+					Book a call
+				</a>
+			</div>
+			<p class='mt-5 mb-0 text-base text-ink-subtle'>
+				Free look at one workflow · Fixed price before I start · Projects start at $500.
+			</p>
+		</div>
+	</section>
+
+	<section class='bg-surface-tint py-16 lg:py-24' aria-labelledby='tools-signs-title'>
+		<div class={shellClass}>
+			<h2 id='tools-signs-title' class={sectionHeadingClass}>Problems this solves</h2>
+			<ul class='m-0 mt-10 grid list-none gap-6 p-0 md:grid-cols-2'>
+				{signs.map((item) => (
+					<li class='rounded-2xl border border-line bg-canvas p-6 sm:p-7'>
+						<h3 class={itemTitleClass}>{item.title}</h3>
+						<p class='mt-3 mb-0 text-[1.03125rem] leading-[1.65] text-ink-muted'>{item.body}</p>
+					</li>
+				))}
+			</ul>
+			<p class='mt-8 mb-0 text-base text-ink-muted'>
+				Not sure whether to keep a spreadsheet, buy off-the-shelf software, or build something small? Read <a class:list={['font-medium text-ink', underlineClass]} href='/blog/spreadsheet-vs-database-internal-tool/'>Spreadsheet vs. database: when a growing business needs an internal tool</a> or browse the <a class:list={['font-medium text-ink', underlineClass]} href='/guide/'>Business tools guide</a>.
+			</p>
+		</div>
+	</section>
+
+	<section class='bg-canvas py-16 lg:py-24' aria-labelledby='tools-approach-title'>
+		<div class={shellClass}>
+			<h2 id='tools-approach-title' class={sectionHeadingClass}>How I approach operations work</h2>
+			<ul class='m-0 mt-10 grid list-none gap-8 p-0 md:grid-cols-3'>
+				{approach.map((item) => (
+					<li>
+						<h3 class={itemTitleClass}>{item.title}</h3>
+						<p class='mt-3 mb-0 text-[1.03125rem] leading-[1.65] text-ink-muted'>{item.body}</p>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<section class='bg-surface-tint py-16 lg:py-24' aria-labelledby='tools-work-title'>
+		<div class={shellClass}>
+			<h2 id='tools-work-title' class={sectionHeadingClass}>Examples of workflow and operations work</h2>
+			<div class='mt-10'>
+				<HomeProjects items={work} />
+			</div>
+			<p class='mt-10 mb-0 text-base text-ink-muted'>
+				See also: <a class:list={['font-medium text-ink', underlineClass]} href='/blog/business-process-mapping-examples/'>Business process mapping example (before and after)</a>
+			</p>
+		</div>
+	</section>
+
+	<section class='bg-canvas py-16 lg:py-24' aria-labelledby='tools-faq-title'>
+		<div class={shellClass}>
+			<div class='max-w-[46rem]'>
+				<h2 id='tools-faq-title' class={sectionHeadingClass}>Common questions</h2>
+				<div class='mt-8 grid gap-4'>
+					{faqs.map(({ question, answer }, index) => (
+						<details class='rounded-2xl border border-line bg-surface-tint p-5 sm:p-6' open={index === 0}>
+							<summary class='cursor-pointer font-display text-lg font-bold leading-snug text-ink'>{question}</summary>
+							<p class='mt-3 mb-0 text-base leading-[1.65] text-ink-muted'>{answer}</p>
+						</details>
+					))}
+				</div>
+				<p class='mt-8 mb-0 text-base text-ink-muted'>
+					Back to <a class:list={['font-medium text-ink', underlineClass]} href='/for/small-businesses/'>Small businesses</a> · <a class:list={['font-medium text-ink', underlineClass]} href='/services/'>All services</a>
+				</p>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

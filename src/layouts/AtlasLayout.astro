@@ -9,15 +9,16 @@ import '../styles/notes.css';
 interface Props {
 	title: string;
 	description: string;
+	jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description } = Astro.props;
+const { title, description, jsonLd } = Astro.props;
 const locale = getLocale(Astro.currentLocale);
 const { nav } = getDictionary(locale);
 const isIndex = englishPath(Astro.url.pathname) === '/atlas/';
 ---
 
-<BaseLayout title={title} description={description} showFooterCta={false} hasClosingBand={true} bodyClass='hc-atlas'>
+<BaseLayout title={title} description={description} jsonLd={jsonLd} showFooterCta={false} hasClosingBand={true} bodyClass='hc-atlas'>
 	<div class='mx-auto grid w-full max-w-page gap-10 px-6 pb-[clamp(6rem,12vw,10rem)] md:px-12 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16'>
 		<aside class='hidden pt-12 lg:block lg:pt-20'>
 			<div class='sticky top-24 max-h-[calc(100svh-8rem)] overflow-y-auto overscroll-contain pb-8 [scrollbar-width:none]'>

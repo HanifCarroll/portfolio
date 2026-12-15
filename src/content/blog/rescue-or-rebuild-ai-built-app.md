@@ -71,8 +71,8 @@ If you own the code, the core tables make sense, and real users are waiting, res
 
 Nobody should quote a rebuild—or a rescue sprint—without reading the actual repository, database policies, and deployment config first.
 
-That is why [my app rescue process](/app-rescue/#contact) starts with a fixed-price **$1,000 production audit** ($500 upfront, $500 on delivery) delivered in 48 hours. You share read-only access to your code and hosting accounts, and I send back a plain-English report ranked by risk with a direct call on what to fix versus what, if anything, is cheaper to rebuild.
+That is why [my app rescue process](/services/app-rescue/#contact) starts with a fixed-price **$1,000 production audit** ($500 upfront, $500 on delivery) delivered in 48 hours. You share read-only access to your code and hosting accounts, and I send back a plain-English report ranked by risk with a direct call on what to fix versus what, if anything, is cheaper to rebuild.
 
 If a rescue sprint makes sense, the $1,000 audit fee is credited in full toward a **$2,500 five-business-day fix sprint** ($1,500 net within 14 days), done directly inside your repository with no lock-in. And if the code genuinely calls for a rebuild, you hear that upfront instead of discovering it after weeks of wasted patches.
 
-If you want a straight answer on your own app, [book a free 20-minute triage call](/app-rescue/#contact) and show me what broke before launch.
+If you want a straight answer on your own app, [book a free 20-minute triage call](/services/app-rescue/#contact) and show me what broke before launch.

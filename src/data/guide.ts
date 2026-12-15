@@ -35,41 +35,7 @@ export const guideGroups = [
   },
 ] as const;
 
-const guideGroupsEs: Record<
-  (typeof guideGroups)[number]["id"],
-  { title: string; description: string }
-> = {
-  "get-found": {
-    title: "Cómo aparecer en búsquedas y conseguir clientes",
-    description:
-      "Herramientas para aparecer en los resultados de búsqueda y para que tus clientes puedan reservar o comprar.",
-  },
-  "get-paid": {
-    title: "Cómo cobrar y llevar las cuentas",
-    description:
-      "Herramientas para cobrar, enviar facturas y registrar cuánto ganás y cuánto gastás.",
-  },
-  "day-to-day": {
-    title: "Cómo organizar el día a día",
-    description: "Herramientas para gestionar clientes, pedidos, archivos y el trabajo del equipo.",
-  },
-  "save-time": {
-    title: "Cómo ahorrar tiempo",
-    description:
-      "Formas de copiar y actualizar datos de manera automática en tus aplicaciones, sin que tu equipo tenga que hacerlo.",
-  },
-  "stay-safe": {
-    title: "Cómo proteger tus cuentas",
-    description: "Pasos para proteger tus cuentas y asegurarte de que estén a nombre del negocio.",
-  },
-  concepts: {
-    title: "Conceptos útiles",
-    description: "Explicaciones breves de términos que vas a escuchar cuando compres software.",
-  },
-};
-
-export const getGuideGroups = (locale: Locale) =>
-  locale === "es" ? guideGroups.map(({ id }) => ({ id, ...guideGroupsEs[id] })) : guideGroups;
+export const getGuideGroups = (_locale: Locale = "en") => guideGroups;
 
 export const guideSections = {
   "what-it-is": { en: "What it is", es: "Qué es" },

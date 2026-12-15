@@ -5,13 +5,18 @@ export const en = {
   locale: { format: "en-US", openGraph: "en_US", label: "English" },
   nav: {
     home: "Home",
+    smallBusinesses: "Small businesses",
+    agencies: "Agencies",
+    startups: "Startups",
+    services: "All services",
+    websiteAudit: "Website audit",
+    customTools: "Custom tools",
     projects: "Projects",
     work: "How I work",
     blog: "Blog",
-    guide: "Tools guide",
+    guide: "Business tools guide",
     siteCheck: "Website check",
     notes: "Notes",
-    agencies: "Agencies",
     appRescue: "App rescue",
     atlas: "Build Atlas",
     contact: "Contact",
@@ -31,21 +36,23 @@ export const en = {
     contentsMobile: "Mobile table of contents",
     close: "Close",
     chapters: "Chapters",
-    englishFallback: " (in English)",
+    englishFallback: "",
   },
   footer: {
-    summary: "Websites, tools, and automations for small businesses.",
-    explore: "Explore",
+    summary:
+      "Websites, custom tools, and web and mobile products for small businesses, agencies, and startups.",
+    whoIHelp: "Who I help",
     services: "Services",
+    explore: "Explore",
     connect: "Connect",
   },
   atlas: {
-    indexTitle: "Build Atlas | Hanif Carroll",
+    indexTitle: "Build Atlas: Components for AI-Built Apps | Hanif Carroll",
     entryTitleSuffix: "Build Atlas",
     description:
-      "Software components for AI-built projects: what each part does, when to add it, popular options, and what to tell your coding agent.",
+      "39 production software components for AI-built apps: what each part does, when to add it, popular choices, and prompts for your coding agent.",
     intro:
-      "System design has shared words like database, queue and cache. Building with AI needs the same kind of words for everything else, so you can name what you need and tell an agent to build it. Each entry says what a component is, when you need it, the popular choices, and what to tell your agent.",
+      "System design has shared words like database, queue, and cache. Building with AI needs the same kind of words for everything else, so you can name what you need and tell an agent to build it. Each entry says what a component is, when you need it, the popular choices, and what to tell your agent.",
     problems: "What are you trying to do?",
     searchLabel: "Search components and tools",
     searchPlaceholder: "Search components or tools…",
@@ -63,27 +70,29 @@ export const en = {
     read: "min read",
     author: "About the author",
     authorBio:
-      "Hanif is a freelance software engineer with 9+ years of experience. He builds websites, tools, and automations for small businesses.",
+      "Hanif has been building software since 2017. He builds websites, custom tools, and web and mobile apps for small businesses, agencies, and startups.",
   },
   projectArchive: {
     description:
-      "Work for small businesses, plus apps and products I’ve built: websites, tools, automations, and AI features.",
+      "Client case studies and shipped products across small businesses, startups, and agency-ready web and mobile engineering.",
     intro:
       "Client engagements and independent products — the situation, my decisions, and what I delivered.",
     technologies: "Technologies used:",
     groups: {
       "small-business-work": {
-        label: "Small-business work",
-        description: "Websites, stores, and operations tools for small businesses.",
+        label: "Small-business websites and operations",
+        description:
+          "Websites, online stores, and operations tools built for owner-led businesses.",
       },
       "client-product-work": {
-        label: "Startup and product work",
-        description: "Apps built with founders, from launch to ongoing engineering.",
+        label: "Startup and product launches",
+        description:
+          "Web and mobile apps built with founders, from early prototype to paying customers.",
       },
       "products-experiments": {
-        label: "Products and experiments",
+        label: "Products, tools, and agency showcases",
         description:
-          "Independent products and prototypes built to test an idea through working software.",
+          "Independent products, mobile review tooling, and prototypes built to test ideas through working software.",
       },
     },
   },
@@ -131,41 +140,64 @@ export const en = {
     bookCall: "Book a call",
     bookCallInline: "book a call",
     emailMe: "Email me",
-    emailProblem: "Tell me about a problem",
+    emailProblem: "Tell me about your project",
+    emailSmallBusiness: "Tell me about a problem",
     seeProjects: "See projects",
     seeAppRescue: "See app rescue",
+    seeAgencies: "See agency services",
+    seeStartups: "See startup services",
+    seeSmallBusinesses: "See small-business services",
+    seeServices: "See all services",
   },
   closing: {
-    title: "Need a website, tool, or automation for your business?",
-    body: "Tell me about a problem in your business, or book a call. I’ll look at it for free and tell you how I’d fix it and what it would cost.",
-    agencyPrompt: "Work at an agency?",
+    title: "Have a website, tool, or product you need help with?",
+    body: "Tell me what you're working on, or book a call. I’ll take an initial look and reply with how I’d approach it and what it would cost.",
+    agencyPrompt: "Run a design or product agency?",
     agencyLink: "I also build under your name.",
   },
   service: {
     general:
-      "I learn how a business works, figure out where technology could help, and build or set up what fits. I’m taking on new projects now.",
-    systemsTitle: "Have a project that needs an engineer?",
+      "I learn how your team works, figure out where technology helps most, and build or set up what fits. I’m taking on new projects now.",
+    smallBusinessesTitle: "Need a website, tool, or automation for your business?",
+    smallBusinessesBody:
+      "Tell me about one problem in your business. I’ll look at it for free and reply with how I’d fix it and a fixed price before I start.",
+    agenciesTitle: "Need an engineering partner for a client build?",
+    agenciesBody:
+      "I build websites, React and Next.js web apps, and mobile apps under your agency’s name during U.S. Eastern hours.",
+    startupsTitle: "Building features on a live app or launching something new?",
+    startupsBody:
+      "I partner with founders on ongoing web, iOS, and Android development, new product launches, Stripe billing, and codebase rescue.",
+    systemsTitle: "Have a project that needs a senior engineer?",
     systemsBody:
-      "I work with small businesses from the first conversation through launch and handoff. I’m taking on new projects now.",
-    caseTitle: "Need something like this for your business?",
-    appRescueTitle: "Building an app with AI tools and stuck before launch?",
+      "I work directly with business owners, agencies, and founders from architecture through launch and handoff.",
+    caseTitle: "Need something like this for your team?",
+    appRescueTitle: "Stuck on an AI-built app or an abandoned codebase?",
     appRescueBody:
       "When each edit breaks another page, or authentication, payments, and data aren’t safe to ship yet, I fix the root cause for a fixed price—without rebuilding from scratch.",
   },
-  price: "Projects start at $500, and I quote a fixed price before I start.",
+  price: "Small-business projects start at $500, and I quote a fixed price before I start.",
   date: { lastUpdated: "Last updated" },
   contact: {
-    title: "Tell me about a problem in your business | Hanif Carroll",
+    title: "Tell me about your project | Hanif Carroll",
     description:
-      "Describe a problem in your business. I'll look at it for free and reply with how I'd fix it and what it would cost.",
-    heading: "Tell me about a problem",
+      "Describe your website, custom tool, agency build, or startup product. I'll take an initial look and reply with next steps, or book a call.",
+    heading: "Tell me about your project",
     intro:
-      "Describe what’s going on in your business in a few sentences. I’ll look at it for free and reply by email with how I’d fix it and what it would cost.",
+      "Describe what you’re working on in a few sentences. I’ll take an initial look and reply by email with how I’d approach it and what it would cost.",
     fields: {
       name: "Your name",
       email: "Your email",
-      business: "Business name or website (optional)",
-      message: "What’s the problem?",
+      business: "Company or website (optional)",
+      audience: "What brings you here? (optional)",
+      referral: "How did you hear about me? (optional)",
+      message: "What are you working on?",
+    },
+    audienceOptions: {
+      "": "Choose one (optional)",
+      "small-business": "Small business website, tool, or automation",
+      agency: "Agency web or mobile build",
+      startup: "Startup product build or app rescue",
+      other: "Something else",
     },
     honeypot: "Leave this field empty",
     submit: "Send message",
@@ -175,9 +207,10 @@ export const en = {
     errors: {
       name: "Please enter your name.",
       email: "Please enter a valid email address.",
-      message: "Please describe the problem.",
+      message: "Please describe what you’re working on.",
       nameTooLong: `Please keep your name under ${CONTACT_LIMITS.name} characters.`,
-      businessTooLong: `Please keep the business name or website under ${CONTACT_LIMITS.business} characters.`,
+      businessTooLong: `Please keep the company or website under ${CONTACT_LIMITS.business} characters.`,
+      referralTooLong: `Please keep this under 200 characters.`,
       messageTooLong: `Please keep the message under ${CONTACT_LIMITS.message.toLocaleString("en-US")} characters.`,
     },
     successHeading: "Message sent",

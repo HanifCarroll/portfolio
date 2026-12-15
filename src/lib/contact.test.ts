@@ -22,6 +22,8 @@ const valid = {
   name: "Ana Pérez",
   email: "ana@example.com",
   business: "Pérez Plumbing",
+  audience: "" as const,
+  referral: "",
   message: "Quotes take us a full day to write by hand.",
 };
 
@@ -147,6 +149,8 @@ describe("buildContactEmail", () => {
       name: "a".repeat(CONTACT_LIMITS.name),
       email: `${"e".repeat(240)}@example.com`,
       business: "b".repeat(CONTACT_LIMITS.business),
+      audience: "small-business",
+      referral: "r".repeat(CONTACT_LIMITS.referral),
       message: "m".repeat(CONTACT_LIMITS.message),
       source: "/".repeat(CONTACT_LIMITS.source),
     });

@@ -1,9 +1,13 @@
 export const HONEYPOT_FIELD = "contact_url";
 
+export const CONTACT_AUDIENCES = ["", "small-business", "agency", "startup", "other"] as const;
+export type ContactAudience = (typeof CONTACT_AUDIENCES)[number];
+
 export const CONTACT_LIMITS = {
   name: 200,
   email: 254,
   business: 200,
+  referral: 200,
   message: 5000,
   source: 500,
 } as const;

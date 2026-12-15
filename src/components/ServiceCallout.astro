@@ -1,9 +1,9 @@
 ---
 import { BOOK_CALL_URL } from '../consts';
-import { getDictionary, getLocale, localizedPath } from '../i18n';
+import { getDictionary } from '../i18n';
 import { closingActionsClass, closingBodyClass, closingButtonClass, closingClass, closingLinkClass, closingTitleClass, shellClass } from '../lib/ui';
 
-type Variant = 'general' | 'systemsBuild' | 'appRescue';
+type Variant = 'general' | 'systemsBuild' | 'appRescue' | 'smallBusinesses' | 'agencies' | 'startups';
 type Context = 'blog' | 'case-study' | 'atlas';
 
 interface Props {
@@ -15,33 +15,66 @@ interface Props {
 
 const { variant = 'general', context = 'blog', location, class: className = '' } = Astro.props as Props;
 
-const locale = getLocale(Astro.currentLocale);
-const { closing, service, action } = getDictionary(locale);
+const { closing, service, action } = getDictionary();
 const isCaseStudy = context === 'case-study';
-const isAppRescue = variant === 'appRescue';
-const offer = isAppRescue
-	? { title: service.appRescueTitle, body: service.appRescueBody }
-	: variant === 'systemsBuild'
-		? { title: service.systemsTitle, body: service.systemsBody }
-		: isCaseStudy
-			? { title: service.caseTitle, body: service.systemsBody }
-			: { title: closing.title, body: service.general };
-const primary = isAppRescue
-	? { href: localizedPath('/app-rescue/', locale), label: action.seeAppRescue, event: 'service_page_clicked', external: false }
-	: isCaseStudy
-		? { href: localizedPath('/contact/', locale), label: action.emailProblem, event: 'contact_page_clicked', external: false }
-		: { href: BOOK_CALL_URL, label: action.bookCall, event: 'book_call_clicked', external: true };
-const secondary = isAppRescue
-	? { href: localizedPath('/contact/', locale), label: action.emailProblem, event: 'contact_page_clicked', external: false }
-	: isCaseStudy
-		? { href: BOOK_CALL_URL, label: action.bookCall, event: 'book_call_clicked', external: true }
-		: { href: localizedPath('/projects/', locale), label: action.seeProjects, event: 'service_page_clicked', external: false };
+
+const configByVariant: Record<Variant, {
+	title: string;
+	body: string;
+	primary: { href: string; label: string; event: string; external: boolean };
+	secondary: { href: string; label: string; event: string; external: boolean };
+}> = {
+	appRescue: {
+		title: service.appRescueTitle,
+		body: service.appRescueBody,
+		primary: { href: '/services/app-rescue/', label: action.seeAppRescue, event: 'service_page_clicked', external: false },
+		secondary: { href: '/for/startups/', label: action.seeStartups, event: 'service_page_clicked', external: false },
+	},
+	smallBusinesses: {
+		title: service.smallBusinessesTitle,
+		body: service.smallBusinessesBody,
+		primary: { href: '/for/small-businesses/', label: action.seeSmallBusinesses, event: 'service_page_clicked', external: false },
+		secondary: { href: '/contact/', label: action.emailSmallBusiness, event: 'contact_page_clicked', external: false },
+	},
+	agencies: {
+		title: service.agenciesTitle,
+		body: service.agenciesBody,
+		primary: { href: '/for/agencies/', label: action.seeAgencies, event: 'service_page_clicked', external: false },
+		secondary: { href: BOOK_CALL_URL, label: action.bookCall, event: 'book_call_clicked', external: true },
+	},
+	startups: {
+		title: service.startupsTitle,
+		body: service.startupsBody,
+		primary: { href: '/for/startups/', label: action.seeStartups, event: 'service_page_clicked', external: false },
+		secondary: { href: '/services/app-rescue/', label: action.seeAppRescue, event: 'service_page_clicked', external: false },
+	},
+	systemsBuild: {
+		title: service.systemsTitle,
+		body: service.systemsBody,
+		primary: isCaseStudy
+			? { href: '/contact/', label: action.emailProblem, event: 'contact_page_clicked', external: false }
+			: { href: '/services/', label: action.seeServices, event: 'service_page_clicked', external: false },
+		secondary: { href: BOOK_CALL_URL, label: action.bookCall, event: 'book_call_clicked', external: true },
+	},
+	general: {
+		title: isCaseStudy ? service.caseTitle : closing.title,
+		body: isCaseStudy ? service.systemsBody : service.general,
+		primary: isCaseStudy
+			? { href: '/contact/', label: action.emailProblem, event: 'contact_page_clicked', external: false }
+			: { href: '/services/', label: action.seeServices, event: 'service_page_clicked', external: false },
+		secondary: isCaseStudy
+			? { href: BOOK_CALL_URL, label: action.bookCall, event: 'book_call_clicked', external: true }
+			: { href: '/projects/', label: action.seeProjects, event: 'service_page_clicked', external: false },
+	},
+};
+
+const { title, body, primary, secondary } = configByVariant[variant];
 ---
 
 <section class:list={[closingClass, className]} data-section='closing-cta' aria-labelledby='service-callout-title' data-motion-group>
 	<div class={shellClass} data-motion-item>
-		<h2 id='service-callout-title' class={closingTitleClass}>{offer.title}</h2>
-		<p class={closingBodyClass}>{offer.body}</p>
+		<h2 id='service-callout-title' class={closingTitleClass}>{title}</h2>
+		<p class={closingBodyClass}>{body}</p>
 		<div class={closingActionsClass}>
 			<a
 				class={closingButtonClass}

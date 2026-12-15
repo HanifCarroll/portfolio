@@ -1,24 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getLocale } from '../i18n';
 import { getPublicNotes } from '../lib/notes';
 import { deckClass, itemTitleClass, pageTitleClass, sectionHeadingClass, shellClass } from '../lib/ui';
 import '../styles/notes.css';
 
-const locale = getLocale(Astro.currentLocale);
-const spanish = locale === 'es';
-const title = spanish ? 'Notas' : 'Notes';
-const description = spanish
-	? 'Notas sobre lo que aprendí al desarrollar productos, dirigir mi propio negocio, trabajar con IA, aprender y tratar de vivir de acuerdo con lo que elijo.'
-	: 'Notes on what I’ve learned from building products, running my own business, working with AI, learning, and trying to live an intentional life.';
+const title = 'Notes';
+const description = 'Notes on what I’ve learned from building products, running my own business, working with AI, learning, and trying to live an intentional life.';
 
-const publicSections = getPublicNotes(locale);
+const publicSections = getPublicNotes('en');
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: title,
+	description,
+	url: new URL(Astro.url.pathname, Astro.site).toString(),
+	author: {
+		'@type': 'Person',
+		name: 'Hanif Carroll',
+		url: 'https://www.hanifcarroll.com/',
+	},
+};
 
 ---
 
 <BaseLayout
 	title={`${title} | Hanif Carroll`}
 	description={description}
+	jsonLd={jsonLd}
 	bodyClass='hc-notes'
 	showFooterCta={false}
 >
@@ -30,7 +38,7 @@ const publicSections = getPublicNotes(locale);
 
 		<div class='grid gap-12 lg:grid-cols-12'>
 			<aside class='hidden lg:col-span-4 lg:block xl:col-span-3'>
-				<nav class='hc-notes-toc sticky top-24 max-h-[calc(100svh-8rem)] overflow-y-auto overscroll-contain pb-8 [scrollbar-width:none]' aria-label={spanish ? 'Índice' : 'Table of contents'}>
+				<nav class='hc-notes-toc sticky top-24 max-h-[calc(100svh-8rem)] overflow-y-auto overscroll-contain pb-8 [scrollbar-width:none]' aria-label='Table of contents'>
 					<ul class='m-0 grid list-none p-0'>
 						{publicSections.map((section, sectionIndex) => (
 							<li class={`hc-notes-nav-section${sectionIndex === 0 ? ' is-active' : ''}`} data-notes-section>

@@ -1,5 +1,4 @@
 import type { Locale } from "../../i18n";
-import { es as siteEs } from "../../i18n/es";
 import type { DayMetrics } from "./engine";
 import { TUESDAY_COMPANY } from "./story";
 
@@ -9,8 +8,6 @@ const { name, people, weeklyFieldJobs } = TUESDAY_COMPANY;
 export const ONE_TUESDAY_PATH = "/projects/one-tuesday/";
 
 const mirrorQuestionEn = "Which of these problems show up in your business?";
-const mirrorQuestionEs = "¿Cuáles de estos problemas tenés en tu negocio?";
-const decimalEs = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 const en = {
   title: "One Tuesday, twice",
@@ -156,148 +153,5 @@ const en = {
   },
 };
 
-const es = {
-  title: "One Tuesday: el mismo martes dos veces",
-  kicker: "Proyecto interactivo",
-  company: `${name} es una empresa ficticia de servicios con ${people} personas que hace unos ${weeklyFieldJobs} trabajos a domicilio por semana. A lo largo del día llegan reservas, cambios, pedidos de presupuesto y avisos de problemas.`,
-  old: "Antes de los cambios",
-  new: "Después de los cambios",
-  yes: "Sí",
-  no: "No",
-  booking: `${siteEs.action.bookCall} de 30 min para ver si puedo ayudarte`,
-  duration(minutes: number) {
-    const rounded = Math.round(minutes);
-    if (rounded < 60) return `${rounded} ${rounded === 1 ? "minuto" : "minutos"}`;
-    const hours = Math.floor(rounded / 60);
-    const remainder = rounded % 60;
-    return remainder === 0 ? `${hours} ${hours === 1 ? "hora" : "horas"}` : `${hours} h ${remainder} min`;
-  },
-  hours: (minutes: number) => `${decimalEs.format(minutes / 60)} ${minutes === 60 ? "hora" : "horas"}`,
-  minutesShort: (minutes: number) => `${Math.round(minutes)} min`,
-  hoursShort: (minutes: number) => `${decimalEs.format(minutes / 60)} h`,
-  count: (value: number, total: number) => `${value} de ${total}`,
-  sameRequests: (arrivals: number, end: "." | ":" = ".") => `En las dos simulaciones llegan las mismas ${arrivals} solicitudes y la persona a cargo trabaja sin parar en ambos casos. Solo cambia la forma de trabajar${end}`,
-  reader: {
-    intro: (arrivals: number) => `Seguí las mismas ${arrivals} solicitudes en dos versiones del proceso: primero con la forma de trabajar original y después de incorporar seis cambios.`,
-    heroAlt: "Computadora portátil con la simulación original de One Tuesday",
-    launchNote: "Probá las tres partes del proyecto para ver cómo se acumulan las solicitudes, incorporar cada cambio y comparar las dos formas de trabajar con la misma demanda.",
-    launch: "Iniciá la simulación",
-    old: "El martes antes de los cambios",
-    intake: "Las solicitudes llegan por hilos de email, llamadas, mensajes de texto, visitas en persona y notas adhesivas. Como no hay una persona a cargo de recibirlas, todos se ocupan de una parte.",
-    status: "A veces se responde dos veces a la misma solicitud y a veces nadie responde. Para saber en qué estado está un trabajo, tenés que encontrar a la última persona que se ocupó de él.",
-    day: (arrivals: number) => `En las nueve horas y media de la jornada llegan ${arrivals} solicitudes mientras la persona a cargo trabaja sin parar:`,
-    coordination: "Aunque trabaja sin parar, con el proceso original la persona a cargo dedica la mayor parte del día a buscar solicitudes, volver a cargar datos, reenviar solicitudes y confirmarlas.",
-    build: "Seis cambios en la forma de trabajar",
-    changes: "Cada cambio elimina una causa de trabajo repetido, demora o incertidumbre durante la jornada.",
-    compare: (arrivals: number) => `Dos simulaciones con las mismas ${arrivals} solicitudes`,
-    comparison: (handled: number, carried: number, hours: string) => `Con el proceso rediseñado se atienden ${handled} solicitudes más y quedan ${carried} menos para el día siguiente. La persona a cargo dedica ${hours} menos a la coordinación.`,
-    stress: "La prueba de estrés",
-    stressSetup: "Duplicá la cantidad de solicitudes, simulá la ausencia de la persona a cargo de las asignaciones y desactivá la API de programación de horarios:",
-    assumptions: "Supuestos de la simulación",
-    measure: "Medida",
-    underStress: "En la prueba de estrés",
-    arrivals: "Solicitudes recibidas",
-    handled: "Atendidas",
-    forgotten: "Olvidadas por completo",
-    carried: "Pendientes para el día siguiente",
-    duplicates: "Solicitudes duplicadas",
-    angry: "Llamadas de clientes enojados",
-    average: "Espera promedio hasta recibir respuesta",
-    manual: "Tiempo que la persona a cargo dedica a coordinar",
-    mirrorQuestion: mirrorQuestionEs,
-    instructions: "Respondé sí o no a cada afirmación.",
-    legend: "Problemas que tenés en tu negocio",
-    answered: (value: number | "{answered}", total: number) => `${value} de ${total} afirmaciones respondidas`,
-    closing: "Si tenés estos problemas en tu negocio, empezá por el proceso que genera más demoras o tareas repetidas.",
-    email: "Contame por email cómo trabajás",
-  },
-  chrome: {
-    read: "Leé el relato",
-    intro: "Vas a simular dos veces un martes en esa empresa. La primera vez, las solicitudes están repartidas entre cinco canales y algunas solo quedan en la memoria de una persona. Después vas a incorporar seis cambios en la forma de trabajar, uno por uno.",
-    start: "Empezá la jornada",
-    preferReader: "¿Preferís leer? Pasá al relato",
-    acts: ["Acto I: antes", "Acto II: cambios", "Acto III: después", "Tu negocio"],
-    end: "Fin de la jornada",
-    handled: ["Atendiste ", " de ", " solicitudes."],
-    counts: ({ dropped, complaints, carried }: OutcomeCounts) => [
-      dropped === 1 ? " solicitud quedó olvidada." : " solicitudes quedaron olvidadas.",
-      complaints === 1 ? " cliente llamó enojado." : " clientes llamaron enojados.",
-      carried === 1 ? " queda para el día siguiente." : " quedan para el día siguiente.",
-    ],
-    oldRun: "Así fue tu simulación con el proceso original.",
-    next: "Ahora incorporá seis cambios. En la comparación final, la demanda es la misma en ambas versiones y la persona a cargo trabaja sin parar. Solo cambia la forma de trabajar.",
-    continue: "Mirá qué cambió",
-  },
-  actOne: {
-    section: "Acto I: el martes antes de los cambios",
-    stage: "Acto I: simulá el martes antes de los cambios",
-    time: "Hora del día",
-    handled: "Atendidas",
-    forgotten: "Olvidadas",
-    angry: "Llamadas con enojo",
-    backlog: "Pendientes",
-    busy: "Estás atendiendo una solicitud…",
-    free: "Ya podés atender una solicitud",
-    skip: "Saltá la jornada",
-    demand: "Las solicitudes llegan por cinco canales a la vez.",
-    compactAction: "Fijate cómo se le acumulan las solicitudes a la persona que las atiende.",
-    compactNote: "La jornada simulada dura unos 30 segundos. Podés saltearla con el botón de arriba a la derecha.",
-    action: "Hacé clic en una solicitud para atenderla.",
-    note: "Solo podés atender una por vez. Seguí hasta las 18:12 o saltá la jornada con el botón de arriba a la derecha.",
-    channels: { inbox: "Correo", phone: "Teléfono", text: "Mensajes", walkin: "Visitas", sticky: "Notas adhesivas" },
-    actions: { quote: "Preparando el presupuesto", booking: "Registrando la reserva", change: "Reprogramando", issue: "Reenviando" },
-    kinds: { quote: "presupuesto", booking: "reserva", change: "cambio", issue: "problema" },
-    extra: (total: number) => `+${total} más`,
-    duplicate: "¿duplicada?",
-    complaint: "llamó con enojo",
-  },
-  actTwo: {
-    weeks: "Semanas 1 a 11",
-    title: "Seis cambios, uno por uno",
-    compactIntro: "No hace falta rehacer la plataforma. Hay una decisión por semana. En las cifras de abajo podés ver el efecto de cada decisión.",
-    intro: "No hace falta rehacer la plataforma. Hay una decisión por semana y podés ver en el diagrama qué cambia al aplicar cada una. Seguí bajando.",
-    handled: "atendidas",
-    forgotten: "olvidadas",
-    angry: "llamadas de clientes enojados",
-    average: "espera promedio",
-    coordination: "coordinación",
-    channels: ["Email", "Teléfono", "Mensaje", "Visita", "Nota"],
-    intake: "Ingreso único",
-    queue: "todas en una sola cola",
-    record: "Registro de trabajo",
-    shared: "uno por trabajo · todos lo leen",
-    customers: "Clientes",
-    updates: "les avisamos primero",
-    triage: "Clasificación con IA",
-    exampleKind: "reserva",
-    exampleTime: "mar. a la mañana",
-    dashboard: "Esta semana",
-    dashboardCount: "olvidadas: 0",
-  },
-  actThree: {
-    kicker: "Dos simulaciones del mismo martes",
-    title: "Cómo sería el mismo día con el sistema nuevo",
-    demand: "En las dos simulaciones se usa la misma demanda y la persona a cargo trabaja sin parar en ambos casos. Solo cambia la forma de trabajar.",
-    counts: ({ dropped, carried, complaints }: DayMetrics) => `${dropped} ${dropped === 1 ? "olvidada" : "olvidadas"} · ${carried} para el día siguiente · ${complaints} ${complaints === 1 ? "llamada de un cliente enojado" : "llamadas de clientes enojados"}`,
-    savings: (hours: number) => `En la simulación, con el proceso rediseñado la persona a cargo dedica ${decimalEs.format(hours)} horas menos a la coordinación.`,
-    oldCaption: "El proceso original con la misma demanda.",
-    newCaption: "El proceso rediseñado con la misma demanda.",
-    handled: (count?: number) => count === 1 ? "atendida" : "atendidas",
-    waiting: "en espera",
-    forgotten: (count?: number) => count === 1 ? "olvidada" : "olvidadas",
-    backlog: (count: number) => count === 1 ? "pendiente" : "pendientes",
-    angry: (count: number) => count === 1 ? "llamada de un cliente enojado" : "llamadas de clientes enojados",
-    skip: "Pasá a los resultados",
-    verdict: "El mismo día con los dos procesos:",
-    verdictDetail: (before: DayMetrics, after: DayMetrics, hours: number) => `con el proceso original se atienden ${before.completed} de ${before.arrivals} solicitudes, se olvidan ${before.dropped} y quedan ${before.carried} para el día siguiente. Con el proceso rediseñado se atienden ${after.completed} de ${after.arrivals} solicitudes, se olvidan ${after.dropped} y la persona a cargo dedica ${decimalEs.format(hours)} horas menos a la coordinación en la simulación.`,
-  },
-  mirror: {
-    heading: "Tu negocio",
-    label: "¿Cómo se compara con tu forma de trabajar?",
-    question: mirrorQuestionEs,
-    closing: "Si algo de esto te pasa durante la semana, contame qué parte del trabajo te cuesta cada vez más organizar.",
-    email: "O contame por email cómo es un martes en tu negocio",
-  },
-} satisfies typeof en;
 
-export const getTuesdayCopy = (locale: Locale) => (locale === "es" ? es : en);
+export const getTuesdayCopy = (_locale: Locale = "en") => en;

@@ -1,0 +1,298 @@
+---
+import { Image } from 'astro:assets';
+import Portrait from '../../assets/img/hanif-hero-portrait.jpg';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomeProjects from '../../components/home/HomeProjects.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { BOOK_CALL_URL } from '../../consts';
+import { fridaTestimonial, jiecTestimonial, puntoDePartidaTestimonial } from '../../data/testimonials';
+import { getBlogCatalog } from '../../lib/blog';
+import {
+	buttonClass,
+	deckClass,
+	itemTitleClass,
+	metaClass,
+	pageTitleClass,
+	sectionHeadingClass,
+	shellClass,
+	textLinkClass,
+	titleHoverClass,
+	underlineClass,
+} from '../../lib/ui';
+
+const title = 'Small Business Websites, Tools & Automation | Hanif Carroll';
+const description =
+	'Websites that bring in inquiries, simple systems replacing spreadsheets and WhatsApp, and workflow automations for small businesses. Starting at $500.';
+
+const pillars = [
+	{
+		title: 'Websites',
+		body: 'A new site, or targeted changes to the one you have, so more visitors call, book, or buy instead of leaving without reaching out.',
+		href: '/services/website-audit/',
+		linkLabel: 'See the Website Lead Diagnostic',
+	},
+	{
+		title: 'Tools',
+		body: 'Simple systems for orders, bookings, quotes, or inventory, instead of paper, fragile spreadsheets, and long WhatsApp threads.',
+		href: '/services/custom-tools/',
+		linkLabel: 'See custom tools and automations',
+	},
+	{
+		title: 'Automations',
+		body: 'Your apps and spreadsheets update each other on their own, often with tools you already pay for, so your team stops copying data by hand.',
+		href: '/services/custom-tools/',
+		linkLabel: 'See how automation projects work',
+	},
+];
+
+const work = [
+	{
+		slug: 'desarmadero-la-torre',
+		name: 'Desarmadero La Torre',
+		alt: 'Desarmadero La Torre’s online parts catalog.',
+		body: 'A parts catalog customers could search before calling. The owner came back to map sales and payments into a working prototype.',
+	},
+	{
+		slug: 'online-store-conversion-review',
+		name: 'JIEC Labs',
+		alt: 'The online-store review prepared for JIEC Labs.',
+		body: 'A shopper’s review of a skincare store, then the fixes the owner picked, built and launched on Shopify.',
+	},
+	{
+		slug: 'sales-funnel-solo-coach',
+		name: 'Solo coach',
+		alt: 'The sales funnel planned for a solo coach.',
+		body: 'A step-by-step plan that connected a coach’s posts, emails, and offers. A week later her courses were on sale.',
+	},
+	{
+		slug: 'casa-elaria',
+		name: 'Casa Elaria',
+		alt: 'The Casa Elaria beauty storefront.',
+		body: 'A storefront that tested demand before the brand bought inventory.',
+	},
+];
+
+const quotes = [fridaTestimonial, jiecTestimonial, puntoDePartidaTestimonial];
+
+const guideSlugs = [
+	'show-up-on-chatgpt-and-google-without-learning-seo',
+	'spreadsheet-vs-database-internal-tool',
+	'business-process-mapping-examples',
+	'five-small-business-tasks-worth-automating-with-ai',
+];
+const allPosts = await getBlogCatalog('en');
+const posts = guideSlugs
+	.map((slug) => allPosts.find((post) => post.slug === slug))
+	.filter((post): post is (typeof allPosts)[number] => Boolean(post));
+
+const faqs = [
+	{
+		question: 'How do we figure out whether I need a new tool or just a simpler setup?',
+		answer: 'Start by sending a short description of one problem in your business. I look at how the work happens today for free, then tell you whether setting up existing software, adding an automation, or building something custom makes the most sense—along with a fixed price.',
+	},
+	{
+		question: 'What do small-business projects usually cost?',
+		answer: 'Small-business projects start at $500, and I quote a fixed price before I start. If your website is getting visitors without inquiries, you can also start with the Website Lead Diagnostic ($750 fixed, credited toward implementation).',
+	},
+	{
+		question: 'Will my team own the website, accounts, and data afterward?',
+		answer: 'Yes. Your domain, hosting, software accounts, code, and customer data stay in your business’s name from day one, and I walk your team through how everything works at handoff.',
+	},
+];
+
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		name: 'Small Business Websites, Custom Tools, and Workflow Automations',
+		serviceType: 'Small Business Software and Website Engineering',
+		description,
+		url: 'https://www.hanifcarroll.com/for/small-businesses/',
+		areaServed: ['US', 'AR', 'Worldwide'],
+		provider: {
+			'@type': 'Person',
+			name: 'Hanif Carroll',
+			url: 'https://www.hanifcarroll.com/',
+		},
+		offers: {
+			'@type': 'Offer',
+			priceCurrency: 'USD',
+			price: '500',
+			description: 'Fixed-price small-business websites, internal tools, and workflow automations starting at $500.',
+		},
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: faqs.map(({ question, answer }) => ({
+			'@type': 'Question',
+			name: question,
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: answer,
+			},
+		})),
+	},
+];
+---
+
+<BaseLayout
+	title={title}
+	description={description}
+	jsonLd={jsonLd}
+	footerCtaTitle='Need a website, tool, or automation for your business?'
+	footerCtaBody='Tell me about one problem in your business, or book a call. I’ll look at it for free and tell you how I’d fix it and what it would cost.'
+	footerCtaPrimaryLabel='Tell me about a problem'
+	footerCtaLocation='for_small_businesses_closing'
+	showAgencyPrompt={false}
+>
+	<section class='bg-canvas pt-12 pb-16 lg:pt-20 lg:pb-24' aria-labelledby='smb-title'>
+		<div class:list={[shellClass, 'lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12 xl:gap-16']}>
+			<div class='mb-6 lg:order-2 lg:mb-0 lg:justify-self-end'>
+				<Image
+					src={Portrait}
+					alt='Hanif Carroll'
+					width={260}
+					height={325}
+					densities={[1, 2, 3]}
+					quality={90}
+					fit='cover'
+					loading='eager'
+					class='block aspect-[4/5] w-[92px] rounded-xl object-cover sm:w-[108px] lg:w-[240px] lg:rounded-2xl xl:w-[260px]'
+				/>
+			</div>
+			<div class='min-w-0 lg:order-1'>
+				<p class:list={[metaClass, 'mb-4']}>For small businesses</p>
+				<h1 id='smb-title' class:list={[pageTitleClass, 'max-w-[44rem]']}>
+					I help small businesses work better with technology
+				</h1>
+				<p class:list={[deckClass, 'mt-6']}>
+					Websites that bring in customers, simple tools for orders and bookings, and automations so your team does less copying by hand.
+				</p>
+				<div class='mt-8 flex flex-wrap items-center gap-x-6 gap-y-3'>
+					<a class={buttonClass()} href='/contact/?audience=small-business' data-track-event='contact_page_clicked' data-track-location='for_small_businesses_hero'>
+						Tell me about a problem
+					</a>
+					<a class={textLinkClass} href={BOOK_CALL_URL} target='_blank' rel='noopener noreferrer' data-track-event='book_call_clicked' data-track-location='for_small_businesses_hero'>
+						Book a call
+					</a>
+				</div>
+				<p class='mt-5 mb-0 text-base text-ink-subtle'>
+					Free look at one problem. Fixed price before I start. Projects start at $500.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class='bg-surface-tint py-16 lg:py-24' aria-labelledby='smb-what-title'>
+		<div class={shellClass}>
+			<h2 id='smb-what-title' class={sectionHeadingClass}>What I build</h2>
+			<ul class='m-0 mt-10 grid list-none gap-6 p-0 md:grid-cols-3'>
+				{pillars.map((pillar) => (
+					<li class='flex flex-col justify-between gap-6 rounded-2xl border border-line bg-canvas p-6 sm:p-7'>
+						<div>
+							<h3 class={itemTitleClass}>{pillar.title}</h3>
+							<p class='mt-3 mb-0 text-[1.03125rem] leading-[1.65] text-ink-muted'>{pillar.body}</p>
+						</div>
+						<p class='m-0 border-t border-line pt-4 text-base'>
+							<a class:list={['font-medium text-ink', underlineClass]} href={pillar.href}>{pillar.linkLabel} →</a>
+						</p>
+					</li>
+				))}
+			</ul>
+			<p class='mt-8 mb-0 max-w-[44rem] text-base leading-[1.65] text-ink-muted'>
+				Not sure which you need? <a class:list={['font-medium text-ink', underlineClass]} href='/contact/?audience=small-business'>Tell me about a problem in your business</a>, and I’ll suggest the simplest fix—or try the <a class:list={['font-medium text-ink', underlineClass]} href='/tools/site-check/'>free Google and ChatGPT website check</a> first.
+			</p>
+		</div>
+	</section>
+
+	<section class='bg-canvas py-16 lg:py-24' aria-labelledby='smb-work-title'>
+		<div class={shellClass}>
+			<h2 id='smb-work-title' class={sectionHeadingClass}>Work for small businesses</h2>
+			<div class='mt-10'>
+				<HomeProjects items={work} />
+			</div>
+			<p class='mt-10 mb-0 text-base'>
+				<a class:list={['font-medium text-ink', underlineClass]} href='/projects/#small-business-work'>See all small-business projects</a>
+				{' · '}
+				<a class:list={['font-medium text-ink', underlineClass]} href='/how-i-work/'>How I work</a>
+			</p>
+		</div>
+	</section>
+
+	<section class='bg-surface-tint py-16 lg:py-24' aria-labelledby='smb-quotes-title'>
+		<div class={shellClass}>
+			<h2 id='smb-quotes-title' class={sectionHeadingClass}>What clients say</h2>
+			<div class='mt-10 grid gap-5 lg:grid-cols-3'>
+				{quotes.map((item) => (
+					<figure class='m-0 flex flex-col justify-between gap-6 rounded-2xl border border-line bg-canvas p-6 sm:p-7'>
+						<blockquote class='m-0'>
+							<p class='m-0 text-[1.03125rem] leading-[1.65] text-ink'>“{item.quote}”</p>
+						</blockquote>
+						<figcaption class='border-t border-line pt-4'>
+							<span class='block font-display text-[0.96875rem] font-bold text-ink'>{item.name}</span>
+							<span class='block text-sm text-ink-subtle'>{item.role}</span>
+						</figcaption>
+					</figure>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class='bg-canvas py-16 lg:py-24' aria-labelledby='smb-resources-title'>
+		<div class={shellClass}>
+			<h2 id='smb-resources-title' class={sectionHeadingClass}>Guides and tools for business owners</h2>
+			<p class:list={[deckClass, 'mt-4']}>
+				Plain-English resources you can use on your own before spending anything on software or consulting.
+			</p>
+
+			<div class='mt-8 grid gap-5 md:grid-cols-2'>
+				<a class='group block rounded-2xl border border-line bg-surface-tint p-6 text-inherit no-underline transition-colors hover:border-line-strong sm:p-7' href='/guide/'>
+					<p class={metaClass}>28 plain-English guides</p>
+					<h3 class:list={[itemTitleClass, titleHoverClass, 'mt-2']}>Business tools guide</h3>
+					<p class='mt-2 mb-0 text-base leading-[1.6] text-ink-muted'>
+						Find your problem, compare everyday tools from online booking to password managers, and see what to watch for before buying.
+					</p>
+				</a>
+				<a class='group block rounded-2xl border border-line bg-surface-tint p-6 text-inherit no-underline transition-colors hover:border-line-strong sm:p-7' href='/tools/site-check/'>
+					<p class={metaClass}>Free interactive tool</p>
+					<h3 class:list={[itemTitleClass, titleHoverClass, 'mt-2']}>Google and ChatGPT website check</h3>
+					<p class='mt-2 mb-0 text-base leading-[1.6] text-ink-muted'>
+						Paste your URL to see what search engines and ChatGPT read on your page and the top 3 fixes to make first.
+					</p>
+				</a>
+			</div>
+
+			<ol class='m-0 mt-10 grid list-none gap-6 p-0'>
+				{posts.map((post) => (
+					<li>
+						<a class='group grid items-baseline gap-x-8 gap-y-1.5 text-inherit no-underline md:grid-cols-[minmax(0,1fr)_auto]' href={post.href}>
+							<h3 class:list={[itemTitleClass, titleHoverClass]}>{post.title}</h3>
+							<span class='text-sm text-ink-subtle tabular-nums'><FormattedDate date={post.entry.data.pubDate} /></span>
+							<p class='m-0 max-w-[44rem] text-base leading-[1.6] text-ink-muted'>{post.description}</p>
+						</a>
+					</li>
+				))}
+			</ol>
+			<p class='mt-8 mb-0 text-base'>
+				<a class:list={['font-medium text-ink', underlineClass]} href='/blog/?audience=small-businesses'>More small-business posts</a>
+			</p>
+		</div>
+	</section>
+
+	<section class='bg-canvas pt-4 pb-16 lg:pb-24' aria-labelledby='smb-faq-title'>
+		<div class={shellClass}>
+			<div class='max-w-[46rem]'>
+				<h2 id='smb-faq-title' class={sectionHeadingClass}>Common questions</h2>
+				<div class='mt-8 grid gap-4'>
+					{faqs.map(({ question, answer }, index) => (
+						<details class='rounded-2xl border border-line bg-surface-tint p-5 sm:p-6' open={index === 0}>
+							<summary class='cursor-pointer font-display text-lg font-bold leading-snug text-ink'>{question}</summary>
+							<p class='mt-3 mb-0 text-base leading-[1.65] text-ink-muted'>{answer}</p>
+						</details>
+					))}
+				</div>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

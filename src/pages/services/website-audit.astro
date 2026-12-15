@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomeProjects from '../../components/home/HomeProjects.astro';
+import { BOOK_CALL_URL } from '../../consts';
+import { jiecTestimonial } from '../../data/testimonials';
+import {
+	buttonClass,
+	deckClass,
+	itemTitleClass,
+	metaClass,
+	pageTitleClass,
+	sectionHeadingClass,
+	shellClass,
+	textLinkClass,
+	underlineClass,
+} from '../../lib/ui';
+
+const title = 'Website Lead Diagnostic ($750 Fixed) | Hanif Carroll';
+const description =
+	'Find why your website isn’t turning visitors into inquiries. 3 core pages, tracking, Google and ChatGPT visibility, and top 3 fixes in 5 days.';
+
+const included = [
+	{
+		title: '3 core pages and 1 inquiry journey',
+		body: 'A buyer-perspective walkthrough of your homepage, main service or product page, and contact or booking flow on both phone and desktop.',
+	},
+	{
+		title: 'Tracking and form reliability check',
+		body: 'Verification that contact forms, booking links, phone links, and analytics actually work and capture inquiries without silent errors.',
+	},
+	{
+		title: 'Google and ChatGPT visibility check',
+		body: 'Clear assessment of titles, descriptions, headings, crawl access, structured data, and whether search engines and AI tools understand what you sell.',
+	},
+	{
+		title: 'Top 3 prioritized fixes in 5 business days',
+		body: 'A plain-English written report ranked by impact—yours to hand to your own team, implement yourself, or apply in full as a $750 credit toward my build.',
+	},
+];
+
+const work = [
+	{
+		slug: 'online-store-conversion-review',
+		name: 'JIEC Labs',
+		alt: 'The online-store review prepared for JIEC Labs.',
+		body: 'A shopper’s diagnostic of a skincare store, followed by the fixes the owner picked, built and launched on Shopify.',
+	},
+	{
+		slug: 'sales-funnel-solo-coach',
+		name: 'Solo coach',
+		alt: 'The sales funnel planned for a solo coach.',
+		body: 'A clear plan connecting social posts, email capture, and course offers so visitors had a direct path to buy.',
+	},
+];
+
+const faqs = [
+	{
+		question: 'How does the $750 credit toward implementation work?',
+		answer: 'If you decide to hire me to implement the fixes within 14 days of receiving your diagnostic report, I credit the full $750 toward the implementation quote. If you prefer to have your own team make the edits, the report is yours to keep with no further obligation.',
+	},
+	{
+		question: 'Does this include running ads or A/B tests?',
+		answer: 'No. Most small-business websites do not have the traffic volume for statistical A/B tests, and ads waste money when the landing page itself leaks inquiries. This diagnostic fixes clarity, trust, tracking, and visibility first.',
+	},
+	{
+		question: 'Can I check basic Google and ChatGPT issues myself first?',
+		answer: 'Yes—run your URL through my free Google and ChatGPT website check first. It runs 7 automated checks in seconds with no email required.',
+	},
+];
+
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		name: 'Website Lead Diagnostic',
+		serviceType: 'Website Conversion and Visibility Audit',
+		description,
+		url: 'https://www.hanifcarroll.com/services/website-audit/',
+		areaServed: ['US', 'AR', 'Worldwide'],
+		provider: {
+			'@type': 'Person',
+			name: 'Hanif Carroll',
+			url: 'https://www.hanifcarroll.com/',
+		},
+		offers: {
+			'@type': 'Offer',
+			priceCurrency: 'USD',
+			price: '750',
+			description: 'Fixed-scope 5-day Website Lead Diagnostic, credited in full toward implementation within 14 days.',
+		},
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: faqs.map(({ question, answer }) => ({
+			'@type': 'Question',
+			name: question,
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: answer,
+			},
+		})),
+	},
+];
+---
+
+<BaseLayout
+	title={title}
+	description={description}
+	jsonLd={jsonLd}
+	footerCtaTitle='Want to know why your website isn’t bringing in more inquiries?'
+	footerCtaBody='Send your website URL and what kind of customers you want more of. I’ll confirm whether the 5-day diagnostic is the right fit.'
+	footerCtaPrimaryLabel='Request a diagnostic'
+	footerCtaLocation='website_audit_closing'
+	showAgencyPrompt={false}
+>
+	<section class='bg-canvas pt-12 pb-16 lg:pt-20 lg:pb-24' aria-labelledby='audit-title'>
+		<div class={shellClass}>
+			<p class:list={[metaClass, 'mb-4']}>
+				<a class='text-inherit no-underline hover:text-ink' href='/services/'>Services</a> · Small businesses
+			</p>
+			<h1 id='audit-title' class:list={[pageTitleClass, 'max-w-[46rem]']}>
+				Website Lead Diagnostic
+			</h1>
+			<p class:list={[deckClass, 'mt-6']}>
+				Find out why visitors land on your site and leave without calling, booking, or filling out your form—without paying for a full redesign you may not need.
+			</p>
+			<div class='mt-8 flex flex-wrap items-center gap-x-6 gap-y-3'>
+				<a class={buttonClass()} href='/contact/?audience=small-business' data-track-event='contact_page_clicked' data-track-location='website_audit_hero'>
+					Request a diagnostic
+				</a>
+				<a class={textLinkClass} href={BOOK_CALL_URL} target='_blank' rel='noopener noreferrer' data-track-event='book_call_clicked' data-track-location='website_audit_hero'>
+					Book a call
+				</a>
+				<a class={textLinkClass} href='/tools/site-check/'>
+					Try the free website check first
+				</a>
+			</div>
+			<p class='mt-5 mb-0 text-base text-ink-subtle'>
+				$750 fixed · Delivered in 5 business days · Credited in full toward implementation within 14 days.
+			</p>
+		</div>
+	</section>
+
+	<section class='bg-surface-tint py-16 lg:py-24' aria-labelledby='audit-included-title'>
+		<div class={shellClass}>
+			<h2 id='audit-included-title' class={sectionHeadingClass}>What the 5-day diagnostic covers</h2>
+			<ul class='m-0 mt-10 grid list-none gap-6 p-0 md:grid-cols-2'>
+				{included.map((item) => (
+					<li class='rounded-2xl border border-line bg-canvas p-6 sm:p-7'>
+						<h3 class={itemTitleClass}>{item.title}</h3>
+						<p class='mt-3 mb-0 text-[1.03125rem] leading-[1.65] text-ink-muted'>{item.body}</p>
+					</li>
+				))}
+			</ul>
+			<p class='mt-8 mb-0 text-base text-ink-muted'>
+				Want a quick automated baseline right now? Run your URL through the <a class:list={['font-medium text-ink', underlineClass]} href='/tools/site-check/'>free Google and ChatGPT website check</a> or read <a class:list={['font-medium text-ink', underlineClass]} href='/blog/five-second-website-test-small-businesses/'>the 5-second website test</a>.
+			</p>
+		</div>
+	</section>
+
+	<section class='bg-canvas py-16 lg:py-24' aria-labelledby='audit-examples-title'>
+		<div class={shellClass}>
+			<h2 id='audit-examples-title' class={sectionHeadingClass}>Recent diagnostic and website work</h2>
+			<div class='mt-10'>
+				<HomeProjects items={work} />
+			</div>
+			<figure class='mx-0 mt-12 mb-0 max-w-[44rem] rounded-2xl border border-line bg-surface-tint p-6 sm:p-8'>
+				<blockquote class='m-0'>
+					<p class='m-0 text-[1.0625rem] leading-[1.65] text-ink'>“{jiecTestimonial.quote}”</p>
+				</blockquote>
+				<figcaption class='mt-4 border-t border-line pt-4'>
+					<span class='block font-display text-base font-bold text-ink'>{jiecTestimonial.name}</span>
+					<span class='block text-sm text-ink-subtle'>{jiecTestimonial.role}</span>
+				</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section class='bg-canvas pt-4 pb-16 lg:pb-24' aria-labelledby='audit-faq-title'>
+		<div class={shellClass}>
+			<div class='max-w-[46rem]'>
+				<h2 id='audit-faq-title' class={sectionHeadingClass}>Common questions</h2>
+				<div class='mt-8 grid gap-4'>
+					{faqs.map(({ question, answer }, index) => (
+						<details class='rounded-2xl border border-line bg-surface-tint p-5 sm:p-6' open={index === 0}>
+							<summary class='cursor-pointer font-display text-lg font-bold leading-snug text-ink'>{question}</summary>
+							<p class='mt-3 mb-0 text-base leading-[1.65] text-ink-muted'>{answer}</p>
+						</details>
+					))}
+				</div>
+				<p class='mt-8 mb-0 text-base text-ink-muted'>
+					Back to <a class:list={['font-medium text-ink', underlineClass]} href='/for/small-businesses/'>Small businesses</a> · <a class:list={['font-medium text-ink', underlineClass]} href='/services/'>All services</a>
+				</p>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

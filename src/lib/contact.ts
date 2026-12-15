@@ -3,21 +3,28 @@
 // (workers/contact-mailer/) re-checks what it receives on its own.
 
 import { getDictionary, type Locale } from "../i18n";
-import { CONTACT_LIMITS, HONEYPOT_FIELD } from "./contact-fields";
+import {
+  CONTACT_AUDIENCES,
+  CONTACT_LIMITS,
+  HONEYPOT_FIELD,
+  type ContactAudience,
+} from "./contact-fields";
+
 /** The portfolio-contact-mailer Worker, reached through the Pages service binding `MAILER`. */
 export const MAILER_SEND_URL = "https://mailer/send";
 
 export const SENT_PATH = "/contact/sent/";
-export const contactAction = (locale: Locale) =>
-  locale === "es" ? "/api/contact?locale=es" : "/api/contact";
+export const contactAction = (_locale: Locale = "en") => "/api/contact";
 
-export type ContactField = "name" | "email" | "business" | "message";
+export type ContactField = "name" | "email" | "business" | "referral" | "message";
 export type ContactErrors = Partial<Record<ContactField, string>>;
 
 export interface ContactMessage {
   name: string;
   email: string;
   business: string;
+  audience: ContactAudience;
+  referral: string;
   message: string;
   /** The page on this site the visitor came from, when the form knows it. */
   source: string;
@@ -39,6 +46,9 @@ const text = (fields: FieldSource, name: string) => {
   return typeof value === "string" ? value.trim() : "";
 };
 
+const parseAudience = (value: string): ContactAudience =>
+  (CONTACT_AUDIENCES as readonly string[]).includes(value) ? (value as ContactAudience) : "";
+
 /** Header values (subject, reply-to) must stay on one line. */
 export const stripLineBreaks = (value: string) =>
   value
@@ -52,6 +62,8 @@ export function validateContact(fields: FieldSource, locale: Locale = "en"): Con
     name: text(fields, "name"),
     email: text(fields, "email"),
     business: text(fields, "business"),
+    audience: parseAudience(text(fields, "audience")),
+    referral: text(fields, "referral"),
     message: text(fields, "message"),
     source: stripLineBreaks(text(fields, "source")).slice(0, CONTACT_LIMITS.source),
   };
@@ -68,6 +80,10 @@ export function validateContact(fields: FieldSource, locale: Locale = "en"): Con
 
   if (value.business.length > CONTACT_LIMITS.business) {
     errors.business = contact.errors.businessTooLong;
+  }
+
+  if (value.referral.length > CONTACT_LIMITS.referral) {
+    errors.referral = contact.errors.referralTooLong;
   }
 
   if (!value.message) errors.message = contact.errors.message;
@@ -95,12 +111,18 @@ export interface MailerRequest {
 }
 
 export function buildContactEmail(message: ContactMessage, locale: Locale = "en"): MailerRequest {
+  const { contact } = getDictionary(locale);
   const lines = [
     `Name: ${message.name}`,
     `Email: ${message.email}`,
     `Business: ${message.business || "Not given"}`,
   ];
-  if (locale === "es") lines.push("Contact form: Spanish (/es/contact/)");
+  if (message.audience) {
+    lines.push(`Audience: ${contact.audienceOptions[message.audience]}`);
+  }
+  if (message.referral) {
+    lines.push(`How they heard: ${message.referral}`);
+  }
   if (message.source) lines.push(`Came from: ${message.source}`);
   lines.push("", "Message:", message.message);
 

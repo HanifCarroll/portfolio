@@ -8,7 +8,7 @@ import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/inter/latin-700.css';
-import { getDictionary, pairedPaths } from '../../i18n';
+import { getDictionary } from '../../i18n';
 
 interface Props {
 	title: string;
@@ -22,8 +22,7 @@ interface Props {
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const alternates = pairedPaths(Astro.url.pathname);
-const { seo, locale } = getDictionary(Astro.currentLocale);
+const { seo, locale } = getDictionary();
 
 const { title, socialTitle = title, description, socialDescription = description, image, jsonLd, ogType = 'website', robots } = Astro.props;
 const defaultSocialImage = seo.defaultImage;
@@ -45,11 +44,6 @@ const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION;
 
 <!-- Canonical URL -->
 <link rel='canonical' href={canonicalURL} />
-{alternates && <>
-	<link rel='alternate' hreflang='en' href={new URL(alternates.en, Astro.site)} />
-	<link rel='alternate' hreflang='es' href={new URL(alternates.es, Astro.site)} />
-	<link rel='alternate' hreflang='x-default' href={new URL(alternates.en, Astro.site)} />
-</>}
 <link rel='alternate' type='application/rss+xml' title='Hanif Carroll Blog' href={new URL('/rss.xml', Astro.site)} />
 
 <!-- Primary Meta Tags -->
@@ -72,10 +66,10 @@ const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION;
 {isDefaultSocialImage && <meta property='og:image:height' content='630' />}
 
 <!-- Twitter -->
-<meta property='twitter:card' content='summary_large_image' />
-<meta property='twitter:url' content={Astro.url} />
-<meta property='twitter:title' content={socialTitle} />
-<meta property='twitter:description' content={socialDescription} />
-<meta property='twitter:image' content={fallbackImageURL} />
-<meta property='twitter:image:alt' content={imageAlt} />
+<meta name='twitter:card' content='summary_large_image' />
+<meta name='twitter:url' content={Astro.url} />
+<meta name='twitter:title' content={socialTitle} />
+<meta name='twitter:description' content={socialDescription} />
+<meta name='twitter:image' content={fallbackImageURL} />
+<meta name='twitter:image:alt' content={imageAlt} />
 {structuredData && <script is:inline type='application/ld+json' set:html={structuredData} />}

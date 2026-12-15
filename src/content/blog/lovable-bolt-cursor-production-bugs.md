@@ -87,4 +87,4 @@ Before you invite paying customers or spend another week repeating prompts on th
 - Confirm that production secrets sit only on the server and are absent from git history.
 - Separate staging from production and put automated tests on sign-up and checkout.
 
-If your app already has real users or a launch date ahead and you want a senior engineer to handle that pass directly in your repository, take a look at [my app rescue service](/app-rescue/). Every engagement starts with a 48-hour production audit—so you get a plain-English report ranked by risk and a fixed quote before deciding what to fix.
+If your app already has real users or a launch date ahead and you want a senior engineer to handle that pass directly in your repository, take a look at [my app rescue service](/services/app-rescue/). Every engagement starts with a 48-hour production audit—so you get a plain-English report ranked by risk and a fixed quote before deciding what to fix.
