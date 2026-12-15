@@ -3,21 +3,27 @@ title: "What I'm up to now"
 description: >
   This is a "now page" inspired by Derek Sivers. It's what I'd tell a friend if
   they asked what I'm focused on right now.
-lastUpdated: "November 19th, 2026"
+lastUpdated: "December 15th, 2026"
 ---
 
 ## Work
 
-I’m focused on freelancing: helping small businesses work better with technology through websites, tools, and automations.
+I'm freelancing through HC Studio LLC, splitting my time across small businesses, product agencies, and startups. Most of my client hours right now go into web and mobile product engineering, and I'm also putting more work into writing and SEO so the right people find my site without cold outreach.
 
-## Casamo
+## Side projects
 
-I'm putting most of my personal-project time into [Casamo](https://casamo.app), which helps people evaluate furnished rentals for trips lasting weeks or months. The product is working, and I'm now testing it with people, fixing the problems they find, and improving the design.
+With [Casamo](https://casamo.app), I'm shifting from building features to getting more real people using it. My first organic signups turned out to be people planning group trips, not solo digital nomads like I built it for, so I'm paying close attention to what real users actually do instead of guessing.
 
-## Writing
+On [BA Eventos](https://baeventos.com), I wrapped up the research pipeline that keeps event listings updated on its own, so I'm letting it sit for a bit while I focus on client work and Casamo.
 
-I'm writing more about what I build and learn. Right now, I'm especially interested in how people can give coding agents better tasks and check whether the completed work is correct.
+## Learning Turkish
+
+I'm learning Turkish by re-watching *Leyla ile Mecnun* and building my own study tools around the show. I built [Neden](https://neden.hanifcarroll.com/) so I can click any subtitle word for a grammar and suffix breakdown, and I just folded my flashcards and grammar notes into a single web app built from the show's subtitles. Right now my goal is just understanding the shows I watch and Turkish people I meet in Buenos Aires, not speaking yet.
 
 ## Fitness
 
-My knee is feeling much better, and I'm finally able to run regularly again. I'm rebuilding my strength and cardio, with the goal of returning to ultimate.
+I'm still working through tendon rehab on my tricep and right leg, and both are moving in the right direction. Lifting has been going well, and I'm alternating gym sessions with light cardio and careful morning jogs to see how my right knee holds up.
+
+## Life
+
+Living in Buenos Aires. I cooked arepas at home for the first time recently, and next I want to learn a few Asian rice dishes.
