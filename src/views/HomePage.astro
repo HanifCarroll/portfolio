@@ -69,10 +69,6 @@ const audiences = [
 		body: 'Websites that bring in inquiries, simple systems replacing spreadsheets and WhatsApp, and automations so your team stops copying data by hand.',
 		href: '/for/small-businesses/',
 		cta: 'Explore small-business help',
-		secondaryLinks: [
-			{ href: '/services/website-audit/', label: 'Website audit' },
-			{ href: '/guide/', label: 'Business tools guide' },
-		],
 	},
 	{
 		label: 'Agencies',
@@ -80,10 +76,6 @@ const audiences = [
 		body: 'Marketing sites, React and Next.js web apps, and iOS or Android mobile builds delivered under your agency’s name during U.S. Eastern hours.',
 		href: '/for/agencies/',
 		cta: 'Explore agency builds',
-		secondaryLinks: [
-			{ href: '/projects/callout-flows/', label: 'Screen review map' },
-			{ href: '/services/app-rescue/', label: 'App rescue' },
-		],
 	},
 	{
 		label: 'Startups',
@@ -91,10 +83,6 @@ const audiences = [
 		body: 'Take an early prototype to web, iOS, and Android launch, wire up authentication and Stripe billing, or stabilize a broken AI-built app.',
 		href: '/for/startups/',
 		cta: 'Explore startup engineering',
-		secondaryLinks: [
-			{ href: '/services/app-rescue/', label: 'App rescue' },
-			{ href: '/atlas/', label: 'Build Atlas' },
-		],
 	},
 ];
 
@@ -197,7 +185,7 @@ const blogPosts = featuredPosts
 					<a class='home-primary' href='/contact/' data-track-event='contact_page_clicked' data-track-location='home_hero'>{action.emailProblem}</a>
 					<a class='home-link' href={BOOK_CALL_URL} target='_blank' rel='noopener noreferrer' data-track-event='book_call_clicked' data-track-location='home_hero'>{action.bookCall}</a>
 				</div>
-				<p class='home-note'>Direct with one senior engineer. Fixed-price options available.</p>
+				<p class='home-note'>Free initial look at your project. Fixed-price options available.</p>
 			</div>
 		</section>
 
@@ -214,14 +202,6 @@ const blogPosts = featuredPosts
 							<a class='home-link' href={item.href} data-track-event='service_page_clicked' data-track-location={`home_audience_${item.label.toLowerCase().replace(/\s+/g, '_')}`}>
 								{item.cta} →
 							</a>
-							<p class='home-audience-sublinks'>
-								{item.secondaryLinks.map((sub, index) => (
-									<>
-										{index > 0 && <span aria-hidden='true'> · </span>}
-										<a href={sub.href}>{sub.label}</a>
-									</>
-								))}
-							</p>
 						</div>
 					</li>
 				))}
