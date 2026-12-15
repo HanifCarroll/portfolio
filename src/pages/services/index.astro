@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import Portrait from '../../assets/img/hanif-hero-portrait.jpg';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { BOOK_CALL_URL } from '../../consts';
 import {
@@ -84,21 +86,36 @@ const jsonLd = {
 	showAgencyPrompt={false}
 >
 	<section class='bg-canvas pt-12 pb-16 lg:pt-20 lg:pb-24' aria-labelledby='services-title'>
-		<div class={shellClass}>
-			<p class:list={[metaClass, 'mb-4']}>Services</p>
-			<h1 id='services-title' class:list={[pageTitleClass, 'max-w-[44rem]']}>
-				Clear scopes, fixed prices where possible, and direct senior engineering
-			</h1>
-			<p class:list={[deckClass, 'mt-6']}>
-				Every engagement starts by understanding the real workflow or codebase first. Pick a bounded offer below, or browse by who you’re building for.
-			</p>
-			<div class='mt-8 flex flex-wrap items-center gap-x-6 gap-y-3'>
-				<a class={buttonClass()} href='/contact/' data-track-event='contact_page_clicked' data-track-location='services_index_hero'>
-					Tell me about your project
-				</a>
-				<a class={textLinkClass} href={BOOK_CALL_URL} target='_blank' rel='noopener noreferrer' data-track-event='book_call_clicked' data-track-location='services_index_hero'>
-					Book a call
-				</a>
+		<div class:list={[shellClass, 'lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12 xl:gap-16']}>
+			<div class='mb-6 lg:order-2 lg:mb-0 lg:justify-self-end'>
+				<Image
+					src={Portrait}
+					alt='Hanif Carroll'
+					width={260}
+					height={325}
+					densities={[1, 2, 3]}
+					quality={90}
+					fit='cover'
+					loading='eager'
+					class='block aspect-[4/5] w-[92px] rounded-xl object-cover sm:w-[108px] lg:w-[240px] lg:rounded-2xl xl:w-[260px]'
+				/>
+			</div>
+			<div class='min-w-0 lg:order-1'>
+				<p class:list={[metaClass, 'mb-4']}>Services</p>
+				<h1 id='services-title' class:list={[pageTitleClass, 'max-w-[44rem]']}>
+					Clear scopes, fixed prices where possible, and direct senior engineering
+				</h1>
+				<p class:list={[deckClass, 'mt-6']}>
+					Every engagement starts by understanding the real workflow or codebase first. Pick a bounded offer below, or browse by who you’re building for.
+				</p>
+				<div class='mt-8 flex flex-wrap items-center gap-x-6 gap-y-3'>
+					<a class={buttonClass()} href='/contact/' data-track-event='contact_page_clicked' data-track-location='services_index_hero'>
+						Tell me about your project
+					</a>
+					<a class={textLinkClass} href={BOOK_CALL_URL} target='_blank' rel='noopener noreferrer' data-track-event='book_call_clicked' data-track-location='services_index_hero'>
+						Book a call
+					</a>
+				</div>
 			</div>
 		</div>
 	</section>
