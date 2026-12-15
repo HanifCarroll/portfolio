@@ -28,7 +28,7 @@ In our hypothetical SaaS company, new clients submit spreadsheets containing 50+
 The company initially assumed onboarding ended the moment the technical specialist imported the spreadsheet. Stopping there created a blind spot: if tasks were assigned to ambiguous names, the import was technically complete, but the customer still couldn't use the workspace.
 
 <figure>
-  <img src="/blog/bpm-lifecycle-saas-onboarding/onboarding-boundaries.png" width="1536" height="1024" loading="lazy" alt="Customer onboarding starts with a request and spreadsheet and finishes when the customer successfully tests the setup and confirms the project is usable." />
+  <img src="/blog/bpm-lifecycle-saas-onboarding/onboarding-boundaries.webp" width="1536" height="1024" loading="lazy" alt="Customer onboarding starts with a request and spreadsheet and finishes when the customer successfully tests the setup and confirms the project is usable." />
 </figure>
 
 To manage the workflow, the team established three foundational rules:

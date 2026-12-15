@@ -9,13 +9,31 @@ const atlasHeadingClass = `${sectionHeadingClass} text-[clamp(1.65rem,2.8vw,2.25
 const locale = getLocale(Astro.currentLocale);
 const { atlas: copy, nav } = getDictionary(locale);
 const { problems, sections } = await getAtlasCatalog(locale);
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: nav.atlas,
+	description: copy.description,
+	url: new URL(Astro.url.pathname, Astro.site).toString(),
+	author: {
+		'@type': 'Person',
+		name: 'Hanif Carroll',
+		url: 'https://www.hanifcarroll.com/',
+	},
+};
 ---
 
-<AtlasLayout title={copy.indexTitle} description={copy.description}>
+<AtlasLayout title={copy.indexTitle} description={copy.description} jsonLd={jsonLd}>
 	<header class='pb-[clamp(4rem,8vw,6rem)]'>
 		<h1 class={pageTitleClass}>{nav.atlas}</h1>
 		<p class:list={[deckClass, 'mt-6 max-w-[40rem]']}>
 			{copy.intro}
+		</p>
+		<p class='mt-5 mb-0 flex flex-wrap items-center gap-x-5 gap-y-2 text-base text-ink-muted'>
+			<span>Need engineering help applying these?</span>
+			<a class:list={['font-medium text-ink', underlineClass]} href='/for/startups/'>For startups</a>
+			<a class:list={['font-medium text-ink', underlineClass]} href='/for/agencies/'>For agencies</a>
+			<a class:list={['font-medium text-ink', underlineClass]} href='/services/app-rescue/'>App rescue</a>
 		</p>
 	</header>
 

@@ -2,10 +2,19 @@ export const PROXY_PREFIX = "/_m";
 const ALLOWED_METHODS = new Set(["GET", "POST", "HEAD", "OPTIONS"]);
 const STRIPPED_REQUEST_HEADERS = new Set([
   "authorization",
+  "cdn-loop",
+  "connection",
   "cookie",
   "host",
+  "keep-alive",
   "origin",
+  "proxy-authenticate",
+  "proxy-authorization",
   "referer",
+  "te",
+  "trailer",
+  "transfer-encoding",
+  "upgrade",
   "x-forwarded-host",
 ]);
 
@@ -23,7 +32,8 @@ export function resolvePosthogUpstream(pathname: string, search = ""): string | 
 export function buildUpstreamHeaders(incoming: Headers, requestUrl: URL): Headers {
   const headers = new Headers();
   incoming.forEach((value, key) => {
-    if (!STRIPPED_REQUEST_HEADERS.has(key.toLowerCase())) {
+    const lower = key.toLowerCase();
+    if (!STRIPPED_REQUEST_HEADERS.has(lower) && !lower.startsWith("cf-")) {
       headers.set(key, value);
     }
   });

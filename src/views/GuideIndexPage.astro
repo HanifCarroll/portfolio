@@ -14,7 +14,7 @@ const entries = await getGuideCatalog(locale);
 const byId = new Map(entries.map((entry) => [entry.slug, entry]));
 const defaultGroupId = guideGroups[0]?.id ?? 'get-found';
 const problemItems = guideProblems.map((problem) => {
-	const text = locale === 'es' ? problem.textEs : problem.text;
+	const text = problem.text;
 	const destinations = problem.entries.map((id) => byId.get(id)!);
 	const search = [
 		text,
@@ -32,7 +32,6 @@ const groups = guideGroups
 				...topic,
 				search: [topic.title, topic.summary, ...topic.tools, group.title].join(' ').toLowerCase(),
 			}));
-		if (locale === 'es') topics.sort((a, b) => a.title.localeCompare(b.title, 'es-AR'));
 		return { ...group, entries: topics };
 	})
 	.filter((group) => group.entries.length > 0);
@@ -42,7 +41,6 @@ const jsonLd = {
 	name: copy.title,
 	description: copy.description,
 	url: new URL(Astro.url.pathname, Astro.site).toString(),
-	...(locale === 'es' ? { inLanguage: 'es' } : {}),
 	author: {
 		'@type': 'Person',
 		name: 'Hanif Carroll',

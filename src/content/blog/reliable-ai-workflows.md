@@ -26,7 +26,7 @@ The tools had done what the procedure allowed them to do. The failure was in the
   <figcaption>The workflow multiplied finished-looking outputs before one example had been approved.</figcaption>
 </figure>
 
-### Move approval before production
+## Move approval before production
 
 The workflow should have stopped after one complete video. I needed to decide whether the story worked, whether the pacing felt right, whether the captions were readable, and whether the overall treatment was worth repeating. Only then did it make sense to produce the remaining clips or prepare anything for multiple platforms.
 
@@ -36,7 +36,7 @@ AI reviews the complete recording and recommends a small set of self-contained s
 
 I couldn't have written that procedure perfectly at the beginning because I hadn't yet felt the cost of putting the approval too late.
 
-### Context and procedure solve different problems
+## Context and procedure solve different problems
 
 I've been thinking about two parts of agent performance that I can directly improve: context and procedure. They aren't the only reasons a system can fail, but they're the parts I keep changing as I learn a task.
 
@@ -50,7 +50,7 @@ The first procedure treated a review as something that happened after production
 
 The difficulty is that you often can't see the right order before you've done the task enough times.
 
-### Find the first material failure
+## Find the first material failure
 
 At the beginning, you give the AI the best procedure you have, run it, and inspect what happens. Some parts work. Other parts fail in ways you didn't anticipate. A failed run can show that the model lacked context, but it can also show that the task was too large, a decision came too late, or a stop condition didn't exist.
 
@@ -65,7 +65,7 @@ In this case, the first material failure happened when the process moved beyond 
 
 Then change one part of the procedure. Add the missing source. Split one step into two. Make the model return something you can verify. Move a decision back to a person. Add a stop condition.
 
-### Add one gate, then test again
+## Add one gate, then test again
 
 This is still a working theory. I don't think every failure should become another rule, and I don't think every bad result means the procedure needs another gate. A process can become too rigid when it tries to anticipate every exception.
 

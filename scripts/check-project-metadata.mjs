@@ -12,18 +12,6 @@ const localProjectFiles = readdirSync(projectsDir)
   .filter((file) => file.endsWith(".json"))
   .sort();
 
-const spanishCopy = JSON.parse(readFileSync(join(root, "src/lib/projects.es.json"), "utf8"));
-const detailCopyFields = [
-  "client",
-  "service",
-  "role",
-  "heroAlt",
-  "seoTitle",
-  "seoDescription",
-  "liveCtaLabel",
-  "liveStatusLabel",
-  "repositoryCtaLabel",
-];
 const errors = [];
 
 const toAssetPath = (value) => {
@@ -61,29 +49,6 @@ for (const file of localProjectFiles) {
     errors.push(`${file}: missing case study at ${expectedPath}.`);
   }
 
-  const spanishPage = project.customPage
-    ? join(root, "src/pages/es/projects", `${slug}.astro`)
-    : join(caseStudiesDir, "es", `${slug}.mdx`);
-  const translation = spanishCopy[slug];
-  const requiredCopy = existsSync(spanishPage)
-    ? ["title", "description", ...detailCopyFields.filter((field) => Boolean(project[field]))]
-    : ["title", "description"];
-  for (const field of requiredCopy) {
-    if (typeof translation?.[field] !== "string" || !translation[field].trim()) {
-      errors.push(`${file}: missing Spanish ${field} in projects.es.json.`);
-    }
-  }
-  for (const field of Object.keys(translation ?? {})) {
-    if (
-      field !== "title" &&
-      field !== "description" &&
-      field !== "video" &&
-      !detailCopyFields.includes(field)
-    ) {
-      errors.push(`${file}: unexpected field ${field} in projects.es.json.`);
-    }
-  }
-
   const framedImage = `@src/assets/img/projects/framed/${slug}.png`;
   if (project.images?.hero !== framedImage || project.images?.feature !== framedImage) {
     errors.push(`${file}: images.hero and images.feature must use "${framedImage}".`);
@@ -97,14 +62,14 @@ for (const file of localProjectFiles) {
     }
   }
 
-  for (const video of [project.video, translation?.video].filter(Boolean)) {
+  if (project.video) {
     for (const key of ["src", "poster"]) {
-      const assetPath = toAssetPath(video[key]);
+      const assetPath = toAssetPath(project.video[key]);
       if (!assetPath || !existsSync(assetPath)) {
-        errors.push(`${file}: video.${key} points to missing asset "${video[key]}".`);
+        errors.push(`${file}: video.${key} points to missing asset "${project.video[key]}".`);
       }
     }
-    if (!Number.isInteger(video.duration) || video.duration <= 0) {
+    if (!Number.isInteger(project.video.duration) || project.video.duration <= 0) {
       errors.push(`${file}: video.duration must be a positive whole number of seconds.`);
     }
   }
@@ -127,11 +92,6 @@ for (const file of localProjectFiles) {
       errors.push(`${file}: relatedLinks.${index}.label must be a non-empty string.`);
     }
   }
-}
-
-for (const slug of Object.keys(spanishCopy)) {
-  if (!localProjectFiles.includes(`${slug}.json`))
-    errors.push(`Orphan Spanish project metadata for ${slug}.`);
 }
 
 if (errors.length > 0) {

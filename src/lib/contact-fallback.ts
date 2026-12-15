@@ -4,6 +4,7 @@ import { EMAIL, EMAIL_URL } from "../consts";
 import { getDictionary, type Locale } from "../i18n";
 import { contactAction, type ContactErrors, type ContactField } from "./contact";
 import {
+  CONTACT_AUDIENCES,
   CONTACT_FIELDS,
   CONTACT_LIMITS,
   HONEYPOT_FIELD,
@@ -11,12 +12,14 @@ import {
   TURNSTILE_SCRIPT,
 } from "./contact-fields";
 
-export type ContactFormValues = Record<ContactField | "source", string>;
+export type ContactFormValues = Record<ContactField | "audience" | "source", string>;
 
 export const EMPTY_CONTACT_VALUES: ContactFormValues = {
   name: "",
   email: "",
   business: "",
+  audience: "",
+  referral: "",
   message: "",
   source: "",
 };
@@ -26,6 +29,8 @@ const ECHO_LIMITS: Record<keyof ContactFormValues, number> = {
   name: CONTACT_LIMITS.name * 4,
   email: CONTACT_LIMITS.email * 4,
   business: CONTACT_LIMITS.business * 4,
+  audience: 64,
+  referral: CONTACT_LIMITS.referral * 4,
   message: CONTACT_LIMITS.message * 4,
   source: CONTACT_LIMITS.source,
 };
@@ -48,6 +53,8 @@ export function submittedValues(fields: { get(name: string): unknown }): Contact
     name: read("name"),
     email: read("email"),
     business: read("business"),
+    audience: read("audience"),
+    referral: read("referral"),
     message: read("message"),
     source: read("source"),
   };
@@ -68,9 +75,9 @@ p { margin: 0 0 1rem; }
 .alert { font-weight: 500; }
 form { display: grid; gap: 1.75rem; margin-top: 2.5rem; }
 label { display: block; font-size: 1rem; font-weight: 500; line-height: 1.3; }
-input, textarea { display: block; width: 100%; margin-top: 0.5rem; padding: 0.75rem 1rem; border: 1px solid #504945; border-radius: 0.5rem; background: #fff; color: #282828; font: inherit; line-height: 1.5; }
+input, select, textarea { display: block; width: 100%; margin-top: 0.5rem; padding: 0.75rem 1rem; border: 1px solid #504945; border-radius: 0.5rem; background: #fff; color: #282828; font: inherit; line-height: 1.5; }
 textarea { min-height: 12rem; resize: vertical; }
-input:focus, textarea:focus { border-color: #282828; }
+input:focus, select:focus, textarea:focus { border-color: #282828; }
 [aria-invalid="true"] { border-color: #282828; border-width: 2px; }
 .error { margin: 0.5rem 0 0; font-size: 1rem; font-weight: 500; line-height: 1.4; }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -79,7 +86,7 @@ button:hover, button:focus-visible { background: #504945; }
 @media (min-width: 40rem) { button { width: auto; } }
 a { color: #282828; text-decoration: underline 2px #725a00; text-underline-offset: 0.18em; }
 a:hover, a:focus-visible { text-decoration-color: #f8d651; }
-:is(a, button, input, textarea):focus-visible { outline: 2px solid #282828; outline-offset: 2px; }
+:is(a, button, input, select, textarea):focus-visible { outline: 2px solid #282828; outline-offset: 2px; }
 .more { margin-top: 2.5rem; font-size: 1rem; color: #504945; }
 `;
 
@@ -118,6 +125,11 @@ ${errorLine(name, errors)}
 </div>`,
   ).join("\n");
 
+  const audienceOptions = CONTACT_AUDIENCES.map(
+    (option) =>
+      `<option value="${option}"${values.audience === option ? " selected" : ""}>${escapeHtml(contact.audienceOptions[option])}</option>`,
+  ).join("\n");
+
   return `<!doctype html>
 <html lang="${locale}">
 <head>
@@ -131,8 +143,19 @@ ${errorLine(name, errors)}
 <main>
 <h1>${escapeHtml(heading)}</h1>
 ${alert}
-<form method="post" action="${contactAction(locale)}"${locale === "es" ? " novalidate" : ""}>
+<form method="post" action="${contactAction(locale)}">
 ${inputs}
+<div>
+<label for="contact-audience">${escapeHtml(contact.fields.audience)}</label>
+<select id="contact-audience" name="audience">
+${audienceOptions}
+</select>
+</div>
+<div>
+<label for="contact-referral">${escapeHtml(contact.fields.referral)}</label>
+<input id="contact-referral" name="referral" type="text" maxlength="${CONTACT_LIMITS.referral}" value="${escapeHtml(values.referral)}"${describedBy("referral", errors)}>
+${errorLine("referral", errors)}
+</div>
 <div>
 <label for="contact-message">${escapeHtml(contact.fields.message)}</label>
 <textarea id="contact-message" name="message" rows="7" required maxlength="${CONTACT_LIMITS.message}"${describedBy("message", errors)}>

@@ -17,11 +17,23 @@ const guidePath = localizedPath('/guide/', locale);
 const group = getGuideGroups(locale).find(({ id }) => id === entry.data.group)!;
 const problems = guideProblems.filter((problem) => (problem.entries as readonly string[]).includes(slug));
 const jumpSections = (['what-it-is', 'when-you-need-it', 'popular-choices', 'what-to-watch-for', 'what-i-can-help-with'] as const).map(
-	(id) => ({ id, label: guideSections[id][locale] }),
+	(id) => ({ id, label: guideSections[id].en }),
 );
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Article',
+	headline: entry.data.title,
+	description: entry.data.description,
+	url: new URL(Astro.url.pathname, Astro.site).toString(),
+	author: {
+		'@type': 'Person',
+		name: 'Hanif Carroll',
+		url: 'https://www.hanifcarroll.com/',
+	},
+};
 ---
 
-<BaseLayout title={`${entry.data.seoTitle} | Hanif Carroll`} description={entry.data.description}>
+<BaseLayout title={`${entry.data.seoTitle} | Hanif Carroll`} description={entry.data.description} jsonLd={jsonLd}>
 	<div class:list={[shellClass, 'pt-12 pb-[clamp(6rem,12vw,10rem)] lg:pt-20']}>
 		<article class='max-w-[46rem]'>
 			<p class:list={[metaClass, 'mb-4']}>
@@ -40,7 +52,7 @@ const jumpSections = (['what-it-is', 'when-you-need-it', 'popular-choices', 'wha
 					{copy.problems}
 				</h2>
 				<ul class='m-0 list-disc pl-5 font-sans text-base leading-[1.65] text-ink marker:text-ink-subtle'>
-					{problems.map((problem) => <li class='my-1.5'>{locale === 'es' ? problem.textEs : problem.text}</li>)}
+					{problems.map((problem) => <li class='my-1.5'>{problem.text}</li>)}
 				</ul>
 			</section>
 
@@ -72,8 +84,10 @@ const jumpSections = (['what-it-is', 'when-you-need-it', 'popular-choices', 'wha
 				</p>
 			</div>
 
-			<p class='mt-6 mb-0 font-sans text-base'>
+			<p class='mt-6 mb-0 flex flex-wrap items-center gap-x-5 gap-y-2 font-sans text-base'>
 				<a class:list={['font-medium text-ink', underlineClass]} href={guidePath}>← {copy.allTopics}</a>
+				<a class:list={['font-medium text-ink', underlineClass]} href='/services/custom-tools/'>Custom tools and automations</a>
+				<a class:list={['font-medium text-ink', underlineClass]} href='/for/small-businesses/'>For small businesses</a>
 			</p>
 
 			<nav class='mt-[clamp(3.5rem,7vw,5rem)] grid gap-4 font-sans text-base sm:grid-cols-2' aria-label={copy.pagination}>

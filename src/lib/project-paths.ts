@@ -8,14 +8,11 @@ export interface CaseStudyPageProps {
   caseStudy: CollectionEntry<"caseStudies">;
 }
 
-export async function getCaseStudyPaths(locale: Locale) {
-  const caseStudies = await getCollection(
-    "caseStudies",
-    ({ id }) => id.startsWith("es/") === (locale === "es"),
-  );
+export async function getCaseStudyPaths(_locale: Locale = "en") {
+  const caseStudies = await getCollection("caseStudies");
 
   return caseStudies.map((caseStudy) => {
-    const slug = locale === "es" ? caseStudy.id.slice(3) : caseStudy.id;
+    const slug = caseStudy.id;
     const project = getProject(slug);
     if (!project) throw new Error(`Missing project metadata for case study "${caseStudy.id}".`);
 

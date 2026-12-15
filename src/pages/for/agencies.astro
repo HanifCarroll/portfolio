@@ -1,0 +1,250 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomeProjects from '../../components/home/HomeProjects.astro';
+import { BOOK_CALL_URL, EMAIL_URL } from '../../consts';
+import { testimonials } from '../../data/testimonials';
+import {
+	buttonClass,
+	deckClass,
+	itemTitleClass,
+	metaClass,
+	pageTitleClass,
+	sectionHeadingClass,
+	shellClass,
+	textLinkClass,
+	underlineClass,
+} from '../../lib/ui';
+
+const title = 'White-Label Web & App Dev for Agencies | Hanif Carroll';
+const description =
+	'White-label websites, React and Next.js web apps, and Expo mobile builds delivered under your agency’s name in U.S. Eastern hours.';
+
+const capabilities = [
+	{
+		title: 'Sites and apps from Figma',
+		body: 'Pixel-accurate websites, Shopify storefronts, and React, Next.js, or Astro builds implemented directly from your design files through launch.',
+	},
+	{
+		title: 'Mobile apps with browser reviews',
+		body: 'React Native and Expo builds for iOS and Android, paired with an interactive screen map so your team and clients leave pinned comments in any browser without TestFlight or APKs.',
+	},
+	{
+		title: 'Extensions, integrations, and rescues',
+		body: 'Adding features, third-party APIs, Stripe billing, or stepping in to stabilize a live or inherited client codebase when deadlines tighten.',
+	},
+];
+
+const standards = [
+	{
+		title: 'Under your name or embedded',
+		body: 'Stay completely behind the scenes with your team managing the client, or join your Slack, Jira, and client calls as an embedded senior engineer.',
+	},
+	{
+		title: 'U.S. Eastern hours',
+		body: 'Based in Buenos Aires (UTC-3), overlapping your workday for design reviews, quick questions, and same-day turnaround.',
+	},
+	{
+		title: 'Mutual NDA and clean handoff',
+		body: 'Every commit lands in your agency’s or client’s GitHub repository with readable TypeScript, automated checks, and zero agency lock-in.',
+	},
+];
+
+const work = [
+	{
+		slug: 'callout-flows',
+		name: 'Callout interactive screen map',
+		alt: 'Callout interactive screen map for reviewing mobile app builds.',
+		body: 'A browser-based review map for real iOS and Android screens, motion clips, and pinned client comments without beta installs.',
+	},
+	{
+		slug: 'palabruno',
+		name: 'Palabruno',
+		alt: 'Palabruno’s Spanish reader on desktop and mobile.',
+		body: 'Web, iOS, and Android apps taken from prototype to the App Store and Play Store in under two months.',
+	},
+	{
+		slug: 'genrupt',
+		name: 'Genrupt',
+		alt: 'Genrupt’s project grid for Amazon sellers.',
+		body: 'Full-stack product engineering, shared organization accounts, and Stripe billing for a SaaS app’s first 200 paying customers.',
+	},
+	{
+		slug: 'online-store-conversion-review',
+		name: 'JIEC Labs',
+		alt: 'The online-store review prepared for JIEC Labs.',
+		body: 'Custom Shopify storefront architecture and guided product assessment shipped cleanly to production.',
+	},
+];
+
+const markis = testimonials.find(({ name }) => name === 'Markis Zarate')!;
+const sarah = testimonials.find(({ name }) => name === 'Sarah Hibner')!;
+
+const faqs = [
+	{
+		question: 'How do agency engagements typically start?',
+		answer: 'Most agencies start with one bounded build or a clearly scoped milestone so we can verify communication, code quality, and turnaround speed before committing to larger projects.',
+	},
+	{
+		question: 'Will you sign our NDA and work under our agency’s brand?',
+		answer: 'Yes. Send your NDA or ask for my mutual NDA before sharing client files. I can work strictly white-label behind your producer or join client channels under your agency’s name.',
+	},
+	{
+		question: 'What stacks do you build in?',
+		answer: 'TypeScript, React, Next.js, Astro, Tailwind CSS, React Native and Expo for iOS and Android, Cloudflare Workers and Pages, Node.js, Postgres, Supabase, Stripe, and Shopify themes.',
+	},
+];
+
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		name: 'White-Label Web and Mobile App Development for Agencies',
+		serviceType: 'White-Label Software Engineering',
+		description,
+		url: 'https://www.hanifcarroll.com/for/agencies/',
+		areaServed: ['US', 'CA', 'EU', 'Worldwide'],
+		provider: {
+			'@type': 'Person',
+			name: 'Hanif Carroll',
+			url: 'https://www.hanifcarroll.com/',
+		},
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: faqs.map(({ question, answer }) => ({
+			'@type': 'Question',
+			name: question,
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: answer,
+			},
+		})),
+	},
+];
+---
+
+<BaseLayout
+	title={title}
+	description={description}
+	jsonLd={jsonLd}
+	footerCtaTitle='Have a client build you need engineering help with?'
+	footerCtaBody='Send over the scope or Figma link, or book a quick intro call. I’ll reply within one business day with availability and a clear estimate.'
+	footerCtaPrimaryLabel='Tell me about the build'
+	footerCtaLocation='for_agencies_closing'
+	showAgencyPrompt={false}
+>
+	<section class='bg-canvas pt-12 pb-16 lg:pt-20 lg:pb-24' aria-labelledby='agencies-title'>
+		<div class={shellClass}>
+			<p class:list={[metaClass, 'mb-4']}>For design and product agencies</p>
+			<h1 id='agencies-title' class:list={[pageTitleClass, 'max-w-[48rem]']}>
+				Websites, web apps, and mobile builds under your agency’s name
+			</h1>
+			<p class:list={[deckClass, 'mt-6']}>
+				I partner with agencies that sell digital products and websites without carrying a full-time engineering bench. Your client deals with your team; I handle the build from Figma through launch.
+			</p>
+			<div class='mt-8 flex flex-wrap items-center gap-x-6 gap-y-3'>
+				<a class={buttonClass()} href='/contact/?audience=agency' data-track-event='contact_page_clicked' data-track-location='for_agencies_hero'>
+					Tell me about a build
+				</a>
+				<a class={textLinkClass} href={BOOK_CALL_URL} target='_blank' rel='noopener noreferrer' data-track-event='book_call_clicked' data-track-location='for_agencies_hero'>
+					Book an intro call
+				</a>
+				<a class={textLinkClass} href={EMAIL_URL} data-track-event='mailto_clicked' data-track-location='for_agencies_hero'>
+					Email directly
+				</a>
+			</div>
+			<p class='mt-5 mb-0 text-base text-ink-subtle'>
+				Senior engineer since 2017 · Based in Buenos Aires · Working U.S. Eastern hours · Mutual NDA first.
+			</p>
+		</div>
+	</section>
+
+	<section class='bg-surface-tint py-16 lg:py-24' aria-labelledby='agencies-scope-title'>
+		<div class={shellClass}>
+			<h2 id='agencies-scope-title' class={sectionHeadingClass}>What I take on</h2>
+			<ul class='m-0 mt-10 grid list-none gap-6 p-0 md:grid-cols-3'>
+				{capabilities.map((item) => (
+					<li class='rounded-2xl border border-line bg-canvas p-6 sm:p-7'>
+						<h3 class={itemTitleClass}>{item.title}</h3>
+						<p class='mt-3 mb-0 text-[1.03125rem] leading-[1.65] text-ink-muted'>{item.body}</p>
+					</li>
+				))}
+			</ul>
+
+			<div class='mt-8 rounded-2xl border border-line bg-canvas p-6 sm:p-8'>
+				<p class={metaClass}>Client review experience</p>
+				<h3 class:list={[itemTitleClass, 'mt-2']}>Review mobile builds in a browser—no TestFlight or APKs</h3>
+				<p class='mt-3 mb-0 max-w-[46rem] text-base leading-[1.65] text-ink-muted'>
+					For mobile projects, your team and your clients can open <a class:list={['font-medium text-ink', underlineClass]} href='https://demo-map.hanifcarroll.com/' target='_blank' rel='noopener noreferrer'>an interactive screen map</a> in any browser to inspect real iOS and Android screens, short animations, and app icons and leave pinned feedback directly on each screen.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class='bg-canvas py-16 lg:py-24' aria-labelledby='agencies-how-title'>
+		<div class={shellClass}>
+			<h2 id='agencies-how-title' class={sectionHeadingClass}>Built to fit how agencies deliver</h2>
+			<ul class='m-0 mt-10 grid list-none gap-8 p-0 md:grid-cols-3'>
+				{standards.map((item) => (
+					<li>
+						<h3 class={itemTitleClass}>{item.title}</h3>
+						<p class='mt-3 mb-0 text-[1.03125rem] leading-[1.65] text-ink-muted'>{item.body}</p>
+					</li>
+				))}
+			</ul>
+			<p class='mt-8 mb-0 text-base text-ink-muted'>
+				Inherited a broken client app or stalled vendor repo? <a class:list={['font-medium text-ink', underlineClass]} href='/services/app-rescue/'>See fixed-price App Rescue</a> (48-hour audit and 5-day stabilization sprint) or read <a class:list={['font-medium text-ink', underlineClass]} href='/how-i-work/'>how I work</a>.
+			</p>
+		</div>
+	</section>
+
+	<section class='bg-surface-tint py-16 lg:py-24' aria-labelledby='agencies-quotes-title'>
+		<div class={shellClass}>
+			<h2 id='agencies-quotes-title' class={sectionHeadingClass}>What agency and design leaders say</h2>
+			<div class='mt-10 grid gap-6 md:grid-cols-2'>
+				{[markis, sarah].map((item) => (
+					<figure class='m-0 flex flex-col justify-between gap-6 rounded-2xl border border-line bg-canvas p-6 sm:p-8'>
+						<blockquote class='m-0'>
+							<p class='m-0 text-[1.0625rem] leading-[1.65] text-ink'>“{item.quote}”</p>
+						</blockquote>
+						<figcaption class='border-t border-line pt-4'>
+							<span class='block font-display text-base font-bold text-ink'>{item.name}</span>
+							<span class='block text-sm text-ink-subtle'>{item.role}</span>
+						</figcaption>
+					</figure>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class='bg-canvas py-16 lg:py-24' aria-labelledby='agencies-work-title'>
+		<div class={shellClass}>
+			<h2 id='agencies-work-title' class={sectionHeadingClass}>Selected engineering builds</h2>
+			<div class='mt-10'>
+				<HomeProjects items={work} />
+			</div>
+			<p class='mt-10 mb-0 text-base'>
+				<a class:list={['font-medium text-ink', underlineClass]} href='/projects/'>See all projects</a>
+				{' · '}
+				<a class:list={['font-medium text-ink', underlineClass]} href='/atlas/'>Explore Build Atlas (architecture reference)</a>
+			</p>
+		</div>
+	</section>
+
+	<section class='bg-canvas pt-4 pb-16 lg:pb-24' aria-labelledby='agencies-faq-title'>
+		<div class={shellClass}>
+			<div class='max-w-[46rem]'>
+				<h2 id='agencies-faq-title' class={sectionHeadingClass}>Common questions</h2>
+				<div class='mt-8 grid gap-4'>
+					{faqs.map(({ question, answer }, index) => (
+						<details class='rounded-2xl border border-line bg-surface-tint p-5 sm:p-6' open={index === 0}>
+							<summary class='cursor-pointer font-display text-lg font-bold leading-snug text-ink'>{question}</summary>
+							<p class='mt-3 mb-0 text-base leading-[1.65] text-ink-muted'>{answer}</p>
+						</details>
+					))}
+				</div>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

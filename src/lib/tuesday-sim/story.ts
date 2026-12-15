@@ -7,7 +7,6 @@ import {
   type InterventionId,
   type StressConfig,
 } from "./engine";
-import { assumptionsEs, chaptersEs, readoutsEs, statementsEs } from "./story.es";
 
 export const TUESDAY_SEED = 42;
 
@@ -133,14 +132,7 @@ const englishStory = {
   assumptions: ASSUMPTIONS,
 };
 
-const spanishStory = {
-  chapters: TUESDAY_CHAPTERS.map(({ id }) => ({ id, ...chaptersEs[id] })),
-  statements: statementsEs,
-  readouts: TUESDAY_MIRROR_READOUTS.map(({ min, max }, i) => ({ min, max, ...readoutsEs[i] })),
-  assumptions: assumptionsEs,
-};
-
-export const getTuesdayStory = (locale: Locale) => (locale === "es" ? spanishStory : englishStory);
+export const getTuesdayStory = (_locale: Locale = "en") => englishStory;
 
 export const TUESDAY_CREW = ["Dee", "Marco", "Priya"] as const;
 

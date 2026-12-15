@@ -68,8 +68,7 @@ const guideGroupsEs: Record<
   },
 };
 
-export const getGuideGroups = (locale: Locale) =>
-  locale === "es" ? guideGroups.map(({ id }) => ({ id, ...guideGroupsEs[id] })) : guideGroups;
+export const getGuideGroups = (_locale: Locale = "en") => guideGroups;
 
 export const guideSections = {
   "what-it-is": { en: "What it is", es: "Qué es" },

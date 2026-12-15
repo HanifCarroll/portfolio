@@ -41,4 +41,4 @@ Getting stuck at 90% isn't wasted time. A working prototype shows an engineer th
 
 In most cases, an engineer can audit what you already built, secure the authentication, data, payments, and forms, fix the root bugs, and get the site onto your real domain.
 
-I help founders and business owners do this at fixed prices through my [App Rescue](/app-rescue/) page. If you have an AI-built site or tool that's stuck, send me your URL and a quick note on what is breaking through my [contact page](/contact/). I'll take a look and tell you honestly whether your project needs a DIY fix, a targeted rescue, or an off-the-shelf tool instead.
+I help founders and business owners do this at fixed prices through my [App Rescue](/services/app-rescue/) page. If you have an AI-built site or tool that's stuck, send me your URL and a quick note on what is breaking through my [contact page](/contact/). I'll take a look and tell you honestly whether your project needs a DIY fix, a targeted rescue, or an off-the-shelf tool instead.

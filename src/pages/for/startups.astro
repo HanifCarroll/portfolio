@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomeProjects from '../../components/home/HomeProjects.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { BOOK_CALL_URL } from '../../consts';
+import { testimonials } from '../../data/testimonials';
+import { getBlogCatalog } from '../../lib/blog';
+import {
+	buttonClass,
+	deckClass,
+	itemTitleClass,
+	metaClass,
+	pageTitleClass,
+	sectionHeadingClass,
+	shellClass,
+	textLinkClass,
+	titleHoverClass,
+	underlineClass,
+} from '../../lib/ui';
+
+const title = 'Product Engineering for Startups & Founders | Hanif Carroll';
+const description =
+	'Senior full-stack engineering for startup founders: ship web, iOS, and Android apps, wire up auth and Stripe billing, or rescue stalled codebases.';
+
+const tracks = [
+	{
+		title: 'MVP and cross-platform launches',
+		body: 'Take an early concept or prototype to a live web, iOS, and Android product—built cleanly with TypeScript, React, Next.js, Expo, Supabase, or Cloudflare.',
+		href: '/contact/?audience=startup',
+		linkLabel: 'Discuss your product build',
+	},
+	{
+		title: 'Production hardening and billing',
+		body: 'Shared organization accounts, row-level security, Stripe subscriptions and credit billing, staging/production splits, and automated tests on critical flows.',
+		href: '/services/',
+		linkLabel: 'See engineering services',
+	},
+	{
+		title: 'Fixed-price app rescue',
+		body: 'Stuck on an AI-built app (Lovable, Bolt, Cursor, Replit) or an abandoned vendor codebase? Start with a 48-hour repo audit ($1,000, credited in full) and a 5-day rescue sprint ($2,500).',
+		href: '/services/app-rescue/',
+		linkLabel: 'See App Rescue details',
+	},
+];
+
+const work = [
+	{
+		slug: 'genrupt',
+		name: 'Genrupt',
+		alt: 'Genrupt’s project grid for Amazon sellers.',
+		body: 'AI image and video workflows, shared organization accounts, and Stripe credit billing for a startup’s first 200 paying customers.',
+	},
+	{
+		slug: 'palabruno',
+		name: 'Palabruno',
+		alt: 'Palabruno’s Spanish reader on desktop and mobile.',
+		body: 'Web, iOS, and Android apps for Spanish teachers and students taken from prototype to the App Store and Play Store in under two months.',
+	},
+	{
+		slug: 'mucho-hangouts',
+		name: 'Mucho Hangouts',
+		alt: 'Mucho Hangouts product preview.',
+		body: 'Fractional engineering leadership and reliability work on a live consumer social app.',
+	},
+	{
+		slug: 'ba-eventos',
+		name: 'BA Eventos',
+		alt: 'BA Eventos on a phone.',
+		body: 'An independent shipped product for searching Buenos Aires events by mood, neighborhood, and time.',
+	},
+];
+
+const michael = testimonials.find(({ name }) => name === 'Michael Shackelford')!;
+const valentin = testimonials.find(({ name }) => name === 'Valentin Zach')!;
+
+const startupSlugs = [
+	'rescue-or-rebuild-ai-built-app',
+	'lovable-bolt-cursor-production-bugs',
+	'reliable-ai-workflows',
+	'give-ai-agents-tools-to-verify-their-own-work',
+];
+const allPosts = await getBlogCatalog('en');
+const posts = startupSlugs
+	.map((slug) => allPosts.find((post) => post.slug === slug))
+	.filter((post): post is (typeof allPosts)[number] => Boolean(post));
+
+const faqs = [
+	{
+		question: 'Should we rescue our existing prototype or rebuild from scratch?',
+		answer: 'Most stalled prototypes already have usable screens and flows; the blockers sit in permissions, database rules, Stripe webhooks, or deploys. A 48-hour repo audit ($1,000) gives you a straight fix-vs.-rebuild verdict and a fixed scope before you spend more.',
+	},
+	{
+		question: 'Do you build mobile apps as well as web apps?',
+		answer: 'Yes. I ship web apps alongside React Native and Expo apps for both the App Store and Google Play, and I share an interactive browser screen map during builds so you can review flows without beta installs.',
+	},
+	{
+		question: 'Who owns the repository, cloud accounts, and IP?',
+		answer: 'You do. All work happens directly inside your GitHub organization, database, Stripe, and store accounts under a mutual NDA, with written handoff notes so any engineer you hire later can step right in.',
+	},
+];
+
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		name: 'Product Engineering and App Rescue for Startups',
+		serviceType: 'Startup Full-Stack Software Engineering',
+		description,
+		url: 'https://www.hanifcarroll.com/for/startups/',
+		areaServed: ['US', 'CA', 'EU', 'Worldwide'],
+		provider: {
+			'@type': 'Person',
+			name: 'Hanif Carroll',
+			url: 'https://www.hanifcarroll.com/',
+		},
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: faqs.map(({ question, answer }) => ({
+			'@type': 'Question',
+			name: question,
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: answer,
+			},
+		})),
+	},
+];
+---
+
+<BaseLayout
+	title={title}
+	description={description}
+	jsonLd={jsonLd}
+	footerCtaTitle='Building or stabilizing a product?'
+	footerCtaBody='Tell me where the product stands today, or book a call. We’ll map out the shortest path to a reliable launch.'
+	footerCtaPrimaryLabel='Tell me about your product'
+	footerCtaLocation='for_startups_closing'
+	showAgencyPrompt={false}
+>
+	<section class='bg-canvas pt-12 pb-16 lg:pt-20 lg:pb-24' aria-labelledby='startups-title'>
+		<div class={shellClass}>
+			<p class:list={[metaClass, 'mb-4']}>For startups and founders</p>
+			<h1 id='startups-title' class:list={[pageTitleClass, 'max-w-[46rem]']}>
+				Senior engineering to launch and stabilize your product
+			</h1>
+			<p class:list={[deckClass, 'mt-6']}>
+				Take an early prototype to web, iOS, and Android launch, wire up authentication and Stripe billing, or rescue a stalled AI-built or agency codebase—working directly with one senior engineer.
+			</p>
+			<div class='mt-8 flex flex-wrap items-center gap-x-6 gap-y-3'>
+				<a class={buttonClass()} href={BOOK_CALL_URL} target='_blank' rel='noopener noreferrer' data-track-event='book_call_clicked' data-track-location='for_startups_hero'>
+					Book a call
+				</a>
+				<a class={textLinkClass} href='/services/app-rescue/' data-track-event='service_page_clicked' data-track-location='for_startups_hero_rescue'>
+					Need to fix a broken app? See App Rescue
+				</a>
+			</div>
+			<p class='mt-5 mb-0 text-base text-ink-subtle'>
+				Building software since 2017 · U.S. Eastern hours · 100% ownership in your own GitHub and cloud accounts.
+			</p>
+		</div>
+	</section>
+
+	<section class='bg-surface-tint py-16 lg:py-24' aria-labelledby='startups-tracks-title'>
+		<div class={shellClass}>
+			<h2 id='startups-tracks-title' class={sectionHeadingClass}>Where I help founders most</h2>
+			<ul class='m-0 mt-10 grid list-none gap-6 p-0 md:grid-cols-3'>
+				{tracks.map((track) => (
+					<li class='flex flex-col justify-between gap-6 rounded-2xl border border-line bg-canvas p-6 sm:p-7'>
+						<div>
+							<h3 class={itemTitleClass}>{track.title}</h3>
+							<p class='mt-3 mb-0 text-[1.03125rem] leading-[1.65] text-ink-muted'>{track.body}</p>
+						</div>
+						<p class='m-0 border-t border-line pt-4 text-base'>
+							<a class:list={['font-medium text-ink', underlineClass]} href={track.href}>{track.linkLabel} →</a>
+						</p>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<section class='bg-canvas py-16 lg:py-24' aria-labelledby='startups-work-title'>
+		<div class={shellClass}>
+			<h2 id='startups-work-title' class={sectionHeadingClass}>Products launched with founders</h2>
+			<div class='mt-10'>
+				<HomeProjects items={work} />
+			</div>
+			<p class='mt-10 mb-0 text-base'>
+				<a class:list={['font-medium text-ink', underlineClass]} href='/projects/#client-product-work'>See all startup and product work</a>
+				{' · '}
+				<a class:list={['font-medium text-ink', underlineClass]} href='/how-i-work/'>How I work</a>
+			</p>
+		</div>
+	</section>
+
+	<section class='bg-surface-tint py-16 lg:py-24' aria-labelledby='startups-quotes-title'>
+		<div class={shellClass}>
+			<h2 id='startups-quotes-title' class={sectionHeadingClass}>What founders say</h2>
+			<div class='mt-10 grid gap-6 md:grid-cols-2'>
+				{[michael, valentin].map((item) => (
+					<figure class='m-0 flex flex-col justify-between gap-6 rounded-2xl border border-line bg-canvas p-6 sm:p-8'>
+						<blockquote class='m-0'>
+							<p class='m-0 text-[1.0625rem] leading-[1.65] text-ink'>“{item.quote}”</p>
+						</blockquote>
+						<figcaption class='border-t border-line pt-4'>
+							<span class='block font-display text-base font-bold text-ink'>{item.name}</span>
+							<span class='block text-sm text-ink-subtle'>{item.role}</span>
+						</figcaption>
+					</figure>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class='bg-canvas py-16 lg:py-24' aria-labelledby='startups-guides-title'>
+		<div class={shellClass}>
+			<h2 id='startups-guides-title' class={sectionHeadingClass}>Engineering guides for founders</h2>
+			<p class:list={[deckClass, 'mt-4']}>
+				Reference architecture and practical articles for teams building with modern frameworks and coding agents.
+			</p>
+
+			<a class='group mt-8 block rounded-2xl border border-line bg-surface-tint p-6 text-inherit no-underline transition-colors hover:border-line-strong sm:p-8' href='/atlas/'>
+				<p class={metaClass}>39 production components</p>
+				<h3 class:list={[itemTitleClass, titleHoverClass, 'mt-2']}>Build Atlas: components for AI-built apps</h3>
+				<p class='mt-2 mb-0 max-w-[46rem] text-base leading-[1.6] text-ink-muted'>
+					What each production piece does (auth, background jobs, migrations, evals, telemetry, property-based testing), when to add it, popular choices, and copy-paste prompts for your coding agent.
+				</p>
+			</a>
+
+			<ol class='m-0 mt-10 grid list-none gap-6 p-0'>
+				{posts.map((post) => (
+					<li>
+						<a class='group grid items-baseline gap-x-8 gap-y-1.5 text-inherit no-underline md:grid-cols-[minmax(0,1fr)_auto]' href={post.href}>
+							<h3 class:list={[itemTitleClass, titleHoverClass]}>{post.title}</h3>
+							<span class='text-sm text-ink-subtle tabular-nums'><FormattedDate date={post.entry.data.pubDate} /></span>
+							<p class='m-0 max-w-[44rem] text-base leading-[1.6] text-ink-muted'>{post.description}</p>
+						</a>
+					</li>
+				))}
+			</ol>
+			<p class='mt-8 mb-0 text-base'>
+				<a class:list={['font-medium text-ink', underlineClass]} href='/blog/?audience=startups'>More startup and engineering posts</a>
+			</p>
+		</div>
+	</section>
+
+	<section class='bg-canvas pt-4 pb-16 lg:pb-24' aria-labelledby='startups-faq-title'>
+		<div class={shellClass}>
+			<div class='max-w-[46rem]'>
+				<h2 id='startups-faq-title' class={sectionHeadingClass}>Common questions</h2>
+				<div class='mt-8 grid gap-4'>
+					{faqs.map(({ question, answer }, index) => (
+						<details class='rounded-2xl border border-line bg-surface-tint p-5 sm:p-6' open={index === 0}>
+							<summary class='cursor-pointer font-display text-lg font-bold leading-snug text-ink'>{question}</summary>
+							<p class='mt-3 mb-0 text-base leading-[1.65] text-ink-muted'>{answer}</p>
+						</details>
+					))}
+				</div>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

@@ -10,30 +10,16 @@ import "@fontsource/inter/latin-700.css";
 import Portrait from "../assets/img/hanif-hero-portrait.jpg";
 import { EMAIL, EMAIL_URL } from "../consts";
 import { jiecTestimonial, testimonials } from "../data/testimonials";
-import { getDictionary, getLocale, localizedPath, pairedPaths } from "../i18n";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getProjectImage } from "../lib/project-images";
 import { projects } from "../lib/projects";
 import "../styles/app-rescue.css";
 
-const locale = getLocale(Astro.currentLocale);
-const { locale: localeCopy } = getDictionary(locale);
-const copy = (en: string, es: string) => (locale === "es" ? es : en);
+const copy = (en: string, _es?: string) => en;
 const APP_RESCUE_CALL_URL = "https://cal.com/hanifcarroll/app-rescue";
 const APP_RESCUE_EMBED_URL =
   "https://cal.com/hanifcarroll/app-rescue?embed=true&theme=light&layout=month_view";
-const currentYear = new Date().getFullYear().toLocaleString(localeCopy.format, {
-  useGrouping: false,
-});
-
-const alternates = pairedPaths(Astro.url.pathname);
-const otherLocale = locale === "en" ? "es" : "en";
-const languageLink = alternates && {
-  href: alternates[otherLocale],
-  hreflang: otherLocale,
-  lang: otherLocale,
-};
-const languageLabel = getDictionary(otherLocale).locale.label;
+const currentYear = new Date().getFullYear().toString();
 
 const seoTitle = copy(
   "App rescue for web and mobile apps | Hanif Carroll",
@@ -190,17 +176,15 @@ const auditGroups = [
 const michael = testimonials.find(({ name }) => name === "Michael Shackelford")!;
 const valentin = testimonials.find(({ name }) => name === "Valentin Zach")!;
 
-const joshuaQuote = locale === "es" ? jiecTestimonial.es.quote : jiecTestimonial.quote;
-const joshuaRole = locale === "es" ? jiecTestimonial.es.role : jiecTestimonial.role;
+const joshuaQuote = jiecTestimonial.quote;
+const joshuaRole = jiecTestimonial.role;
 
-const michaelQuote = locale === "es" ? michael.es.quote : michael.quote;
-const michaelRole = locale === "es" ? michael.es.role : michael.role;
+const michaelQuote = michael.quote;
+const michaelRole = michael.role;
 
-const valentinQuote = copy(
-  "We made good progress on the project and published the app on App Store as well as Play Store. It’s very enjoyable working with him and he was very responsive during the whole time. He also brought a lot of valuable input as well as ideas to the application. I recommend working with him.",
-  "Avanzamos bien y publicamos la app en App Store y Play Store. Da mucho gusto trabajar con él y respondió rápido durante todo el proyecto. También aportó muchas observaciones valiosas e ideas para la aplicación. Recomiendo trabajar con él.",
-);
-const valentinRole = locale === "es" ? valentin.es.role : valentin.role;
+const valentinQuote =
+  "We made good progress on the project and published the app on App Store as well as Play Store. It’s very enjoyable working with him and he was very responsive during the whole time. He also brought a lot of valuable input as well as ideas to the application. I recommend working with him.";
+const valentinRole = valentin.role;
 
 const tiers = [
   {
@@ -326,21 +310,53 @@ const faqs = [
   },
 ];
 
-const sourcePath = locale === "es" ? "/es/app-rescue/" : "/app-rescue/";
-const canonicalUrl = new URL(sourcePath, Astro.site).toString();
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: seoTitle,
-  description,
-  url: canonicalUrl,
-  ...(locale === "es" ? { inLanguage: "es" } : {}),
-  provider: {
-    "@type": "Person",
-    name: "Hanif Carroll",
-    url: "https://www.hanifcarroll.com/",
+const canonicalUrl = new URL("/services/app-rescue/", Astro.site).toString();
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: seoTitle,
+    serviceType: "App Rescue and Production Code Audit",
+    description,
+    url: canonicalUrl,
+    areaServed: ["US", "CA", "EU", "Worldwide"],
+    provider: {
+      "@type": "Person",
+      name: "Hanif Carroll",
+      url: "https://www.hanifcarroll.com/",
+    },
+    offers: [
+      {
+        "@type": "Offer",
+        name: "48-hour repo audit",
+        priceCurrency: "USD",
+        price: "1000",
+        description:
+          "Full code, data, payment, auth, and deploy audit delivered in 48 hours; credited in full toward a 5-day rescue sprint.",
+      },
+      {
+        "@type": "Offer",
+        name: "5-day rescue sprint",
+        priceCurrency: "USD",
+        price: "2500",
+        description:
+          "Fixed-scope 5-day stabilization sprint inside your repository with automated tests, staging/production split, and handoff.",
+      },
+    ],
   },
-};
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
+      },
+    })),
+  },
+];
 ---
 
 <BaseLayout
@@ -354,7 +370,7 @@ const jsonLd = {
 >
   <header slot="header" class="ar-site-header" id="top">
     <div class="ar-header-inner">
-      <a class="ar-site-brand" href={localizedPath("/", locale)}>Hanif Carroll</a>
+      <a class="ar-site-brand" href="/">Hanif Carroll</a>
       <div class="ar-header-actions">
         <a class="ar-header-link" href="#sample-report">
           {copy("Example report", "Ejemplo")}
@@ -397,19 +413,8 @@ const jsonLd = {
         }
       </div>
       <h1 id="hero-title">
-        {
-          locale === "es" ? (
-            <>
-              Tu dev desapareció, o tu app
-              <br /> con IA falló en <em>producción</em>
-            </>
-          ) : (
-            <>
-              Your dev vanished, or your
-              <br /> AI app broke in <em>production</em>
-            </>
-          )
-        }
+        Your dev vanished, or your
+        <br /> AI app broke in <em>production</em>
       </h1>
       <p class="ar-hero-deck">
         {
@@ -789,13 +794,11 @@ const jsonLd = {
 
       <div class="ar-footer-meta">
         <span>&copy; {currentYear} Hanif Carroll</span>
-        {
-          languageLink && (
-            <a class="ar-footer-lang" {...languageLink}>
-              {languageLabel}
-            </a>
-          )
-        }
+        <span style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a class="ar-footer-lang" href="/for/startups/">For startups</a>
+          <a class="ar-footer-lang" href="/for/agencies/">For agencies</a>
+          <a class="ar-footer-lang" href="/services/">All services</a>
+        </span>
       </div>
     </div>
   </footer>

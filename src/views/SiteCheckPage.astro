@@ -14,7 +14,7 @@ import {
 } from '../lib/ui';
 
 const locale = getLocale(Astro.currentLocale);
-const isEs = locale === 'es';
+const isEs = false;
 
 const title = isEs
 	? 'Revisión web para Google y ChatGPT | Hanif Carroll'
@@ -192,6 +192,9 @@ const jsonLd = {
 			<p class={metaClass}>{isEs ? 'Herramienta gratuita' : 'Free tool'}</p>
 			<h1 class:list={[pageTitleClass, 'mt-4']} data-motion='headline'>{heading}</h1>
 			<p class:list={[deckClass, 'mt-6']} data-motion-deck>{intro}</p>
+			<p class='mt-4 mb-0 text-base text-ink-muted'>
+				Want a human walkthrough of your pages, tracking, and inquiry flow? See the <a class:list={['font-medium text-ink', underlineClass]} href='/services/website-audit/'>Website Lead Diagnostic ($750 fixed)</a>.
+			</p>
 		</header>
 
 		<section
@@ -294,7 +297,7 @@ const jsonLd = {
 		</section>
 	</div>
 
-	<ServiceCallout variant='general' context='blog' location='tool_site_check' />
+	<ServiceCallout variant='smallBusinesses' context='blog' location='tool_site_check' />
 </BaseLayout>
 
 <script>

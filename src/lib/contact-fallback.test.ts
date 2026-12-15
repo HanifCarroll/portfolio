@@ -55,6 +55,8 @@ const values = {
   name: `Ana "A" <Pérez> & Co`,
   email: `ana@example.com"><script>`,
   business: `</textarea><img src=x onerror=alert(1)>`,
+  audience: "agency",
+  referral: `ChatGPT & "search"`,
   message: `\nFirst line\n${hostile}\nLast line`,
   source: `/blog/"<x>&/`,
 };
@@ -89,19 +91,23 @@ describe("renderContactFallback", () => {
     expect(attr(form!, "method")).toBe("post");
     expect(attr(form!, "action")).toBe("/api/contact");
 
-    const names = [...elements(html, "input"), ...elements(html, "textarea")].map((node) =>
-      attr(node, "name"),
-    );
+    const names = [
+      ...elements(html, "input"),
+      ...elements(html, "select"),
+      ...elements(html, "textarea"),
+    ].map((node) => attr(node, "name"));
     expect(names.sort()).toEqual(
-      ["business", "email", HONEYPOT_FIELD, "message", "name", "source"].sort(),
+      ["audience", "business", "email", HONEYPOT_FIELD, "message", "name", "referral", "source"].sort(),
     );
 
     const labels = elements(html, "label").map(textOf);
     expect(labels).toEqual([
       "Your name",
       "Your email",
-      "Business name or website (optional)",
-      "What’s the problem?",
+      "Company or website (optional)",
+      "What brings you here? (optional)",
+      "How did you hear about me? (optional)",
+      "What are you working on?",
       "Leave this field empty",
     ]);
     expect(attr(control(html, HONEYPOT_FIELD)!, "value")).toBe("");

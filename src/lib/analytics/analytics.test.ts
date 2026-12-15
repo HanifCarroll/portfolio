@@ -77,6 +77,9 @@ describe("portfolio analytics", () => {
         origin: "https://evil.example",
         referer: "https://www.hanifcarroll.com/contact?secret=1",
         "cf-connecting-ip": "203.0.113.10",
+        "cf-ray": "9abc12345678-EZE",
+        "cf-visitor": '{"scheme":"https"}',
+        "cdn-loop": "cloudflare; loops=1",
       }),
       new URL("https://www.hanifcarroll.com/_m/e/"),
     );
@@ -84,6 +87,9 @@ describe("portfolio analytics", () => {
     expect(headers.get("authorization")).toBeNull();
     expect(headers.get("origin")).toBeNull();
     expect(headers.get("referer")).toBeNull();
+    expect(headers.get("cf-ray")).toBeNull();
+    expect(headers.get("cf-visitor")).toBeNull();
+    expect(headers.get("cdn-loop")).toBeNull();
     expect(headers.get("x-forwarded-for")).toBe("203.0.113.10");
 
     const proxied = await handlePosthogProxy(

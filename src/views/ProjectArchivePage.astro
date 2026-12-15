@@ -2,19 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArchiveProjectRow from '../components/ArchiveProjectRow.astro';
 import { getProjectCards } from '../lib/project-cards';
-import { deckClass, pageTitleClass, sectionHeadingClass, shellClass } from '../lib/ui';
-import { getDictionary, getLocale, localizedPath } from '../i18n';
+import { deckClass, pageTitleClass, sectionHeadingClass, shellClass, underlineClass } from '../lib/ui';
+import { getDictionary } from '../i18n';
 import {
 	DELISTED_PROJECT_SLUGS,
 	NESTED_PROJECT_SLUGS,
 	PROJECT_ARCHIVE_GROUPS,
 } from '../lib/project-curation';
 
-const locale = getLocale(Astro.currentLocale);
-const { projectArchive, nav } = getDictionary(locale);
+const { projectArchive, nav } = getDictionary();
 const title = nav.projects;
+const seoTitle = 'Client Case Studies & Software Projects | Hanif Carroll';
 const { description, intro } = projectArchive;
-const projects = getProjectCards(locale);
+const projects = getProjectCards('en');
 const projectBySlug = new Map(projects.map((project) => [project.slug, project]));
 
 const selectProjects = (slugs: readonly string[]) =>
@@ -54,14 +54,19 @@ const groups = PROJECT_ARCHIVE_GROUPS.map((group) => ({
 const archiveJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'CollectionPage',
-	name: title,
+	name: seoTitle,
 	description,
-	url: new URL(localizedPath('/projects/', locale), Astro.site).toString(),
+	url: new URL('/projects/', Astro.site).toString(),
+	author: {
+		'@type': 'Person',
+		name: 'Hanif Carroll',
+		url: 'https://www.hanifcarroll.com/',
+	},
 };
 ---
 
 <BaseLayout
-	title={`${title} | Hanif Carroll`}
+	title={seoTitle}
 	description={description}
 	jsonLd={archiveJsonLd}
 	showFooterCta={false}
@@ -70,6 +75,13 @@ const archiveJsonLd = {
 		<header class='pt-12 pb-[clamp(4rem,8vw,6rem)] lg:pt-20'>
 			<h1 class={pageTitleClass}>{title}</h1>
 			<p class:list={[deckClass, 'mt-6']}>{intro}</p>
+			<p class='mt-6 mb-0 flex flex-wrap items-center gap-x-5 gap-y-2 text-base text-ink-muted'>
+				<span>Looking for services?</span>
+				<a class:list={['font-medium text-ink', underlineClass]} href='/for/small-businesses/'>Small businesses</a>
+				<a class:list={['font-medium text-ink', underlineClass]} href='/for/agencies/'>Agencies</a>
+				<a class:list={['font-medium text-ink', underlineClass]} href='/for/startups/'>Startups</a>
+				<a class:list={['font-medium text-ink', underlineClass]} href='/services/'>All services</a>
+			</p>
 		</header>
 
 		{groups.map((group) => (

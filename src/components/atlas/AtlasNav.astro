@@ -10,7 +10,7 @@ const current = englishPath(Astro.url.pathname).match(/^\/atlas\/([^/]+)/)?.[1];
 const { problems, sections } = await getAtlasCatalog(locale);
 ---
 
-<div data-atlas-nav-root data-atlas-fold-accents={locale === 'es' || undefined}>
+<div data-atlas-nav-root>
 	<label class='sr-only' for={id}>{copy.searchLabel}</label>
 	<input
 		id={id}

@@ -2,22 +2,34 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactVerification from '../components/ContactVerification.astro';
 import { BOOK_CALL_URL, EMAIL, EMAIL_URL } from '../consts';
-import { contactAction, SENT_PATH } from '../lib/contact';
-import { CONTACT_FIELDS, CONTACT_LIMITS, HONEYPOT_FIELD } from '../lib/contact-fields';
+import { contactAction } from '../lib/contact';
+import { CONTACT_AUDIENCES, CONTACT_FIELDS, CONTACT_LIMITS, HONEYPOT_FIELD } from '../lib/contact-fields';
 import { buttonClass, deckClass, pageTitleClass, sectionHeadingClass, shellClass, underlineClass } from '../lib/ui';
-import { getDictionary, getLocale, localizedPath } from '../i18n';
+import { getDictionary } from '../i18n';
 
-const locale = getLocale(Astro.currentLocale);
-const { contact, price, action } = getDictionary(locale);
+const { contact, price, action } = getDictionary();
 
 const labelClass = 'block text-[0.9375rem] font-semibold leading-[1.3] text-ink';
-// Crisp white fields inside a warm-tinted card, matching /app-rescue/#contact.
+// Crisp white fields inside a warm-tinted card, matching /services/app-rescue/#contact.
 const controlClass =
 	'mt-2 block w-full rounded-lg border border-line-strong bg-canvas px-4 py-3 font-sans text-[1rem] leading-[1.5] text-ink focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-invalid:border-ink';
 const errorClass = 'mt-2 mb-0 text-[0.9375rem] leading-[1.4] font-medium text-ink empty:hidden';
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ContactPage',
+	name: contact.heading,
+	description: contact.description,
+	url: new URL('/contact/', Astro.site).toString(),
+	author: {
+		'@type': 'Person',
+		name: 'Hanif Carroll',
+		url: 'https://www.hanifcarroll.com/',
+	},
+};
 ---
 
-<BaseLayout title={contact.title} description={contact.description} showFooterCta={false}>
+<BaseLayout title={contact.title} description={contact.description} jsonLd={jsonLd} showFooterCta={false}>
 	{/* One column below lg. At lg the columns split 5:6; at xl the form sits in a 36rem right column, and the email line moves up under the price line in the left column. DOM order stays heading, intro, price, form, email. */}
 	<section
 		class:list={[shellClass, 'pt-12 pb-[clamp(6rem,12vw,10rem)] lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-12 lg:pt-20 xl:grid-cols-[minmax(0,1fr)_36rem] xl:gap-x-16']}
@@ -29,8 +41,7 @@ const errorClass = 'mt-2 mb-0 text-[0.9375rem] leading-[1.4] font-medium text-in
 		<p class='mt-4 mb-0 max-w-[38rem] text-[clamp(1.125rem,2vw,1.25rem)] leading-[1.55] text-ink text-pretty lg:col-start-1 lg:row-start-3 lg:mt-5' data-motion-intro-item>{price}</p>
 
 		<div class='mt-10 max-w-[36rem] rounded-2xl border border-line bg-surface-tint p-6 sm:p-8 lg:col-start-2 lg:mt-0 lg:max-w-none lg:row-span-4 lg:row-start-1' data-contact-root data-motion-intro-item>
-			{/* Let the Pages Function validate the Spanish form when JS is off so messages don't depend on the browser's language. */}
-			<form method='post' action={contactAction(locale)} novalidate={locale === 'es'} class='grid gap-7' data-contact-form data-contact-sent={locale === 'es' ? localizedPath(SENT_PATH, locale) : undefined}>
+			<form method='post' action={contactAction('en')} class='grid gap-6' data-contact-form>
 				{CONTACT_FIELDS.map(({ name, type, autocomplete, required }) => (
 					<div>
 						<label class={labelClass} for={`contact-${name}`}>{contact.fields[name]}</label>
@@ -48,12 +59,33 @@ const errorClass = 'mt-2 mb-0 text-[0.9375rem] leading-[1.4] font-medium text-in
 					</div>
 				))}
 				<div>
+					<label class={labelClass} for='contact-audience'>{contact.fields.audience}</label>
+					<select id='contact-audience' class={controlClass} name='audience'>
+						{CONTACT_AUDIENCES.map((option) => (
+							<option value={option}>{contact.audienceOptions[option]}</option>
+						))}
+					</select>
+				</div>
+				<div>
+					<label class={labelClass} for='contact-referral'>{contact.fields.referral}</label>
+					<input
+						id='contact-referral'
+						class={controlClass}
+						name='referral'
+						type='text'
+						placeholder='Google, ChatGPT, LinkedIn, referral…'
+						maxlength={CONTACT_LIMITS.referral}
+						aria-describedby='contact-referral-error'
+					/>
+					<p id='contact-referral-error' class={errorClass} data-contact-error='referral'></p>
+				</div>
+				<div>
 					<label class={labelClass} for='contact-message'>{contact.fields.message}</label>
 					<textarea
 						id='contact-message'
-						class:list={[controlClass, 'min-h-48 resize-y']}
+						class:list={[controlClass, 'min-h-44 resize-y']}
 						name='message'
-						rows='7'
+						rows='6'
 						required
 						maxlength={CONTACT_LIMITS.message}
 						aria-describedby='contact-message-error'
@@ -69,16 +101,16 @@ const errorClass = 'mt-2 mb-0 text-[0.9375rem] leading-[1.4] font-medium text-in
 				<input type='hidden' name='source' value='' data-contact-source />
 
 				<div>
-					<ContactVerification {locale} />
+					<ContactVerification locale='en' />
 					<p class='mt-0 mb-4 text-base leading-[1.4] font-medium text-ink' role='alert' hidden data-contact-failure>{contact.failure}</p>
 					<button class:list={[buttonClass(), 'w-full cursor-pointer border-0 font-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:w-auto']} type='submit' data-contact-submit>{contact.submit}</button>
 				</div>
 			</form>
 
-			{locale === 'en' && <div hidden tabindex='-1' class='focus:outline-none' data-contact-success>
+			<div hidden tabindex='-1' class='focus:outline-none' data-contact-success>
 				<h2 class={sectionHeadingClass}>{contact.successHeading}</h2>
 				<p class:list={[deckClass, 'mt-6']}>{contact.successBody}</p>
-			</div>}
+			</div>
 		</div>
 
 		<p class='mt-8 mb-0 max-w-[36rem] text-base leading-[1.55] text-ink-muted lg:col-start-1 lg:row-start-4 lg:mt-10 lg:self-start' data-motion-intro-item>
@@ -90,21 +122,26 @@ const errorClass = 'mt-2 mb-0 text-[0.9375rem] leading-[1.4] font-medium text-in
 <script>
 	import { readFirstTouch } from '../lib/analytics/client';
 	import { validateContact, type ContactErrors, type ContactField } from '../lib/contact';
-	import { getDictionary, getLocale } from '../i18n';
+	import { getDictionary } from '../i18n';
 	import { TURNSTILE_FIELD } from '../lib/contact-fields';
 	import { resetContactVerification } from '../lib/contact-verification-client';
 
-	const locale = getLocale(document.documentElement.lang);
-	const { contact } = getDictionary(locale);
+	const { contact } = getDictionary();
 
 	const root = document.querySelector<HTMLElement>('[data-contact-root]')!;
 	const form = root.querySelector<HTMLFormElement>('[data-contact-form]')!;
 	const submit = form.querySelector<HTMLButtonElement>('[data-contact-submit]')!;
 	const failure = form.querySelector<HTMLElement>('[data-contact-failure]')!;
 	const success = root.querySelector<HTMLElement>('[data-contact-success]');
-	const sentPath = form.dataset.contactSent;
 	const source = form.querySelector<HTMLInputElement>('[data-contact-source]')!;
-	const fieldNames: ContactField[] = ['name', 'email', 'business', 'message'];
+	const audienceSelect = form.querySelector<HTMLSelectElement>('#contact-audience');
+	const fieldNames: ContactField[] = ['name', 'email', 'business', 'referral', 'message'];
+
+	// Pre-select audience when visitors arrive from a /for/* hub link.
+	const queryAudience = new URLSearchParams(window.location.search).get('audience');
+	if (audienceSelect && queryAudience && Array.from(audienceSelect.options).some((opt) => opt.value === queryAudience)) {
+		audienceSelect.value = queryAudience;
+	}
 
 	// Our own messages replace the browser's bubbles once the script runs.
 	form.noValidate = true;
@@ -148,7 +185,7 @@ const errorClass = 'mt-2 mb-0 text-[0.9375rem] leading-[1.4] font-medium text-in
 		for (const [k, v] of Object.entries(firstTouch)) {
 			if (v && !data.has(k)) data.set(k, v);
 		}
-		const check = validateContact(data, locale);
+		const check = validateContact(data, 'en');
 		if (!check.ok) {
 			showErrors(check.errors);
 			return;
@@ -167,8 +204,7 @@ const errorClass = 'mt-2 mb-0 text-[0.9375rem] leading-[1.4] font-medium text-in
 			const body = (await response.json().catch(() => ({}))) as { ok?: boolean; errors?: ContactErrors };
 			if (response.ok && body.ok) {
 				accepted = true;
-				if (sentPath) window.location.assign(sentPath);
-				else if (success) {
+				if (success) {
 					form.hidden = true;
 					success.hidden = false;
 					success.focus();

@@ -16,7 +16,10 @@ const blog = defineCollection({
       tags: z.array(z.string()).optional(),
       coverImage: image().optional(),
       hidden: z.boolean().default(false),
-      ctaVariant: z.enum(["general", "systemsBuild", "appRescue"]).default("general"),
+      audience: z.enum(["small-businesses", "agencies", "startups"]).optional(),
+      ctaVariant: z
+        .enum(["general", "systemsBuild", "appRescue", "smallBusinesses", "agencies", "startups"])
+        .default("general"),
     }),
 });
 

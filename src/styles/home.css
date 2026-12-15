@@ -273,6 +273,70 @@
   gap: 1.25rem;
 }
 
+.home-audience-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-audience-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-canvas);
+  box-shadow: 0 1px 2px rgb(17 24 39 / 0.04);
+}
+
+.home-audience-card .home-label {
+  margin: 0 0 0.6rem;
+}
+
+.home-audience-card h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.home-audience-card p:not(.home-label):not(.home-audience-sublinks) {
+  margin: 0.75rem 0 0;
+  max-width: none;
+  font-size: 1.03125rem;
+  line-height: 1.62;
+}
+
+.home-audience-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.home-audience-sublinks {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-ink-subtle);
+}
+
+.home-audience-sublinks a {
+  color: var(--color-ink-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-strong);
+  text-underline-offset: 0.18em;
+}
+
+.home-audience-sublinks a:is(:hover, :focus-visible) {
+  color: var(--color-ink);
+  text-decoration-color: var(--color-accent-ink);
+}
+
 .home-quote {
   display: flex;
   flex-direction: column;
@@ -413,12 +477,14 @@
     display: inline;
   }
 
-  .home .home-feedback {
+  .home .home-feedback,
+  .home .home-audience-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
   }
 
-  .home-quote {
+  .home-quote,
+  .home-audience-card {
     padding: clamp(1.5rem, 2.2vw, 2rem);
   }
 }

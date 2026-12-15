@@ -1,25 +1,89 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
-import { getDictionary, getLocale, localizedPath } from '../../i18n';
-import { getBlogCatalog } from '../../lib/blog';
-import { headingText, itemTitleClass, pageTitleClass, shellClass, titleHoverClass } from '../../lib/ui';
+import { getBlogCatalog, type BlogAudience } from '../../lib/blog';
+import { deckClass, headingText, itemTitleClass, pageTitleClass, shellClass, titleHoverClass, underlineClass } from '../../lib/ui';
 
-const locale = getLocale(Astro.currentLocale);
-const { nav } = getDictionary(locale);
-const title = locale === 'es' ? 'Blog sobre productos, flujos de trabajo e IA' : 'Blog on products, workflows, and AI';
-const description = locale === 'es'
-	? 'Notas prácticas para negocios chicos sobre software, automatizaciones, IA y decisiones técnicas para sistemas confiables.'
-	: 'Practical notes for small-business owners on software, workflow automation, AI, and the technical decisions behind reliable systems.';
-const posts = await getBlogCatalog(locale);
+const title = 'Blog: Websites, Tools, AI & App Rescue | Hanif Carroll';
+const description =
+	'Practical guides for small-business owners, agencies, and startup founders on websites, internal tools, AI workflows, and shipping apps.';
+const posts = await getBlogCatalog('en');
+
+const SMALL_BUSINESS_SLUGS = new Set([
+	'show-up-on-chatgpt-and-google-without-learning-seo',
+	'why-your-website-isnt-showing-up-on-google',
+	'turn-customer-questions-into-website-pages',
+	'five-second-website-test-small-businesses',
+	'custom-website-template-or-better-copy',
+	'have-ai-pretend-to-be-your-pickiest-customer',
+	'five-small-business-tasks-worth-automating-with-ai',
+	'built-website-or-tool-with-ai-and-got-stuck',
+	'business-process-mapping-examples',
+	'spreadsheet-vs-database-internal-tool',
+	'bpm-lifecycle-saas-onboarding',
+]);
+
+const AGENCY_SLUGS = new Set([
+	'how-i-work-with-coding-agents',
+	'give-ai-agents-tools-to-verify-their-own-work',
+	'reliable-ai-workflows',
+	'using-diagrams-to-review-an-ai-report-workflow',
+]);
+
+const STARTUP_SLUGS = new Set([
+	'lovable-bolt-cursor-production-bugs',
+	'rescue-or-rebuild-ai-built-app',
+	'built-website-or-tool-with-ai-and-got-stuck',
+	'browser-automation-tools-comparison-2026',
+	'what-are-you-really-installing-when-you-install-a-skill',
+	'reliable-ai-workflows',
+	'using-diagrams-to-review-an-ai-report-workflow',
+	'give-ai-agents-tools-to-verify-their-own-work',
+	'how-i-work-with-coding-agents',
+	'bpm-lifecycle-saas-onboarding',
+]);
+
+const audienceLabels: Record<BlogAudience, string> = {
+	'small-businesses': 'Small businesses',
+	agencies: 'Agencies',
+	startups: 'Startups',
+};
+
+const postsWithAudiences = posts.map((post) => {
+	const audiences: BlogAudience[] = [];
+	const explicit = post.entry.data.audience;
+	if (explicit) audiences.push(explicit);
+	if (SMALL_BUSINESS_SLUGS.has(post.slug) && !audiences.includes('small-businesses')) {
+		audiences.push('small-businesses');
+	}
+	if (AGENCY_SLUGS.has(post.slug) && !audiences.includes('agencies')) {
+		audiences.push('agencies');
+	}
+	if (STARTUP_SLUGS.has(post.slug) && !audiences.includes('startups')) {
+		audiences.push('startups');
+	}
+	if (audiences.length === 0) audiences.push('small-businesses');
+	return { ...post, audiences };
+});
+
+const filters: { id: 'all' | BlogAudience; label: string }[] = [
+	{ id: 'all', label: 'All posts' },
+	{ id: 'small-businesses', label: 'Small businesses' },
+	{ id: 'agencies', label: 'Agencies' },
+	{ id: 'startups', label: 'Startups' },
+];
 
 const archiveJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'CollectionPage',
 	name: title,
 	description,
-	url: new URL(localizedPath('/blog/', locale), Astro.site).toString(),
-	...(locale === 'es' ? { inLanguage: 'es' } : {}),
+	url: new URL('/blog/', Astro.site).toString(),
+	author: {
+		'@type': 'Person',
+		name: 'Hanif Carroll',
+		url: 'https://www.hanifcarroll.com/',
+	},
 };
 ---
 
@@ -29,23 +93,92 @@ const archiveJsonLd = {
 	jsonLd={archiveJsonLd}
 	showFooterCta={false}
 >
-	<article class:list={[shellClass, 'pt-12 pb-[clamp(6rem,12vw,10rem)] lg:pt-20']}>
-		<header class='pb-[clamp(3rem,6vw,5rem)]'>
+	<div class:list={[shellClass, 'pt-12 pb-[clamp(6rem,12vw,10rem)] lg:pt-20']}>
+		<header class='pb-[clamp(2.5rem,5vw,4rem)]'>
 			<h1 class={pageTitleClass}>Blog</h1>
+			<p class:list={[deckClass, 'mt-6']}>
+				Practical notes on websites, operations tools, AI workflows, and shipping web and mobile apps. Looking for step-by-step references? Try the{' '}
+				<a class:list={['font-medium text-ink', underlineClass]} href='/guide/'>Business tools guide</a> or{' '}
+				<a class:list={['font-medium text-ink', underlineClass]} href='/atlas/'>Build Atlas</a>.
+			</p>
+
+			<div class='mt-8 flex flex-wrap gap-2' role='tablist' aria-label='Filter posts by audience' data-blog-filters>
+				{filters.map((filter, index) => (
+					<button
+						type='button'
+						role='tab'
+						aria-selected={index === 0 ? 'true' : 'false'}
+						data-blog-filter={filter.id}
+						class:list={[
+							'inline-flex min-h-10 cursor-pointer items-center rounded-full border px-4 py-1.5 font-sans text-[0.9375rem] font-medium transition-colors',
+							index === 0
+								? 'border-ink bg-ink text-canvas'
+								: 'border-line bg-canvas text-ink-muted hover:border-ink hover:text-ink',
+						]}
+					>
+						{filter.label}
+					</button>
+				))}
+			</div>
 		</header>
 
-		<section aria-label={locale === 'es' ? 'Artículos del blog' : 'Blog posts'}>
-			<ol class='m-0 grid list-none gap-12 p-0'>
-				{posts.map((post) => (
-					<li>
-						<a class:list={['group grid items-baseline gap-x-8 gap-y-2 text-inherit no-underline md:grid-cols-[minmax(0,1fr)_auto]']} href={post.href} hreflang={post.fallback ? 'en' : undefined}>
-							<h3 class:list={[itemTitleClass, titleHoverClass]}>{headingText(post.title)}{post.fallback && <span class='font-sans text-base text-ink-muted'>{nav.englishFallback}</span>}</h3>
+		<div class='mb-8 hidden rounded-2xl border border-line bg-surface-tint px-6 py-4 text-base leading-[1.6] text-ink-muted' data-blog-banner='agencies'>
+			Building client products for an agency? See <a class:list={['font-medium text-ink', underlineClass]} href='/for/agencies/'>white-label web and mobile engineering for agencies</a> and the <a class:list={['font-medium text-ink', underlineClass]} href='https://demo-map.hanifcarroll.com/' target='_blank' rel='noopener noreferrer'>interactive mobile screen map</a>.
+		</div>
+
+		<section aria-label='Blog posts'>
+			<ol class='m-0 grid list-none gap-12 p-0' data-blog-list>
+				{postsWithAudiences.map((post) => (
+					<li data-blog-item data-audiences={post.audiences.join(',')}>
+						<a class='group grid items-baseline gap-x-8 gap-y-2 text-inherit no-underline md:grid-cols-[minmax(0,1fr)_auto]' href={post.href}>
+							<h2 class:list={[itemTitleClass, titleHoverClass, 'md:text-[1.4375rem]']}>{headingText(post.title)}</h2>
 							<span class='text-base text-ink-muted tabular-nums'><FormattedDate date={post.entry.data.pubDate} /></span>
-							<p class='m-0 max-w-[40rem] text-lg leading-[1.55] text-ink-muted'>{post.description}</p>
+							<p class='m-0 max-w-[44rem] text-lg leading-[1.55] text-ink-muted'>{post.description}</p>
+							<span class='mt-1 text-sm font-medium text-ink-subtle md:col-span-full'>
+								{post.audiences.map((audience) => audienceLabels[audience]).join(' · ')}
+							</span>
 						</a>
 					</li>
 				))}
 			</ol>
 		</section>
-	</article>
+	</div>
 </BaseLayout>
+
+<script>
+	const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-blog-filter]'));
+	const items = Array.from(document.querySelectorAll<HTMLElement>('[data-blog-item]'));
+	const agencyBanner = document.querySelector<HTMLElement>('[data-blog-banner="agencies"]');
+
+	const setFilter = (selected: string, updateUrl = true) => {
+		const valid = filterButtons.some((btn) => btn.dataset.blogFilter === selected) ? selected : 'all';
+		filterButtons.forEach((btn) => {
+			const active = btn.dataset.blogFilter === valid;
+			btn.setAttribute('aria-selected', String(active));
+			btn.classList.toggle('border-ink', active);
+			btn.classList.toggle('bg-ink', active);
+			btn.classList.toggle('text-canvas', active);
+			btn.classList.toggle('border-line', !active);
+			btn.classList.toggle('bg-canvas', !active);
+			btn.classList.toggle('text-ink-muted', !active);
+		});
+		items.forEach((item) => {
+			const list = (item.dataset.audiences ?? '').split(',');
+			item.hidden = valid !== 'all' && !list.includes(valid);
+		});
+		if (agencyBanner) agencyBanner.classList.toggle('hidden', valid !== 'agencies');
+		if (updateUrl) {
+			const url = new URL(window.location.href);
+			if (valid === 'all') url.searchParams.delete('audience');
+			else url.searchParams.set('audience', valid);
+			window.history.replaceState({}, '', url);
+		}
+	};
+
+	filterButtons.forEach((btn) => {
+		btn.addEventListener('click', () => setFilter(btn.dataset.blogFilter ?? 'all', true));
+	});
+
+	const initial = new URLSearchParams(window.location.search).get('audience');
+	if (initial) setFilter(initial, false);
+</script>
