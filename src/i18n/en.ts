@@ -164,9 +164,9 @@ export const en = {
     agenciesTitle: "Need an engineering partner for a client build?",
     agenciesBody:
       "I build websites, React and Next.js web apps, and mobile apps under your agency’s name during U.S. Eastern hours.",
-    startupsTitle: "Taking a product to launch or scaling a live codebase?",
+    startupsTitle: "Building features on a live app or launching something new?",
     startupsBody:
-      "I partner with founders to ship web, iOS, and Android apps, wire up billing and auth, or rescue stalled codebases.",
+      "I partner with founders on ongoing web, iOS, and Android development, new product launches, Stripe billing, and codebase rescue.",
     systemsTitle: "Have a project that needs a senior engineer?",
     systemsBody:
       "I work directly with business owners, agencies, and founders from architecture through launch and handoff.",

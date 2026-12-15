@@ -24,7 +24,7 @@ Every buyer comes in with a different goal, so engagements start in one of three
 
 - **Small businesses ([see small-business help](/for/small-businesses/)):** Send a short description of one problem through the [contact form](/contact/) or [book a call](https://cal.com/hanifcarroll/intro). I look at how that part of the business works today for free, then reply with how I would fix it and a fixed price before any work starts. Projects start at $500, or you can start with the [$750 Website Lead Diagnostic](/services/website-audit/).
 - **Agencies ([see agency builds](/for/agencies/)):** Start with a bounded pilot build or fixed-scope milestone under your agency’s name, covered by a mutual NDA first. Your client deals with your team (or I join your Slack and Jira directly), and I handle implementation from Figma through launch.
-- **Startups and founders ([see startup engineering](/for/startups/)):** For stalled AI-built or inherited apps, start with [App Rescue](/services/app-rescue/)—a 48-hour repo audit ($1,000, credited in full) followed by a fixed-scope 5-day rescue sprint ($2,500). For new builds and cross-platform launches, we scope clear milestones upfront.
+- **Startups and founders ([see startup engineering](/for/startups/)):** For existing apps that need steady feature work, scaling, or reliability improvements, we work on ongoing development or scoped milestones. For stalled AI-built or inherited apps, start with [App Rescue](/services/app-rescue/)—a 48-hour repo audit ($1,000, credited in full) followed by a fixed-scope 5-day rescue sprint ($2,500).
 
 I am based in Buenos Aires and work **U.S. Eastern hours**, so calls, Slack replies, and reviews overlap with your workday.
 
