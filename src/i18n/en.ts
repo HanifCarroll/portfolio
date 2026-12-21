@@ -79,7 +79,7 @@ export const en = {
       "Client builds, shipped products, and operations tools—the problem, my decisions, and what I delivered.",
     technologies: "Technologies used:",
     ndaNote:
-      "Recent contract work—including a U.S. merchant payments mobile app and a B2B career-coaching web platform—is under NDA and available to walk through on a call.",
+      "Recent contract work—including a U.S. merchant payments mobile app and a B2B career-coaching web platform—is under NDA and not shown here.",
     groups: {
       "client-product-work": {
         label: "Client web and mobile engineering",
