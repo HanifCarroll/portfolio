@@ -9,90 +9,91 @@ import baEventosEventDetail from "../../assets/img/projects/ba-eventos-event-det
 
 export const shippedRows = [
   {
-    label: "Data coverage",
-    title: "Six sources feed one searchable catalog",
-    body: "An earlier catalog snapshot contained 9,200+ event records, 1,250+ upcoming events, and 1,500+ venues; these are historical inventory counts.",
+    label: "Catalog coverage",
+    title: "Scheduled imports and daily Instagram intake",
+    body: "Cloudflare Workflows pull structured event feeds while a daily Instagram intake pipeline reviews venue posts and flyers across more than 840 Buenos Aires venues.",
   },
   {
     label: "Reliable answers",
     title: "Recommendations use catalog records",
-    body: "Hybrid retrieval and structured filters supply candidate events. Regression evaluations check grounding and references in conversational follow-ups.",
+    body: "Hybrid D1 full-text and Cloudflare Vectorize semantic search supply candidate events. Regression evaluations check grounding and follow-up references.",
   },
   {
-    label: "Catalog upkeep",
-    title: "The data can improve without rebuilding the product",
-    body: "Automated imports and data-quality tools support venue matching, description enrichment, and record cleanup behind the public search.",
+    label: "Multi-surface delivery",
+    title: "One catalog across web, Telegram, and MCP",
+    body: "Five Cloudflare Workers deployed with Alchemy serve the bilingual Effect UI web app, durable chat streaming, scheduled jobs, a Telegram bot, and a public MCP server.",
   },
   {
     label: "Fast discovery",
-    title: "A plan starts with one tap or one sentence",
-    body: "Voice dictation and shortcuts for Tonight, This Weekend, and Surprise me reduce the work needed to begin a search.",
+    title: "Browse the agenda or ask in plain language",
+    body: "Visitors can filter by Today, This weekend, Free, category, neighborhood, or venue, or open the chat to type or dictate a question.",
   },
 ];
 
-<CaseSection title="Event listings live in too many places">
-  Buenos Aires event listings are scattered across social posts, ticketing sites, venue pages, and group chats. The details change often, and each source describes events differently.
+<CaseSection title="Event listings are scattered across too many places">
+  Buenos Aires event listings are spread across Instagram posts, ticketing sites, venue pages, and group chats. Details change often, and each source describes events differently.
 
-BA Eventos is an independent product I own and operate as its AI Product Engineer. I built the SvelteKit interface, event ingestion, search tools, and conversational workflows so someone can ask for a plan by mood, neighborhood, or time and get options from one cleaned catalog.
+BA Eventos is an independent product I own and operate as its AI Product Engineer. I built the bilingual Effect UI web app, event ingestion, hybrid search tools, and conversational workflows with TypeScript, Effect, and Cloudflare Workers so you can browse the cultural agenda or ask for a plan by mood, neighborhood, or time and get options from one verified catalog.
 
 </CaseSection>
 
 <CaseSection title="Clean the catalog before adding AI">
   <DecisionBlock title="Treat event discovery as a data problem first">
-    Imports had to be normalized, venues matched, and descriptions improved before search could return useful results.
+    The import pipeline normalizes listings from ticketing feeds and venue Instagram posts, matches them to verified Buenos Aires venues, enriches them in Spanish and English, and checks them before they reach public pages.
   </DecisionBlock>
 
   <DecisionBlock title="Use AI to understand the question, not invent the answer">
-    Semantic retrieval handles descriptive requests such as “romantic jazz in Palermo”; keyword retrieval preserves exact names. Both retrieval paths apply the same venue, date, neighborhood, and category constraints before their rankings are combined. Resolvable requirements belong in structured filters instead of being left to similarity alone.
+    Cloudflare Vectorize semantic search handles descriptive requests such as “romantic jazz in Palermo”; D1 full-text search preserves exact venue and artist names. Both paths apply the same venue, date, neighborhood, and category filters before combining rankings. Resolvable requirements belong in structured filters instead of similarity alone.
   </DecisionBlock>
 </CaseSection>
 
 <CaseSection title="Matching follow-up questions to the right events">
-A question such as “where is the second one?” depends on what the person actually saw. I retain event identifiers and display positions from prior responses, then reload the corresponding facts from the catalog. Missing or withdrawn records are excluded without silently renumbering the remaining references.
+  A question such as “where is the second one?” depends on what the person actually saw. I retain event identifiers and display positions from prior responses, then reload the corresponding facts from D1. The server excludes missing or withdrawn records without silently renumbering the remaining references.
 
-Saved-event membership comes from the authenticated account rather than a client-supplied marker. For guests or an unavailable membership lookup, saved status stays unknown. These boundaries keep the model’s conversation context separate from authoritative event and account state.
+Saved-event membership comes from the authenticated Better Auth session rather than a client-supplied marker. For guests or an unavailable lookup, saved status remains unknown. These boundaries keep the model’s conversation context separate from authoritative event and account state.
 
-I built regression evaluations to check that recommendations stayed grounded in the event catalog and follow-up questions referred to the right events. Tests cover invalid references, changed catalog records, and descriptions that do not support a requested criterion. They check specific failure cases rather than establish an overall model-accuracy rate.
+I built regression evaluations to verify that recommendations remain grounded in the event catalog and follow-up questions point to the right events. Tests cover invalid references, changed catalog records, and descriptions that don't support a requested criterion. They check specific failure cases rather than establish an overall model-accuracy rate.
 
 </CaseSection>
 
 <CaseSection title="A chat that keeps your place">
-The SvelteKit chat streams responses, saves conversations, and handles retry and recovery states. Opening an event detail page preserves the conversation and scroll position, so someone can inspect a venue or ticket link and return to the same shortlist.
+  The Effect UI web app streams chat responses through a dedicated Cloudflare Durable Object and Workflow, saves conversations, and handles retry and recovery states. Opening an event detail page preserves your conversation and scroll position, so you can inspect a venue, map link, or Instagram source and return to the same shortlist. You can also jump straight from any event card or detail page into chat with that event pinned.
 
-The interface uses event cards and detail views for practical decisions, while the assistant handles the conversational request. Keeping these structured surfaces together means the user can inspect an actual event instead of relying only on generated prose.
-
-</CaseSection>
-
-<CaseSection title="Cutting the cost of collecting event data">
-Some event sources need a browser to pass challenges; others can use HTTP or Cloudflare Browser Rendering. I kept Browserbase for protected Passline reads, restricted proxying to the required domains, and blocked unnecessary images, fonts, media, and trackers. A thin detail read has one standard-profile retry when needed.
-
-Completed source observations are reused during retries of the same import run, and browser sessions close before database and AI processing. That avoids repeating a paid browser read just because a later processing stage failed. Fresh daily catalog reads remain separate from retry reuse.
-
-Together with acquisition changes in [Casamo](/projects/casamo/), this brought combined Browserbase usage within the plan allowance.
+The interface pairs structured event cards, neighborhood and venue directories, and detail pages with the conversational assistant. Keeping these structured surfaces together means you can inspect the actual listing instead of relying only on generated prose.
 
 </CaseSection>
 
-<CaseSection title="Starting a search">
-  People can type or dictate a question, or begin with Tonight, This Weekend, or Surprise me. The same search works whether the request starts with a genre, a neighborhood, a date, or a mood.
+<CaseSection title="Moving the pipeline onto Cloudflare and Alchemy">
+  Five Cloudflare Workers managed as one Alchemy stack power the product: the Effect UI web app, a durable chat-delivery Worker, a scheduled jobs Worker, a Telegram bot Worker, and a public MCP Worker backed by D1, Vectorize, and R2.
+
+Scheduled Cloudflare Workflows import structured feeds (Meetup, BA Tourism, and Luma) with per-source retries, while a daily Instagram intake pipeline reviews venue captions and flyers, checks dates and addresses against official pages and city street records, and commits verified updates through a guarded intake API.
+
+Earlier in the build, restricting proxies, blocking unnecessary images, fonts, media, and trackers, and reusing completed observations across retries brought combined Browserbase usage with [Casamo](/projects/casamo/) within the plan allowance before scheduled imports moved off Trigger.dev and Supabase onto Cloudflare Workflows and Cloudflare Browser Rendering.
+
+</CaseSection>
+
+<CaseSection title="Browsing the agenda or asking the chat">
+  Visitors can start directly from the browsable agenda by filtering by Today, This weekend, Free, Music, Theater, neighborhood, or venue, or open the chat to type, dictate, or tap a starter prompt. The same search catalog also powers a private-chat Telegram bot and a public MCP server so AI assistants can query real Buenos Aires events directly.
 
 </CaseSection>
 
 <CaseSection title="What shipped">
   <ProofRows rows={shippedRows}>
     <p>
-      The visible search is only one part of BA Eventos. Imports, venue matching, cleanup, and
-      search support a natural-language answer grounded in catalog records. Catalog coverage and
-      recommendation quality still depend on the source data and retrieval results.
+      The visible agenda and chat are only one part of BA Eventos. Scheduled imports, Instagram
+      intake verification, venue matching, and hybrid search support natural-language answers
+      grounded in catalog records. Catalog coverage and recommendation quality still depend on the
+      source data and retrieval results.
     </p>
   </ProofRows>
 </CaseSection>
 
 <CaseSection title="The event page" media>
-  Each event page brings the practical details together: artwork, date, venue, price, description, and a ticket link.
+  Each event page brings the practical details together: flyer artwork, date and time, venue with map and Instagram links, price, performer credits, description, and quick actions to ask the chat, save, or share.
 
 <ImagePlate
   image={baEventosEventDetail}
-  alt="BA Eventos event page showing artwork, date, venue, price, description, and ticket link."
+  alt="BA Eventos event page for Ciclo semanal de jazz + jam showing the flyer, date and time, venue, map and Instagram links, pay-what-you-can price, credits, description, and upcoming events in Villa Crespo."
 />
 
 </CaseSection>

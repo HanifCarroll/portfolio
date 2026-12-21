@@ -1,8 +1,8 @@
 {
   "slug": "ba-eventos",
   "title": "BA Eventos: One search for Buenos Aires events",
-  "heroAlt": "Buenos Aires Event Search Built on Real Local Data project visual",
-  "description": "Turns scattered Buenos Aires event listings into one search experience for finding plans by mood, neighborhood, and time.",
+  "heroAlt": "BA Eventos on desktop and mobile showing Buenos Aires event listings and category filters.",
+  "description": "Turns scattered Buenos Aires event listings into one browsable agenda and AI search for finding plans by mood, neighborhood, and time.",
   "proofType": "founder",
   "client": "Independent product",
   "service": "Product design, AI engineering, and operations",
@@ -14,13 +14,12 @@
   "timeline": "Ongoing product build, 2025 to present",
   "teamSize": "Solo build",
   "technologies": [
-    "TypeScript",
-    "SvelteKit",
-    "Vercel AI SDK",
-    "DeepSeek",
-    "Supabase PostgreSQL",
-    "Cloudflare Workers",
-    "Trigger.dev"
+    "TypeScript + Effect",
+    "Effect UI",
+    "Cloudflare Workers + Durable Objects + Workflows",
+    "D1 + Vectorize + R2",
+    "Alchemy",
+    "Vercel AI SDK + DeepSeek"
   ],
   "liveUrl": "https://baeventos.com",
   "constraints": [
@@ -32,15 +31,15 @@
     "People search by mood, neighborhood, and time rather than exact event names. Keyword matching alone misses questions such as 'romantic jazz in Palermo' or 'underground techno this weekend.'"
   ],
   "solution": [
-    "Built one search experience where people can ask for events in plain language or begin with shortcuts for Tonight, This Weekend, and Surprise me.",
-    "Turned inconsistent source data into a cleaner catalog by importing events, matching venues, improving descriptions, and removing bad records.",
-    "Combined semantic and keyword retrieval with venue, date, neighborhood, and category filters; added regression evaluations for grounded recommendations and follow-up references.",
-    "Added automated imports and data-quality tools to keep the catalog useful as listings change."
+    "Built a bilingual browsable agenda with filters for Today, This weekend, Free, category, neighborhood, and venue, paired with plain-language chat search.",
+    "Turned inconsistent source data into a verified catalog by combining scheduled Cloudflare Workflows imports with a daily Instagram venue intake pipeline.",
+    "Combined Cloudflare Vectorize semantic search and D1 full-text retrieval with venue, date, neighborhood, and category filters, backed by regression evaluations for grounded recommendations and follow-up references.",
+    "Exposed the same catalog across the Effect UI web app, a Telegram bot, and a public MCP server, managed as one Alchemy stack on Cloudflare."
   ],
   "result": [
-    "Launched a working event-discovery product across a six-source catalog. An earlier snapshot recorded 1,250+ upcoming events, 9,200+ event records, and 1,500+ venues.",
-    "Made questions about mood, neighborhood, and timing searchable through catalog-backed tools and structured filters.",
-    "Built the imports, cleanup tools, search, and event pages needed to turn a model response into a useful product."
+    "Live bilingual event-discovery product checking over 840 Buenos Aires venues across web, Telegram, and MCP.",
+    "Made questions about mood, neighborhood, and timing searchable through catalog-backed tools, structured filters, and neighborhood and venue pages.",
+    "Built the scheduled imports, Instagram intake verification, hybrid search, durable chat delivery, and event pages as five Cloudflare Workers deployed with Alchemy."
   ],
   "images": {
     "hero": "@src/assets/img/projects/framed/ba-eventos.png",
