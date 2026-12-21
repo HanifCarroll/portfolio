@@ -74,25 +74,35 @@ export const en = {
   },
   projectArchive: {
     description:
-      "Client case studies and shipped products across small businesses, startups, and agency-ready web and mobile engineering.",
+      "Client web and mobile engineering, shipped software products, and small-business websites and operations tools by Hanif Carroll.",
     intro:
-      "Client engagements and independent products — the situation, my decisions, and what I delivered.",
+      "Client builds, shipped products, and operations tools—the problem, my decisions, and what I delivered.",
     technologies: "Technologies used:",
+    ndaNote:
+      "Recent contract work—including a U.S. merchant payments mobile app and a B2B career-coaching web platform—is under NDA and available to walk through on a call.",
     groups: {
+      "client-product-work": {
+        label: "Client web and mobile engineering",
+        description:
+          "Production web and mobile apps built with startup founders and product teams, plus interactive mobile review tooling.",
+      },
+      "products-systems": {
+        label: "Shipped products and AI systems",
+        description:
+          "Live products and systems I designed, built, and operate across web, desktop, and AWS.",
+      },
       "small-business-work": {
         label: "Small-business websites and operations",
         description:
-          "Websites, online stores, and operations tools built for owner-led businesses.",
+          "Websites, online stores, and practical workflows built for owner-led businesses.",
       },
-      "client-product-work": {
-        label: "Startup and product launches",
-        description:
-          "Web and mobile apps built with founders, from early prototype to paying customers.",
-      },
-      "products-experiments": {
-        label: "Products, tools, and agency showcases",
-        description:
-          "Independent products, mobile review tooling, and prototypes built to test ideas through working software.",
+    },
+    compactSection: {
+      label: "Earlier prototypes, tools, and sites",
+      description: "Smaller developer tools, interactive concepts, and earlier client sites.",
+      groups: {
+        "developer-ai-tools": "Developer and AI tools",
+        "concepts-earlier-sites": "Concepts and earlier sites",
       },
     },
   },

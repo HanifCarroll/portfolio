@@ -2,12 +2,25 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArchiveProjectRow from '../components/ArchiveProjectRow.astro';
 import { getProjectCards } from '../lib/project-cards';
-import { deckClass, pageTitleClass, sectionHeadingClass, shellClass, underlineClass } from '../lib/ui';
+import {
+	deckClass,
+	headingText,
+	itemTitleClass,
+	metaClass,
+	pageTitleClass,
+	sectionHeadingClass,
+	shellClass,
+	titleHoverClass,
+	underlineClass,
+} from '../lib/ui';
 import { getDictionary } from '../i18n';
 import {
 	DELISTED_PROJECT_SLUGS,
 	NESTED_PROJECT_SLUGS,
+	PROJECT_ARCHIVE_COMPACT_GROUPS,
 	PROJECT_ARCHIVE_GROUPS,
+	PROJECT_AUDIENCES,
+	type ProjectAudience,
 } from '../lib/project-curation';
 
 const { projectArchive, nav } = getDictionary();
@@ -21,10 +34,17 @@ const selectProjects = (slugs: readonly string[]) =>
 	slugs.map((slug) => {
 		const project = projectBySlug.get(slug);
 		if (!project) throw new Error(`Missing project metadata for "${slug}".`);
-		return project;
+		const audiences = PROJECT_AUDIENCES[slug];
+		if (!audiences || audiences.length === 0) {
+			throw new Error(`Missing audience mapping for "${slug}".`);
+		}
+		return { ...project, audiences };
 	});
 
-const allCategorizedSlugs = PROJECT_ARCHIVE_GROUPS.flatMap((group) => group.slugs);
+const allCategorizedSlugs = [
+	...PROJECT_ARCHIVE_GROUPS.flatMap((group) => group.slugs),
+	...PROJECT_ARCHIVE_COMPACT_GROUPS.flatMap((group) => group.slugs),
+];
 const duplicateSlugs = allCategorizedSlugs.filter(
 	(slug, index) => allCategorizedSlugs.indexOf(slug) !== index,
 );
@@ -51,6 +71,19 @@ const groups = PROJECT_ARCHIVE_GROUPS.map((group) => ({
 	projects: selectProjects(group.slugs),
 }));
 
+const compactGroups = PROJECT_ARCHIVE_COMPACT_GROUPS.map((group) => ({
+	id: group.id,
+	label: projectArchive.compactSection.groups[group.id],
+	projects: selectProjects(group.slugs),
+}));
+
+const filters: { id: 'all' | ProjectAudience; label: string }[] = [
+	{ id: 'all', label: 'All projects' },
+	{ id: 'agencies', label: 'Agencies' },
+	{ id: 'startups', label: 'Startups' },
+	{ id: 'small-businesses', label: 'Small businesses' },
+];
+
 const archiveJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'CollectionPage',
@@ -72,30 +105,177 @@ const archiveJsonLd = {
 	showFooterCta={false}
 >
 	<div class:list={[shellClass, 'pb-8']}>
-		<header class='pt-12 pb-[clamp(4rem,8vw,6rem)] lg:pt-20'>
+		<header class='pt-12 pb-[clamp(2.5rem,5vw,4rem)] lg:pt-20'>
 			<h1 class={pageTitleClass}>{title}</h1>
 			<p class:list={[deckClass, 'mt-6']}>{intro}</p>
 			<p class='mt-6 mb-0 flex flex-wrap items-center gap-x-5 gap-y-2 text-base text-ink-muted'>
 				<span>Looking for services?</span>
-				<a class:list={['font-medium text-ink', underlineClass]} href='/for/small-businesses/'>Small businesses</a>
 				<a class:list={['font-medium text-ink', underlineClass]} href='/for/agencies/'>Agencies</a>
 				<a class:list={['font-medium text-ink', underlineClass]} href='/for/startups/'>Startups</a>
+				<a class:list={['font-medium text-ink', underlineClass]} href='/for/small-businesses/'>Small businesses</a>
 				<a class:list={['font-medium text-ink', underlineClass]} href='/services/'>All services</a>
 			</p>
+
+			<div class='mt-8 flex flex-wrap gap-2' role='tablist' aria-label='Filter projects by audience' data-project-filters>
+				{filters.map((filter, index) => (
+					<button
+						type='button'
+						role='tab'
+						aria-selected={index === 0 ? 'true' : 'false'}
+						data-project-filter={filter.id}
+						class:list={[
+							'inline-flex min-h-10 cursor-pointer items-center rounded-full border px-4 py-1.5 font-sans text-[0.9375rem] font-medium transition-colors',
+							index === 0
+								? 'border-ink bg-ink text-canvas'
+								: 'border-line bg-canvas text-ink-muted hover:border-ink hover:text-ink',
+						]}
+					>
+						{filter.label}
+					</button>
+				))}
+			</div>
 		</header>
 
+		<div class='mb-10 hidden rounded-2xl border border-line bg-surface-tint px-6 py-4 text-base leading-[1.6] text-ink-muted' data-project-banner='agencies'>
+			Building client products for an agency? See <a class:list={['font-medium text-ink', underlineClass]} href='/for/agencies/'>white-label web and mobile engineering</a> or open the <a class:list={['font-medium text-ink', underlineClass]} href='https://demo-map.hanifcarroll.com/' target='_blank' rel='noopener noreferrer'>interactive mobile screen map</a>.
+		</div>
+		<div class='mb-10 hidden rounded-2xl border border-line bg-surface-tint px-6 py-4 text-base leading-[1.6] text-ink-muted' data-project-banner='startups'>
+			Shipping features on a live app or launching a new product? See <a class:list={['font-medium text-ink', underlineClass]} href='/for/startups/'>product engineering for startups</a> or <a class:list={['font-medium text-ink', underlineClass]} href='/services/app-rescue/'>fixed-price App Rescue</a>.
+		</div>
+		<div class='mb-10 hidden rounded-2xl border border-line bg-surface-tint px-6 py-4 text-base leading-[1.6] text-ink-muted' data-project-banner='small-businesses'>
+			Looking for a website, store rebuild, or simpler workflow? See <a class:list={['font-medium text-ink', underlineClass]} href='/for/small-businesses/'>small-business services</a> or try the <a class:list={['font-medium text-ink', underlineClass]} href='/tools/site-check/'>free website check</a>.
+		</div>
+
 		{groups.map((group) => (
-			<section id={group.id} class='scroll-mt-24 pb-[clamp(6rem,12vw,10rem)]' aria-labelledby={`${group.id}-title`}>
+			<section
+				id={group.id}
+				class='scroll-mt-24 pb-[clamp(5rem,10vw,8.5rem)]'
+				aria-labelledby={`${group.id}-title`}
+				data-project-section
+			>
 				<div class='mb-[clamp(2rem,5vw,3.5rem)]'>
 					<h2 id={`${group.id}-title`} class={sectionHeadingClass}>{group.label}</h2>
 					<p class:list={[deckClass, 'mt-4']}>{group.description}</p>
 				</div>
 				<ol class='m-0 grid list-none gap-x-8 gap-y-16 p-0 md:grid-cols-2 md:gap-y-[5.5rem]'>
 					{group.projects.map((project) => (
-						<ArchiveProjectRow project={project} />
+						<ArchiveProjectRow project={project} audiences={project.audiences} />
 					))}
 				</ol>
+				{group.id === 'client-product-work' && (
+					<p class='mt-12 mb-0 max-w-[46rem] text-base leading-[1.65] text-ink-muted'>
+						{projectArchive.ndaNote}
+					</p>
+				)}
 			</section>
 		))}
+
+		<section
+			id='more-projects'
+			class='scroll-mt-24 pb-[clamp(5rem,10vw,8.5rem)]'
+			aria-labelledby='more-projects-title'
+			data-project-section
+		>
+			<div class='mb-[clamp(2rem,5vw,3.5rem)]'>
+				<h2 id='more-projects-title' class={sectionHeadingClass}>{projectArchive.compactSection.label}</h2>
+				<p class:list={[deckClass, 'mt-4']}>{projectArchive.compactSection.description}</p>
+			</div>
+
+			<div class='grid gap-14'>
+				{compactGroups.map((subgroup) => (
+					<div data-project-subgroup>
+						<h3 id={`${subgroup.id}-title`} class='m-0 font-display text-[1.1875rem] font-bold tracking-[-0.015em] text-ink-subtle'>
+							{subgroup.label}
+						</h3>
+						<ol class='m-0 mt-6 grid list-none gap-8 p-0'>
+							{subgroup.projects.map((project) => {
+								const visibleTags = project.tags.slice(0, 3);
+								return (
+									<li data-project-item data-audiences={project.audiences.join(',')}>
+										<a
+											class='group grid items-baseline gap-x-8 gap-y-1.5 text-inherit no-underline md:grid-cols-[minmax(0,1fr)_auto]'
+											href={`/projects/${project.slug}/`}
+										>
+											<h4 class:list={[itemTitleClass, titleHoverClass]}>{headingText(project.name)}</h4>
+											{visibleTags.length > 0 && (
+												<span class:list={[metaClass, 'md:text-right']}>
+													<span class='sr-only'>{projectArchive.technologies}{' '}</span>
+													{visibleTags.join(' · ')}
+												</span>
+											)}
+											<p class='m-0 max-w-[44rem] text-base leading-[1.6] text-ink-muted md:col-span-full'>
+												{project.description}
+											</p>
+										</a>
+									</li>
+								);
+							})}
+						</ol>
+					</div>
+				))}
+			</div>
+		</section>
 	</div>
 </BaseLayout>
+
+<script>
+	const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-project-filter]'));
+	const items = Array.from(document.querySelectorAll<HTMLElement>('[data-project-item]'));
+	const subgroups = Array.from(document.querySelectorAll<HTMLElement>('[data-project-subgroup]'));
+	const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-project-section]'));
+	const banners = Array.from(document.querySelectorAll<HTMLElement>('[data-project-banner]'));
+
+	const setFilter = (selected: string, updateUrl = true) => {
+		const valid = filterButtons.some((btn) => btn.dataset.projectFilter === selected) ? selected : 'all';
+
+		filterButtons.forEach((btn) => {
+			const active = btn.dataset.projectFilter === valid;
+			btn.setAttribute('aria-selected', String(active));
+			btn.classList.toggle('border-ink', active);
+			btn.classList.toggle('bg-ink', active);
+			btn.classList.toggle('text-canvas', active);
+			btn.classList.toggle('border-line', !active);
+			btn.classList.toggle('bg-canvas', !active);
+			btn.classList.toggle('text-ink-muted', !active);
+			btn.classList.toggle('hover:border-ink', !active);
+			btn.classList.toggle('hover:text-ink', !active);
+		});
+
+		items.forEach((item) => {
+			const list = (item.dataset.audiences ?? '').split(',');
+			item.hidden = valid !== 'all' && !list.includes(valid);
+		});
+
+		subgroups.forEach((subgroup) => {
+			const hasVisible = Array.from(subgroup.querySelectorAll<HTMLElement>('[data-project-item]')).some(
+				(item) => !item.hidden,
+			);
+			subgroup.hidden = !hasVisible;
+		});
+
+		sections.forEach((section) => {
+			const hasVisible = Array.from(section.querySelectorAll<HTMLElement>('[data-project-item]')).some(
+				(item) => !item.hidden,
+			);
+			section.hidden = !hasVisible;
+		});
+
+		banners.forEach((banner) => {
+			banner.classList.toggle('hidden', banner.dataset.projectBanner !== valid);
+		});
+
+		if (updateUrl) {
+			const url = new URL(window.location.href);
+			if (valid === 'all') url.searchParams.delete('audience');
+			else url.searchParams.set('audience', valid);
+			window.history.replaceState({}, '', url);
+		}
+	};
+
+	filterButtons.forEach((btn) => {
+		btn.addEventListener('click', () => setFilter(btn.dataset.projectFilter ?? 'all', true));
+	});
+
+	const initial = new URLSearchParams(window.location.search).get('audience');
+	if (initial) setFilter(initial, false);
+</script>
