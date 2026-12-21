@@ -40,7 +40,7 @@ export const en = {
   },
   footer: {
     summary:
-      "Websites, custom tools, and web and mobile products for small businesses, agencies, and startups.",
+      "Web and mobile products, custom tools, and websites for startups, agencies, and small businesses.",
     whoIHelp: "Who I help",
     services: "Services",
     explore: "Explore",
@@ -70,7 +70,7 @@ export const en = {
     read: "min read",
     author: "About the author",
     authorBio:
-      "Hanif has been building software since 2017. He builds websites, custom tools, and web and mobile apps for small businesses, agencies, and startups.",
+      "Hanif has been building software since 2017. He builds web and mobile apps, custom tools, and websites for startups, agencies, and small businesses.",
   },
   projectArchive: {
     description:
@@ -179,7 +179,7 @@ export const en = {
       "I partner with founders on ongoing web, iOS, and Android development, new product launches, Stripe billing, and codebase rescue.",
     systemsTitle: "Have a project that needs a senior engineer?",
     systemsBody:
-      "I work directly with business owners, agencies, and founders from architecture through launch and handoff.",
+      "I work directly with founders, agencies, and business owners from architecture through launch and handoff.",
     caseTitle: "Need something like this for your team?",
     appRescueTitle: "Stuck on an AI-built app or an abandoned codebase?",
     appRescueBody:
@@ -204,9 +204,9 @@ export const en = {
     },
     audienceOptions: {
       "": "Choose one (optional)",
-      "small-business": "Small business website, tool, or automation",
-      agency: "Agency web or mobile build",
       startup: "Startup product build or app rescue",
+      agency: "Agency web or mobile build",
+      "small-business": "Small business website, tool, or automation",
       other: "Something else",
     },
     honeypot: "Leave this field empty",

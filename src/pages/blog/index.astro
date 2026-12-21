@@ -6,7 +6,7 @@ import { deckClass, headingText, itemTitleClass, pageTitleClass, shellClass, tit
 
 const title = 'Blog: Websites, Tools, AI & App Rescue | Hanif Carroll';
 const description =
-	'Practical guides for small-business owners, agencies, and startup founders on websites, internal tools, AI workflows, and shipping apps.';
+	'Practical guides for startup founders, agencies, and small-business owners on shipping apps, AI workflows, internal tools, and websites.';
 const posts = await getBlogCatalog('en');
 
 const SMALL_BUSINESS_SLUGS = new Set([
@@ -68,9 +68,9 @@ const postsWithAudiences = posts.map((post) => {
 
 const filters: { id: 'all' | BlogAudience; label: string }[] = [
 	{ id: 'all', label: 'All posts' },
-	{ id: 'small-businesses', label: 'Small businesses' },
-	{ id: 'agencies', label: 'Agencies' },
 	{ id: 'startups', label: 'Startups' },
+	{ id: 'agencies', label: 'Agencies' },
+	{ id: 'small-businesses', label: 'Small businesses' },
 ];
 
 const archiveJsonLd = {
@@ -161,6 +161,8 @@ const archiveJsonLd = {
 			btn.classList.toggle('border-line', !active);
 			btn.classList.toggle('bg-canvas', !active);
 			btn.classList.toggle('text-ink-muted', !active);
+			btn.classList.toggle('hover:border-ink', !active);
+			btn.classList.toggle('hover:text-ink', !active);
 		});
 		items.forEach((item) => {
 			const list = (item.dataset.audiences ?? '').split(',');
