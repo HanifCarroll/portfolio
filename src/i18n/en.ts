@@ -40,7 +40,7 @@ export const en = {
   },
   footer: {
     summary:
-      "Websites, custom tools, and web and mobile products for small businesses, agencies, and startups.",
+      "Web and mobile products, custom tools, and websites for startups, agencies, and small businesses.",
     whoIHelp: "Who I help",
     services: "Services",
     explore: "Explore",
@@ -70,29 +70,39 @@ export const en = {
     read: "min read",
     author: "About the author",
     authorBio:
-      "Hanif has been building software since 2017. He builds websites, custom tools, and web and mobile apps for small businesses, agencies, and startups.",
+      "Hanif has been building software since 2017. He builds web and mobile apps, custom tools, and websites for startups, agencies, and small businesses.",
   },
   projectArchive: {
     description:
-      "Client case studies and shipped products across small businesses, startups, and agency-ready web and mobile engineering.",
+      "Client web and mobile engineering, shipped software products, and small-business websites and operations tools by Hanif Carroll.",
     intro:
-      "Client engagements and independent products — the situation, my decisions, and what I delivered.",
+      "Client builds, shipped products, and operations tools—the problem, my decisions, and what I delivered.",
     technologies: "Technologies used:",
+    ndaNote:
+      "Recent contract work—including a U.S. merchant payments mobile app and a B2B career-coaching web platform—is under NDA and not shown here.",
     groups: {
+      "client-product-work": {
+        label: "Client web and mobile engineering",
+        description:
+          "Production web and mobile apps built with startup founders and product teams, plus interactive mobile review tooling.",
+      },
+      "products-systems": {
+        label: "Shipped products and AI systems",
+        description:
+          "Live products and systems I designed, built, and operate across web, desktop, and AWS.",
+      },
       "small-business-work": {
         label: "Small-business websites and operations",
         description:
-          "Websites, online stores, and operations tools built for owner-led businesses.",
+          "Websites, online stores, and practical workflows built for owner-led businesses.",
       },
-      "client-product-work": {
-        label: "Startup and product launches",
-        description:
-          "Web and mobile apps built with founders, from early prototype to paying customers.",
-      },
-      "products-experiments": {
-        label: "Products, tools, and agency showcases",
-        description:
-          "Independent products, mobile review tooling, and prototypes built to test ideas through working software.",
+    },
+    compactSection: {
+      label: "Earlier prototypes, tools, and sites",
+      description: "Smaller developer tools, interactive concepts, and earlier client sites.",
+      groups: {
+        "developer-ai-tools": "Developer and AI tools",
+        "concepts-earlier-sites": "Concepts and earlier sites",
       },
     },
   },
@@ -169,7 +179,7 @@ export const en = {
       "I partner with founders on ongoing web, iOS, and Android development, new product launches, Stripe billing, and codebase rescue.",
     systemsTitle: "Have a project that needs a senior engineer?",
     systemsBody:
-      "I work directly with business owners, agencies, and founders from architecture through launch and handoff.",
+      "I work directly with founders, agencies, and business owners from architecture through launch and handoff.",
     caseTitle: "Need something like this for your team?",
     appRescueTitle: "Stuck on an AI-built app or an abandoned codebase?",
     appRescueBody:
@@ -194,9 +204,9 @@ export const en = {
     },
     audienceOptions: {
       "": "Choose one (optional)",
-      "small-business": "Small business website, tool, or automation",
-      agency: "Agency web or mobile build",
       startup: "Startup product build or app rescue",
+      agency: "Agency web or mobile build",
+      "small-business": "Small business website, tool, or automation",
       other: "Something else",
     },
     honeypot: "Leave this field empty",

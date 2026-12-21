@@ -1,20 +1,21 @@
 ---
 import { Image } from 'astro:assets';
 import type { ProjectCard } from '@src/lib/project-cards';
-import { itemTitleClass, metaClass, titleHoverClass } from '@src/lib/ui';
+import { headingText, itemTitleClass, metaClass, titleHoverClass } from '@src/lib/ui';
 import { getDictionary, getLocale, localizedPath } from '../i18n';
 interface Props {
 	project: ProjectCard;
+	audiences?: readonly string[];
 }
 
-const { project } = Astro.props;
+const { project, audiences } = Astro.props;
 const locale = getLocale(Astro.currentLocale);
 const { projectArchive } = getDictionary(locale);
 const path = localizedPath(`/projects/${project.slug}/`, locale);
 const visibleTags = project.tags.slice(0, 3);
 ---
 
-<li>
+<li data-project-item data-audiences={audiences?.join(',')}>
 	<a class:list={['group grid gap-2 text-inherit no-underline']} href={path}>
 		<Image
 			class='mb-2 block h-auto w-full'
@@ -25,8 +26,10 @@ const visibleTags = project.tags.slice(0, 3);
 			sizes='(min-width: 1200px) 536px, (min-width: 768px) calc(50vw - 4rem), calc(100vw - 3rem)'
 			aria-hidden='true'
 		/>
-		<h3 class:list={[itemTitleClass, titleHoverClass, 'md:text-[1.4375rem]']}>{project.name}</h3>
+		<h3 class:list={[itemTitleClass, titleHoverClass, 'md:text-[1.4375rem]']}>{headingText(project.name)}</h3>
 		<p class='m-0 max-w-[36rem] text-[1.03125rem] leading-[1.62] text-ink-muted'>{project.description}</p>
-		<p class:list={[metaClass, 'mt-1']}><span class='sr-only'>{projectArchive.technologies}{' '}</span>{visibleTags.join(' · ')}</p>
+		{visibleTags.length > 0 && (
+			<p class:list={[metaClass, 'mt-1']}><span class='sr-only'>{projectArchive.technologies}{' '}</span>{visibleTags.join(' · ')}</p>
+		)}
 	</a>
 </li>
