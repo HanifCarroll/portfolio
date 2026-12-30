@@ -175,6 +175,22 @@ const jsonLd = {
 		form.setAttribute('aria-busy', String(sending));
 	};
 
+	const initialParams = new URLSearchParams(window.location.search);
+	const initialAudience = initialParams.get('audience');
+	if (initialAudience) {
+		const audienceEl = form.elements.namedItem('audience');
+		if (audienceEl instanceof HTMLSelectElement && [...audienceEl.options].some((opt) => opt.value === initialAudience)) {
+			audienceEl.value = initialAudience;
+		}
+	}
+	const initialSiteUrl = initialParams.get('url')?.trim();
+	if (initialSiteUrl) {
+		const messageEl = form.elements.namedItem('message');
+		if (messageEl instanceof HTMLTextAreaElement && !messageEl.value.trim()) {
+			messageEl.value = `Website to review: ${initialSiteUrl}\n\n`;
+		}
+	}
+
 	form.addEventListener('submit', async (event) => {
 		event.preventDefault();
 		failure.hidden = true;

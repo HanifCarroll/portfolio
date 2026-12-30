@@ -21,12 +21,12 @@ Calling a provider's REST API directly works for a quick spike. It becomes fragi
 
 ## How the main options compare
 
-| SDK | Language | Streaming | Structured output | Provider switching | Best fit |
-| --- | --- | --- | --- | --- | --- |
-| **Vercel AI SDK** | TypeScript | Built-in server streams and UI hooks | First-class with Zod or JSON Schema | Swap provider adapter and model ID | TypeScript web apps and full-stack AI features |
-| **OpenAI Agents SDK** | TypeScript, Python | Built-in event streaming | Typed outputs with Zod or Pydantic | Built for OpenAI; adapters exist for others | Multi-agent handoffs, guardrails, and OpenAI tracing |
-| **Mastra** | TypeScript | Built-in for agents and workflows | Typed schemas with Zod | Uses Vercel AI SDK model providers | TypeScript apps that also need workflows, memory, and evals |
-| **LiteLLM** | Python SDK + HTTP proxy | Unified streaming across vendors | Normalized across 100+ providers | One OpenAI-compatible gateway and model router | Python backends or teams needing a central proxy for cost limits |
+| SDK                                                                 | Language                | Streaming                            | Structured output                   | Provider switching                             | Best fit                                                         |
+| ------------------------------------------------------------------- | ----------------------- | ------------------------------------ | ----------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------- |
+| **[Vercel AI SDK](https://ai-sdk.dev/)**                            | TypeScript              | Built-in server streams and UI hooks | First-class with Zod or JSON Schema | Swap provider adapter and model ID             | TypeScript web apps and full-stack AI features                   |
+| **[OpenAI Agents SDK](https://openai.github.io/openai-agents-js/)** | TypeScript, Python      | Built-in event streaming             | Typed outputs with Zod or Pydantic  | Built for OpenAI; adapters exist for others    | Multi-agent handoffs, guardrails, and OpenAI tracing             |
+| **[Mastra](https://mastra.ai/)**                                    | TypeScript              | Built-in for agents and workflows    | Typed schemas with Zod              | Uses Vercel AI SDK model providers             | TypeScript apps that also need workflows, memory, and evals      |
+| **[LiteLLM](https://docs.litellm.ai/)**                             | Python SDK + HTTP proxy | Unified streaming across vendors     | Normalized across 100+ providers    | One OpenAI-compatible gateway and model router | Python backends or teams needing a central proxy for cost limits |
 
 ## Popular choices
 

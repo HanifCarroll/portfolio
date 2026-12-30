@@ -12,7 +12,8 @@ import Author from '../../components/Author.astro';
 import TableOfContent from '../../components/widgets/TableOfContent.astro';
 import { getDictionary, getLocale, localizedPath } from '../../i18n';
 import { getBlogStaticPaths } from '../../lib/blog';
-import { articleTitleClass, headingText, shellClass } from '../../lib/ui';
+import { BOOK_CALL_URL } from '../../consts';
+import { articleTitleClass, headingText, shellClass, underlineClass } from '../../lib/ui';
 
 export const getStaticPaths = () => getBlogStaticPaths('en');
 interface Props { entry: CollectionEntry<'blog'>; slug: string }
@@ -33,6 +34,50 @@ const tocHeadings = headings.filter((heading) => heading.depth === 2).map((headi
   text: !isBpm ? heading.text : heading.text.replace(/^(\d+\.) Process ([^:]+):.*$/, '$1 $2').replace(/^Quick-Reference:.*$/, 'Quick reference')
 }));
 const showContents = wordCount >= 1000 && tocHeadings.length >= 3;
+const inlineNextStep = (() => {
+	switch (ctaVariant) {
+		case 'smallBusinesses':
+			return {
+				text: 'Want to see what Google and ChatGPT currently read on your site?',
+				href: '/tools/site-check/',
+				label: 'Run the free website check',
+				event: 'service_page_clicked',
+				external: false,
+			};
+		case 'agencies':
+			return {
+				text: 'Need senior white-label web or mobile engineering capacity for a client build?',
+				href: '/for/agencies/',
+				label: 'See how I work with agencies',
+				event: 'service_page_clicked',
+				external: false,
+			};
+		case 'appRescue':
+			return {
+				text: 'Stuck with a stalled or fragile codebase that needs to ship?',
+				href: '/services/app-rescue/',
+				label: 'See the 48-hour App Rescue audit',
+				event: 'service_page_clicked',
+				external: false,
+			};
+		case 'startups':
+			return {
+				text: 'Building or stabilizing a product and want senior engineering help?',
+				href: '/for/startups/',
+				label: 'See how I work with startups',
+				event: 'service_page_clicked',
+				external: false,
+			};
+		default:
+			return {
+				text: 'Working on a website, tool, or app and want a second pair of eyes?',
+				href: BOOK_CALL_URL,
+				label: 'Book a quick intro call',
+				event: 'book_call_clicked',
+				external: true,
+			};
+	}
+})();
 // Markdown typography. The wrapper keeps `blog-post-prose` as a hook for the image lightbox.
 const proseClasses = [
 	'blog-post-prose w-full max-w-none font-sans text-[1.0625rem] leading-[1.72] text-ink-muted',
@@ -128,9 +173,22 @@ const blogJsonLd = {
 					<Prose class:list={proseClasses}>
 						<Content />
 					</Prose>
+					<p class='mt-10 mb-0 font-sans text-[1.0625rem] leading-[1.65] text-ink' data-blog-inline-next-step>
+						{inlineNextStep.text}{' '}
+						<a
+							class:list={['font-semibold text-ink', underlineClass]}
+							href={inlineNextStep.href}
+							target={inlineNextStep.external ? '_blank' : undefined}
+							rel={inlineNextStep.external ? 'noopener noreferrer' : undefined}
+							data-track-event={inlineNextStep.event}
+							data-track-location={`blog_${slug}_inline_end`}
+						>
+							{inlineNextStep.label} →
+						</a>
+					</p>
 				</article>
 
-				<section class='pt-8' aria-label={copy.author}>
+				<section class='pt-4' aria-label={copy.author}>
 					<AboutTheAuthor />
 				</section>
 			</div>

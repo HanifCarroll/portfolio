@@ -36,32 +36,39 @@ function mountHeader() {
   let isHeaderVisible = true;
   let notesClosePending = false;
 
-  const notesTimeline =
-    notesPanel && notesContent
-      ? gsap
+  const hasNotesContent = Boolean(notesContent && notesContent.length > 0);
+  const notesTimeline = notesPanel
+    ? (() => {
+        const tl = gsap
           .timeline({ paused: true, defaults: { ease: "power3.out" } })
           .to(notesPanel, {
             autoAlpha: 1,
             y: 0,
-            duration: reduceMotion ? 0 : 0.42,
-          })
-          .to(
+            duration: reduceMotion ? 0 : 0.32,
+          });
+        if (hasNotesContent && notesContent) {
+          tl.to(
             notesContent,
             {
               y: 0,
               autoAlpha: 1,
-              duration: reduceMotion ? 0 : 0.3,
-              stagger: reduceMotion ? 0 : 0.035,
+              duration: reduceMotion ? 0 : 0.24,
+              stagger: reduceMotion ? 0 : 0.03,
             },
-            reduceMotion ? 0 : "-=0.16",
-          )
-      : undefined;
+            reduceMotion ? 0 : "-=0.14",
+          );
+        }
+        return tl;
+      })()
+    : undefined;
 
   const resetNotesPanel = () => {
-    if (!notesPanel || !notesContent) return;
+    if (!notesPanel) return;
     notesTimeline?.pause(0);
     gsap.set(notesPanel, { autoAlpha: 0, y: reduceMotion ? 0 : -12 });
-    gsap.set(notesContent, { y: reduceMotion ? 0 : 10, autoAlpha: 0 });
+    if (hasNotesContent && notesContent) {
+      gsap.set(notesContent, { y: reduceMotion ? 0 : 10, autoAlpha: 0 });
+    }
   };
   resetNotesPanel();
 
@@ -121,22 +128,29 @@ function mountHeader() {
   };
 
   gsap.set(panel, { autoAlpha: 0, clipPath: "inset(0 0 100% 0)" });
-  gsap.set(panelItems, { y: reduceMotion ? 0 : 28, autoAlpha: 0 });
+  if (panelItems.length) {
+    gsap.set(panelItems, { y: reduceMotion ? 0 : 20, autoAlpha: 0 });
+  }
 
   const timeline = gsap.timeline({ paused: true, defaults: { ease: "power3.inOut" } });
-  timeline
-    .to(panel, { autoAlpha: 1, clipPath: "inset(0 0 0% 0)", duration: reduceMotion ? 0 : 0.55 })
-    .to(
+  timeline.to(panel, {
+    autoAlpha: 1,
+    clipPath: "inset(0 0 0% 0)",
+    duration: reduceMotion ? 0 : 0.32,
+  });
+  if (panelItems.length) {
+    timeline.to(
       panelItems,
       {
         y: 0,
         autoAlpha: 1,
-        stagger: reduceMotion ? 0 : 0.055,
-        duration: reduceMotion ? 0 : 0.42,
+        stagger: reduceMotion ? 0 : 0.035,
+        duration: reduceMotion ? 0 : 0.24,
         ease: "power3.out",
       },
-      reduceMotion ? 0 : "-=0.2",
+      reduceMotion ? 0 : "-=0.14",
     );
+  }
 
   const setOpenState = (open: boolean, restoreFocus = true, afterClose?: () => void) => {
     if (open && notesMenu?.open) {
@@ -154,9 +168,15 @@ function mountHeader() {
     document.documentElement.classList.toggle("hc-nav-open", open);
 
     if (open) {
+      timeline.eventCallback("onReverseComplete", null);
       panel.removeAttribute("inert");
-      timeline.play(0);
-      timeline.eventCallback("onComplete", () => links[0]?.focus({ preventScroll: true }));
+      if (reduceMotion) {
+        timeline.progress(1).pause();
+        links[0]?.focus({ preventScroll: true });
+      } else {
+        timeline.eventCallback("onComplete", () => links[0]?.focus({ preventScroll: true }));
+        timeline.play();
+      }
     } else {
       timeline.eventCallback("onComplete", null);
       const finishClose = () => {
@@ -164,13 +184,14 @@ function mountHeader() {
         if (restoreFocus) toggle.focus();
         afterClose?.();
       };
-      if (reduceMotion) {
+      if (reduceMotion || timeline.progress() === 0) {
         timeline.pause(0);
         gsap.set(panel, { autoAlpha: 0, clipPath: "inset(0 0 100% 0)" });
-        gsap.set(panelItems, { y: 0, autoAlpha: 0 });
+        if (panelItems.length) gsap.set(panelItems, { y: 0, autoAlpha: 0 });
         finishClose();
       } else {
-        timeline.reverse().eventCallback("onReverseComplete", finishClose);
+        timeline.eventCallback("onReverseComplete", finishClose);
+        timeline.reverse();
       }
     }
   };
