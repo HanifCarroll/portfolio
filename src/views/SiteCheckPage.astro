@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceCallout from '../components/ServiceCallout.astro';
+import { BOOK_CALL_URL } from '../consts';
 import { getLocale, localizedPath } from '../i18n';
 import {
 	buttonClass,
@@ -69,6 +70,12 @@ const clientCopy = {
 		: 'Send me your URL through the contact form and I will reply with the exact changes and a fixed price.',
 	ctaButton: isEs ? 'Enviar mi sitio por consulta' : 'Send me your site',
 	ctaHref: localizedPath('/contact/', locale),
+	ctaIssuesHeadingPrefix: isEs ? '¿Querés ayuda para corregir' : 'Want help fixing',
+	ctaIssuesBody: isEs
+		? 'Agendá una llamada corta de 15 minutos o enviame la dirección y te respondo con los cambios exactos y un precio fijo.'
+		: 'Book a quick 15-minute call or send me your URL and I will reply with the exact changes and a fixed price.',
+	ctaBookCall: isEs ? 'Agendar llamada de 15 min' : 'Book a 15-min review call',
+	bookCallHref: BOOK_CALL_URL,
 };
 
 const overviewItems = isEs
@@ -323,6 +330,10 @@ const jsonLd = {
 		ctaBody: string;
 		ctaButton: string;
 		ctaHref: string;
+		ctaIssuesHeadingPrefix: string;
+		ctaIssuesBody: string;
+		ctaBookCall: string;
+		bookCallHref: string;
 	}
 
 	const root = document.querySelector<HTMLElement>('[data-site-check-root]');
@@ -454,21 +465,62 @@ const jsonLd = {
 			allSection.append(grid);
 			resultsEl.append(allSection);
 
-			// Quiet next-step CTA
+			// Findings-specific next-step CTA
+			const issueCount = report.checks.filter((check) => check.status !== 'pass').length;
 			const ctaBox = el('div', 'mt-10 rounded-2xl border border-line bg-surface-tint p-6 sm:p-8');
+			const headingText =
+				issueCount > 0
+					? locale === 'es'
+						? `${copy.ctaIssuesHeadingPrefix} ${issueCount === 1 ? 'este punto' : `estos ${issueCount} puntos`}?`
+						: `${copy.ctaIssuesHeadingPrefix} ${issueCount === 1 ? 'this issue' : `these ${issueCount} items`}?`
+					: copy.ctaHeading;
 			ctaBox.append(
-				el('h3', 'm-0 font-display text-xl font-bold text-ink', copy.ctaHeading),
-				el('p', 'mt-2 mb-0 max-w-[40rem] text-base leading-[1.65] text-ink-muted', copy.ctaBody),
+				el('h3', 'm-0 font-display text-xl font-bold text-ink', headingText),
+				el(
+					'p',
+					'mt-2 mb-0 max-w-[40rem] text-base leading-[1.65] text-ink-muted',
+					issueCount > 0 ? copy.ctaIssuesBody : copy.ctaBody,
+				),
 			);
-			const ctaLink = el(
-				'a',
-				'mt-5 inline-flex min-h-[3rem] items-center justify-center rounded-lg bg-ink px-6 py-3 text-base font-semibold text-canvas no-underline transition-colors hover:bg-[#1f2937]',
-				copy.ctaButton,
-			);
-			ctaLink.href = copy.ctaHref;
-			ctaLink.dataset.trackEvent = 'contact_page_clicked';
-			ctaLink.dataset.trackLocation = 'site_check_results';
-			ctaBox.append(ctaLink);
+			const actionsRow = el('div', 'mt-5 flex flex-wrap items-center gap-x-6 gap-y-3');
+			const contactUrl = `${copy.ctaHref}?${new URLSearchParams({
+				url: report.finalUrl,
+				audience: 'small-business',
+			}).toString()}`;
+			if (issueCount > 0) {
+				const bookLink = el(
+					'a',
+					'inline-flex min-h-[3rem] items-center justify-center rounded-lg bg-ink px-6 py-3 text-base font-semibold text-canvas no-underline transition-colors hover:bg-ink-muted',
+					copy.ctaBookCall,
+				);
+				bookLink.href = copy.bookCallHref;
+				bookLink.target = '_blank';
+				bookLink.rel = 'noopener noreferrer';
+				bookLink.dataset.trackEvent = 'book_call_clicked';
+				bookLink.dataset.trackLocation = 'site_check_results';
+				actionsRow.append(bookLink);
+
+				const sendLink = el(
+					'a',
+					'inline-flex min-h-[2.75rem] items-center text-base font-semibold text-ink underline decoration-2 decoration-accent-ink underline-offset-4 hover:decoration-accent',
+					copy.ctaButton,
+				);
+				sendLink.href = contactUrl;
+				sendLink.dataset.trackEvent = 'contact_page_clicked';
+				sendLink.dataset.trackLocation = 'site_check_results';
+				actionsRow.append(sendLink);
+			} else {
+				const ctaLink = el(
+					'a',
+					'inline-flex min-h-[3rem] items-center justify-center rounded-lg bg-ink px-6 py-3 text-base font-semibold text-canvas no-underline transition-colors hover:bg-ink-muted',
+					copy.ctaButton,
+				);
+				ctaLink.href = contactUrl;
+				ctaLink.dataset.trackEvent = 'contact_page_clicked';
+				ctaLink.dataset.trackLocation = 'site_check_results';
+				actionsRow.append(ctaLink);
+			}
+			ctaBox.append(actionsRow);
 			resultsEl.append(ctaBox);
 
 			resultsEl.hidden = false;

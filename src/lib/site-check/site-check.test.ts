@@ -1,3 +1,4 @@
+import { errorMessage } from "../../../functions/api/site-check";
 import { describe, expect, test } from "bun:test";
 import { analyzeRobotsTxt } from "./robots.ts";
 import { analyzeSite } from "./analyzer.ts";
@@ -260,5 +261,19 @@ describe("fetchSiteForCheck", () => {
     const result = await fetchSiteForCheck(new URL("https://example.com/"), mockFetch);
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.code).toBe("blocked_redirect");
+  });
+
+  test("differentiates unreachable 530/404 HTTP errors from 402/403 automated blocks", () => {
+    expect(errorMessage("http_error", "en", 530)).toContain(
+      "Could not reach that domain (HTTP 530)",
+    );
+    expect(errorMessage("http_error", "en", 530)).not.toContain("blocked automated reading");
+    expect(errorMessage("http_error", "en", 404)).toContain("404 (page not found)");
+    expect(errorMessage("http_error", "en", 402)).toContain(
+      "HTTP 402 and blocked automated reading",
+    );
+    expect(errorMessage("http_error", "en", 403)).toContain(
+      "HTTP 403 and blocked automated reading",
+    );
   });
 });
