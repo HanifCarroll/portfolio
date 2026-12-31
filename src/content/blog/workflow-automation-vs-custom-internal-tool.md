@@ -21,6 +21,7 @@ Both options have a clear place. The mistake is picking the wrong one for the pr
 If your team already uses good off-the-shelf tools (a booking app, accounting software, email, a form builder) and the main headache is **copying the same information from one app to another by hand**, start with automation.
 
 Good examples for Zapier, Make, or built-in app integrations:
+
 - Copying new website quote requests into a shared tracker and sending the customer an instant confirmation email.
 - Creating a draft invoice in QuickBooks or Xero when a job is marked complete.
 - Sending a reminder message 24 hours before a scheduled appointment.
@@ -41,6 +42,7 @@ Automations fall apart when you try to use a chain of triggers and spreadsheets 
 A custom internal tool doesn't mean building a huge ERP system. For a small business, it usually means one simple web app designed around your exact steps—for example, a searchable parts catalog and sales tracker like the prototype I built with [Desarmadero La Torre](/projects/desarmadero-la-torre/), or a single intake and job-status screen like [the One Tuesday workflow walkthrough](/projects/one-tuesday/).
 
 A focused internal tool wins when:
+
 1. One core workflow runs dozens or hundreds of times a month and drives revenue directly.
 2. Off-the-shelf software forces daily workarounds or double entry.
 3. You want one shared database with clean validation, role-based access, and zero per-seat SaaS bloat.

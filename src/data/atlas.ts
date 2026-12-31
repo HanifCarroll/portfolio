@@ -86,13 +86,15 @@ export const atlasProblems = [
     title: "Let AI assistants use your product",
     entries: ["mcp-server", "authentication", "agent-security-scanner"],
   },
-  { id: "charge", title: "Charge for it", entries: ["payments", "background-jobs", "transactional-email"] },
+  {
+    id: "charge",
+    title: "Charge for it",
+    entries: ["payments", "background-jobs", "transactional-email"],
+  },
 ] as const;
 
 /** Tool names are the bold labels in an entry's popular choices list. */
 export const atlasTools = (body = "", heading = "## Popular choices") =>
-  [
-    ...(body.split(heading)[1]?.split("\n## ")[0] ?? "").matchAll(
-      /^- \*\*(.+?)\*\*/gm,
-    ),
-  ].map((match) => match[1]);
+  [...(body.split(heading)[1]?.split("\n## ")[0] ?? "").matchAll(/^- \*\*(.+?)\*\*/gm)].map(
+    (match) => match[1],
+  );

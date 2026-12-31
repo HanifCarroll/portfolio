@@ -1,15 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import {
-  isAnalyticsAllowed,
-  sanitizeCaptureEvent,
-  sanitizePageUrl,
-  toOriginOnly,
-} from "./client";
-import {
-  buildUpstreamHeaders,
-  handlePosthogProxy,
-  resolvePosthogUpstream,
-} from "./proxy";
+import { isAnalyticsAllowed, sanitizeCaptureEvent, sanitizePageUrl, toOriginOnly } from "./client";
+import { buildUpstreamHeaders, handlePosthogProxy, resolvePosthogUpstream } from "./proxy";
 import { captureServerEvent, verifyCalSignature } from "./server";
 import { onRequestPost as calWebhookPost } from "../../../functions/api/cal-webhook";
 
@@ -32,9 +23,9 @@ describe("portfolio analytics", () => {
     expect(toOriginOnly("https://news.ycombinator.com/item?id=12345")).toBe(
       "https://news.ycombinator.com/",
     );
-    expect(sanitizePageUrl("https://www.hanifcarroll.com/contact?email=a@b.com&utm_source=linkedin")).toBe(
-      "https://www.hanifcarroll.com/contact?utm_source=linkedin",
-    );
+    expect(
+      sanitizePageUrl("https://www.hanifcarroll.com/contact?email=a@b.com&utm_source=linkedin"),
+    ).toBe("https://www.hanifcarroll.com/contact?utm_source=linkedin");
     const cleaned = sanitizeCaptureEvent({
       uuid: "1",
       event: "$pageview",
@@ -59,7 +50,9 @@ describe("portfolio analytics", () => {
     expect(isAnalyticsAllowed({ hostname: "preview.pages.dev" })).toBe(false);
     expect(isAnalyticsAllowed({ hostname: "www.hanifcarroll.com", webdriver: true })).toBe(false);
     expect(isAnalyticsAllowed({ hostname: "www.hanifcarroll.com", doNotTrack: "1" })).toBe(false);
-    expect(isAnalyticsAllowed({ hostname: "www.hanifcarroll.com", globalPrivacyControl: true })).toBe(false);
+    expect(
+      isAnalyticsAllowed({ hostname: "www.hanifcarroll.com", globalPrivacyControl: true }),
+    ).toBe(false);
     expect(isAnalyticsAllowed({ hostname: "www.hanifcarroll.com", internalFlag: "1" })).toBe(false);
   });
 
@@ -138,7 +131,10 @@ describe("portfolio analytics", () => {
     expect(unconfiguredRes.status).toBe(502);
 
     // Other signed events are ignored with 200
-    const cancelBody = JSON.stringify({ triggerEvent: "BOOKING_CANCELLED", payload: { uid: "b2" } });
+    const cancelBody = JSON.stringify({
+      triggerEvent: "BOOKING_CANCELLED",
+      payload: { uid: "b2" },
+    });
     const cancelSig = await signCal(secret, cancelBody);
     const ignoredRes = await calWebhookPost({
       request: new Request("https://www.hanifcarroll.com/api/cal-webhook", {

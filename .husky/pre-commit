@@ -1,13 +1,21 @@
 #!/bin/sh
 
-# Build the project before committing
-echo "🔨 Running build to check for errors..."
-bun run build
-
-# Check if build succeeded
-if [ $? -ne 0 ]; then
-  echo "❌ Build failed! Please fix errors before committing."
+echo "Checking formatting..."
+bun run format:check || {
+  echo "Format check failed. Run 'bun run format' before committing."
   exit 1
-fi
+}
 
-echo "✅ Build succeeded! Proceeding with commit..."
+echo "Running linter..."
+bun run lint || {
+  echo "Lint failed. Fix errors before committing."
+  exit 1
+}
+
+echo "Running build to check for errors..."
+bun run build || {
+  echo "Build failed. Fix errors before committing."
+  exit 1
+}
+
+echo "Pre-commit checks passed."

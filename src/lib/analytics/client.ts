@@ -27,7 +27,10 @@ export function toOriginOnly(value: unknown): unknown {
   }
 }
 
-export function extractReferringDomain(referrer: string, ownHosts = ANALYTICS_HOSTS): string | undefined {
+export function extractReferringDomain(
+  referrer: string,
+  ownHosts = ANALYTICS_HOSTS,
+): string | undefined {
   if (!referrer) return undefined;
   try {
     const host = new URL(referrer).hostname.toLowerCase();
@@ -38,7 +41,13 @@ export function extractReferringDomain(referrer: string, ownHosts = ANALYTICS_HO
   }
 }
 
-const ALLOWED_QUERY_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
+const ALLOWED_QUERY_PARAMS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+] as const;
 const URL_KEYS = ["$current_url", "$session_entry_url", "url", "link_url"] as const;
 
 export function sanitizePageUrl(value: string): string {
@@ -58,7 +67,9 @@ export function sanitizePageUrl(value: string): string {
   }
 }
 
-export function sanitizeReferrers(record?: Record<string, unknown>): Record<string, unknown> | undefined {
+export function sanitizeReferrers(
+  record?: Record<string, unknown>,
+): Record<string, unknown> | undefined {
   if (!record) return record;
   const next = { ...record };
   for (const key of REFERRER_KEYS) {

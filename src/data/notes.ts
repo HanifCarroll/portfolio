@@ -63,8 +63,7 @@ export default [
   {
     slug: "business-and-independent-work",
     title: "Business and independent work",
-    purpose:
-      "What I'm learning from running my own business.",
+    purpose: "What I'm learning from running my own business.",
     entries: [
       {
         title: "Work on what changes the outcome",

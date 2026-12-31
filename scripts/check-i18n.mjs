@@ -231,5 +231,7 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`Site check: ${pages.size} English pages verified; no Spanish pages or hreflang emitted.`);
+console.log(
+  `Site check: ${pages.size} English pages verified; no Spanish pages or hreflang emitted.`,
+);
 console.log(`JSON-LD: ${videosChecked} VideoObject upload dates use -03:00.`);

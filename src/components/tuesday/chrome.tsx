@@ -23,7 +23,15 @@ export function Hud({ act, onRead, locale }: { act: string; onRead: () => void; 
 }
 
 /** The opening screen. */
-export function Intro({ onStart, onRead, locale }: { onStart: () => void; onRead: () => void; locale: Locale }) {
+export function Intro({
+  onStart,
+  onRead,
+  locale,
+}: {
+  onStart: () => void;
+  onRead: () => void;
+  locale: Locale;
+}) {
   const copy = getTuesdayCopy(locale);
   return (
     <section className="t-intro">
@@ -69,12 +77,17 @@ export function Interstitial({
     >
       <p className="t-interstitial__clock">{formatClock(565, locale)}</p>
       <p className="t-interstitial__line">
-        {chrome.handled[0]}<strong>{metrics.completed}</strong>{chrome.handled[1]}<strong>{metrics.arrivals}</strong>{chrome.handled[2]}
+        {chrome.handled[0]}
+        <strong>{metrics.completed}</strong>
+        {chrome.handled[1]}
+        <strong>{metrics.arrivals}</strong>
+        {chrome.handled[2]}
       </p>
       <p className="t-interstitial__line">
-        <strong>{metrics.dropped}</strong>{droppedText}{" "}
-        <strong>{metrics.complaints}</strong>{complaintsText}{" "}
-        <strong>{metrics.carried}</strong>{carriedText}
+        <strong>{metrics.dropped}</strong>
+        {droppedText} <strong>{metrics.complaints}</strong>
+        {complaintsText} <strong>{metrics.carried}</strong>
+        {carriedText}
       </p>
       <p className="t-interstitial__punch">{chrome.oldRun}</p>
       <p className="t-interstitial__line">{chrome.next}</p>

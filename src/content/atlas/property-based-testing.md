@@ -21,11 +21,11 @@ This matters even more with coding agents. An agent writes example tests for the
 
 ## How testing approaches compare
 
-| Approach | How inputs are chosen | Bugs it catches best | Runtime and CI fit | TypeScript / Python tools |
-| --- | --- | --- | --- | --- |
-| **Example-based tests** | Written by hand for specific scenarios | Regressions on known flows and exact UI/API payloads | Very fast; runs at every commit | Vitest, Jest, Bun test / pytest |
-| **Property-based testing** | Generated from typed schemas and shrunk on failure | Boundary math, parser round-trips, idempotency, and invariant breaks | Fast to medium (100–500 runs per property); runs in CI | `fast-check` / Hypothesis |
-| **Fuzzing** | High-volume mutated byte or API payloads over minutes/hours | Crashes, unhandled exceptions, injection edge cases, and DoS inputs | Slower; best in a dedicated nightly or async CI job | Jazzer.js, Schemathesis / Atheris |
+| Approach                   | How inputs are chosen                                       | Bugs it catches best                                                 | Runtime and CI fit                                     | TypeScript / Python tools         |
+| -------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------ | --------------------------------- |
+| **Example-based tests**    | Written by hand for specific scenarios                      | Regressions on known flows and exact UI/API payloads                 | Very fast; runs at every commit                        | Vitest, Jest, Bun test / pytest   |
+| **Property-based testing** | Generated from typed schemas and shrunk on failure          | Boundary math, parser round-trips, idempotency, and invariant breaks | Fast to medium (100–500 runs per property); runs in CI | `fast-check` / Hypothesis         |
+| **Fuzzing**                | High-volume mutated byte or API payloads over minutes/hours | Crashes, unhandled exceptions, injection edge cases, and DoS inputs  | Slower; best in a dedicated nightly or async CI job    | Jazzer.js, Schemathesis / Atheris |
 
 ## Popular choices
 
