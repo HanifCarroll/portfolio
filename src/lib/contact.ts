@@ -74,7 +74,9 @@ export function validateContact(fields: FieldSource, locale: Locale = "en"): Con
   if (!value.name) errors.name = contact.errors.name;
   else if (value.name.length > CONTACT_LIMITS.name) errors.name = contact.errors.nameTooLong;
 
-  if (value.email.length > CONTACT_LIMITS.email || !EMAIL_PATTERN.test(value.email)) {
+  if (!value.email) {
+    errors.email = contact.errors.emailMissing;
+  } else if (value.email.length > CONTACT_LIMITS.email || !EMAIL_PATTERN.test(value.email)) {
     errors.email = contact.errors.email;
   }
 

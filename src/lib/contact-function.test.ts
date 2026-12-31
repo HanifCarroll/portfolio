@@ -153,7 +153,7 @@ describe("POST /api/contact", () => {
       ok: false,
       errors: {
         name: CONTACT_COPY.errors.name,
-        email: CONTACT_COPY.errors.email,
+        email: CONTACT_COPY.errors.emailMissing,
         message: CONTACT_COPY.errors.message,
       },
     });

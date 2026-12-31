@@ -33,9 +33,12 @@ const intro = isEs
 
 const formCopy = {
 	label: isEs ? 'Dirección de tu sitio web' : 'Your website address',
-	placeholder: isEs ? 'ejemplo: tunegocio.com' : 'example: yourbusiness.com',
-	submit: isEs ? 'Revisar sitio' : 'Check website',
+	placeholder: isEs ? 'tunegocio.com' : 'yourbusiness.com',
+	submit: isEs ? 'Revisar sitio' : 'Check my website',
 	checking: isEs ? 'Revisando tu sitio…' : 'Checking your site…',
+	checkingStatus: isEs
+		? 'Leyendo tu página y revisando cómo aparece en Google y ChatGPT…'
+		: 'Fetching your page and checking Google and ChatGPT visibility…',
 	helper: isEs
 		? 'Gratis y sin registro. Solo lee páginas públicas.'
 		: 'Free, no signup required. Checks public pages only.',
@@ -44,13 +47,17 @@ const formCopy = {
 
 const clientCopy = {
 	checking: formCopy.checking,
+	checkingStatus: formCopy.checkingStatus,
 	submit: formCopy.submit,
 	emptyError: isEs
 		? 'Pegá la dirección de un sitio web para revisarlo.'
 		: 'Enter a website address to check.',
 	networkError: isEs
 		? 'No se pudo completar la revisión. Probá de nuevo en unos segundos.'
-		: 'Could not complete the check. Try again in a few seconds.',
+		: 'I couldn’t finish that check. Wait a few seconds and try again, or send me your URL and I’ll check it myself.',
+	errorFallbackLink: isEs
+		? 'Mandame la dirección y la reviso a mano →'
+		: 'Send me your URL and I’ll check it manually →',
 	topFixesHeading: isEs ? 'Las correcciones para hacer primero' : 'Fixes to do first',
 	noFixesNote: isEs
 		? 'Los 7 controles básicos aprobaron. El paso siguiente suele ser publicar páginas claras por cada servicio y pregunta frecuente.'
@@ -64,16 +71,19 @@ const clientCopy = {
 	allChecksHeading: isEs ? 'Los 7 controles en detalle' : 'All 7 checks in detail',
 	fixPrefix: isEs ? 'Qué hacer:' : 'What to fix:',
 	checkedPrefix: isEs ? 'Dirección revisada:' : 'Checked address:',
-	ctaHeading: isEs ? '¿Querés que arregle esto en tu sitio?' : 'Want me to fix these on your site?',
+	ctaHeading: isEs ? 'Los 7 básicos aprobaron — ¿querés una revisión más a fondo?' : 'All 7 basics passed—want a deeper review?',
 	ctaBody: isEs
-		? 'Mandame tu dirección por el formulario de contacto y te respondo con los cambios concretos y un precio fijo.'
-		: 'Send me your URL through the contact form and I will reply with the exact changes and a fixed price.',
+		? 'Esta herramienta revisa los puntos técnicos básicos. Mandame tu dirección y miro gratis si tu texto, diseño y contacto convierten visitas en consultas.'
+		: 'This tool checks the technical basics. Send me your URL and I’ll take a free look at whether your copy, layout, and inquiry flow turn visitors into leads.',
+	ctaAllPassedButton: isEs ? 'Pedir revisión gratis' : 'Get a free review',
+	ctaAuditLink: isEs ? 'Ver diagnóstico web' : 'See the Website Lead Diagnostic',
 	ctaButton: isEs ? 'Enviar mi sitio por consulta' : 'Send me your site',
 	ctaHref: localizedPath('/contact/', locale),
+	auditHref: '/services/website-audit/',
 	ctaIssuesHeadingPrefix: isEs ? '¿Querés ayuda para corregir' : 'Want help fixing',
 	ctaIssuesBody: isEs
 		? 'Agendá una llamada corta de 15 minutos o enviame la dirección y te respondo con los cambios exactos y un precio fijo.'
-		: 'Book a quick 15-minute call or send me your URL and I will reply with the exact changes and a fixed price.',
+		: 'Book a quick 15-minute call or send me your URL and I’ll reply with the exact changes and a fixed price.',
 	ctaBookCall: isEs ? 'Agendar llamada de 15 min' : 'Book a 15-min review call',
 	bookCallHref: BOOK_CALL_URL,
 };
@@ -225,7 +235,8 @@ const jsonLd = {
 							autocomplete='url'
 							placeholder={formCopy.placeholder}
 							required
-							class='block min-w-0 flex-1 rounded-lg border border-line-strong bg-canvas px-4 py-3 font-sans text-base leading-[1.5] text-ink focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink'
+							aria-describedby='site-check-error'
+							class='block min-w-0 flex-1 rounded-lg border border-line-strong bg-canvas px-4 py-3 font-sans text-base leading-[1.5] text-ink focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-invalid:border-ink'
 							data-site-check-input
 						/>
 						<button
@@ -253,12 +264,21 @@ const jsonLd = {
 				</div>
 
 				<p
+					class='m-0 text-[0.9375rem] leading-[1.5] text-ink-muted'
+					role='status'
+					aria-live='polite'
+					hidden
+					data-site-check-status
+				></p>
+
+				<div
+					id='site-check-error'
 					class='m-0 text-base font-medium leading-[1.5] text-ink'
 					role='alert'
 					aria-live='polite'
 					hidden
 					data-site-check-error
-				></p>
+				></div>
 			</form>
 		</section>
 
@@ -312,9 +332,11 @@ const jsonLd = {
 
 	interface ClientCopy {
 		checking: string;
+		checkingStatus: string;
 		submit: string;
 		emptyError: string;
 		networkError: string;
+		errorFallbackLink: string;
 		topFixesHeading: string;
 		noFixesNote: string;
 		previewHeading: string;
@@ -328,8 +350,11 @@ const jsonLd = {
 		checkedPrefix: string;
 		ctaHeading: string;
 		ctaBody: string;
+		ctaAllPassedButton: string;
+		ctaAuditLink: string;
 		ctaButton: string;
 		ctaHref: string;
+		auditHref: string;
 		ctaIssuesHeadingPrefix: string;
 		ctaIssuesBody: string;
 		ctaBookCall: string;
@@ -345,6 +370,7 @@ const jsonLd = {
 		const form = root.querySelector<HTMLFormElement>('[data-site-check-form]')!;
 		const input = root.querySelector<HTMLInputElement>('[data-site-check-input]')!;
 		const submitBtn = root.querySelector<HTMLButtonElement>('[data-site-check-submit]')!;
+		const statusEl = root.querySelector<HTMLElement>('[data-site-check-status]')!;
 		const errorEl = root.querySelector<HTMLElement>('[data-site-check-error]')!;
 		const exampleBtn = root.querySelector<HTMLButtonElement>('[data-site-check-example]');
 
@@ -513,12 +539,20 @@ const jsonLd = {
 				const ctaLink = el(
 					'a',
 					'inline-flex min-h-[3rem] items-center justify-center rounded-lg bg-ink px-6 py-3 text-base font-semibold text-canvas no-underline transition-colors hover:bg-ink-muted',
-					copy.ctaButton,
+					copy.ctaAllPassedButton,
 				);
 				ctaLink.href = contactUrl;
 				ctaLink.dataset.trackEvent = 'contact_page_clicked';
 				ctaLink.dataset.trackLocation = 'site_check_results';
 				actionsRow.append(ctaLink);
+
+				const auditLink = el(
+					'a',
+					'inline-flex min-h-[2.75rem] items-center text-base font-semibold text-ink underline decoration-2 decoration-accent-ink underline-offset-4 hover:decoration-accent',
+					copy.ctaAuditLink,
+				);
+				auditLink.href = copy.auditHref;
+				actionsRow.append(auditLink);
 			}
 			ctaBox.append(actionsRow);
 			resultsEl.append(ctaBox);
@@ -531,15 +565,41 @@ const jsonLd = {
 			submitBtn.disabled = busy;
 			submitBtn.textContent = busy ? copy.checking : copy.submit;
 			form.setAttribute('aria-busy', String(busy));
+			statusEl.textContent = busy ? copy.checkingStatus : '';
+			statusEl.hidden = !busy;
+		};
+
+		const clearError = () => {
+			errorEl.hidden = true;
+			errorEl.replaceChildren();
+			input.removeAttribute('aria-invalid');
+		};
+
+		const showError = (message: string, fallbackUrl?: string) => {
+			errorEl.replaceChildren(el('p', 'm-0', message));
+			if (fallbackUrl) {
+				const recovery = el(
+					'a',
+					'mt-2 inline-block font-medium text-ink underline decoration-2 decoration-accent-ink underline-offset-4 hover:decoration-accent',
+					copy.errorFallbackLink,
+				);
+				recovery.href = `${copy.ctaHref}?${new URLSearchParams({
+					audience: 'small-business',
+					url: fallbackUrl,
+				}).toString()}`;
+				recovery.dataset.trackEvent = 'contact_page_clicked';
+				recovery.dataset.trackLocation = 'site_check_error_recovery';
+				errorEl.append(recovery);
+			}
+			input.setAttribute('aria-invalid', 'true');
+			errorEl.hidden = false;
 		};
 
 		const runCheck = async (rawUrl: string) => {
 			const trimmed = rawUrl.trim();
-			errorEl.hidden = true;
-			errorEl.textContent = '';
+			clearError();
 			if (!trimmed) {
-				errorEl.textContent = copy.emptyError;
-				errorEl.hidden = false;
+				showError(copy.emptyError);
 				input.focus();
 				return;
 			}
@@ -556,18 +616,18 @@ const jsonLd = {
 					report?: SiteCheckReport;
 				};
 				if (!response.ok || !payload.ok || !payload.report) {
-					errorEl.textContent = payload.error || copy.networkError;
-					errorEl.hidden = false;
+					showError(payload.error || copy.networkError, trimmed);
 					return;
 				}
 				renderReport(payload.report);
 			} catch {
-				errorEl.textContent = copy.networkError;
-				errorEl.hidden = false;
+				showError(copy.networkError, trimmed);
 			} finally {
 				setBusy(false);
 			}
 		};
+
+		input.addEventListener('input', clearError);
 
 		form.addEventListener('submit', (event) => {
 			event.preventDefault();

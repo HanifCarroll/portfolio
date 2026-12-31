@@ -1,7 +1,7 @@
 import { describe, expect, mock, spyOn, test } from "bun:test";
 import { parse } from "parse5";
 import { onRequestPost } from "../../functions/api/contact";
-import { EMAIL } from "../consts";
+import { BOOK_CALL_URL, EMAIL } from "../consts";
 import { getDictionary } from "../i18n";
 import { EMPTY_CONTACT_VALUES, renderContactFallback, submittedValues } from "./contact-fallback";
 import { HONEYPOT_FIELD, TURNSTILE_FIELD } from "./contact-fields";
@@ -97,7 +97,16 @@ describe("renderContactFallback", () => {
       ...elements(html, "textarea"),
     ].map((node) => attr(node, "name"));
     expect(names.sort()).toEqual(
-      ["audience", "business", "email", HONEYPOT_FIELD, "message", "name", "referral", "source"].sort(),
+      [
+        "audience",
+        "business",
+        "email",
+        HONEYPOT_FIELD,
+        "message",
+        "name",
+        "referral",
+        "source",
+      ].sort(),
     );
 
     const labels = elements(html, "label").map(textOf);
@@ -138,6 +147,7 @@ describe("renderContactFallback", () => {
     expect(html.indexOf(CONTACT_COPY.failure)).toBeGreaterThan(-1);
     expect(html.indexOf(CONTACT_COPY.failure)).toBeLessThan(html.indexOf("<form"));
     expect(elements(html, "a").some((node) => attr(node, "href") === `mailto:${EMAIL}`)).toBe(true);
+    expect(elements(html, "a").some((node) => attr(node, "href") === BOOK_CALL_URL)).toBe(true);
     expect(html).toContain('<meta name="robots" content="noindex">');
   });
 });
@@ -170,7 +180,7 @@ describe("Native POST /api/contact", () => {
     expect(valueOf(html, "name")).toBe(values.name);
     expect(valueOf(html, "business")).toBe(values.business);
     expect(valueOf(html, "message")).toBe(values.message);
-    expect(html).toContain(CONTACT_COPY.errors.email);
+    expect(html).toContain(CONTACT_COPY.errors.emailMissing);
     expect(fetch).not.toHaveBeenCalled();
   });
 

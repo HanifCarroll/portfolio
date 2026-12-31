@@ -87,6 +87,7 @@ const jsonLd = {
 						name='message'
 						rows='6'
 						required
+						placeholder={contact.messagePlaceholder}
 						maxlength={CONTACT_LIMITS.message}
 						aria-describedby='contact-message-error'
 					></textarea>
@@ -104,12 +105,18 @@ const jsonLd = {
 					<ContactVerification locale='en' />
 					<p class='mt-0 mb-4 text-base leading-[1.4] font-medium text-ink' role='alert' hidden data-contact-failure>{contact.failure}</p>
 					<button class:list={[buttonClass(), 'w-full cursor-pointer border-0 font-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:w-auto']} type='submit' data-contact-submit>{contact.submit}</button>
+					<p class='mt-3 mb-0 text-[0.9375rem] leading-[1.45] text-ink-muted'>{contact.submitNote}</p>
 				</div>
 			</form>
 
 			<div hidden tabindex='-1' class='focus:outline-none' data-contact-success>
 				<h2 class={sectionHeadingClass}>{contact.successHeading}</h2>
 				<p class:list={[deckClass, 'mt-6']}>{contact.successBody}</p>
+				<p class='mt-6 mb-0 text-base leading-[1.55] text-ink-muted'>{contact.successNext}</p>
+				<div class='mt-5 flex flex-wrap items-center gap-x-6 gap-y-3'>
+					<a class={buttonClass()} href={BOOK_CALL_URL} target='_blank' rel='noopener noreferrer' data-track-event='book_call_clicked' data-track-location='contact_success'>{action.bookCall}</a>
+					<a class:list={['font-medium text-ink', underlineClass]} href='/projects/'>See projects</a>
+				</div>
 			</div>
 		</div>
 
@@ -134,13 +141,15 @@ const jsonLd = {
 	const failure = form.querySelector<HTMLElement>('[data-contact-failure]')!;
 	const success = root.querySelector<HTMLElement>('[data-contact-success]');
 	const source = form.querySelector<HTMLInputElement>('[data-contact-source]')!;
-	const audienceSelect = form.querySelector<HTMLSelectElement>('#contact-audience');
 	const fieldNames: ContactField[] = ['name', 'email', 'business', 'referral', 'message'];
 
-	// Pre-select audience when visitors arrive from a /for/* hub link.
-	const queryAudience = new URLSearchParams(window.location.search).get('audience');
-	if (audienceSelect && queryAudience && Array.from(audienceSelect.options).some((opt) => opt.value === queryAudience)) {
-		audienceSelect.value = queryAudience;
+	for (const name of fieldNames) {
+		const control = form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null;
+		const message = form.querySelector<HTMLElement>(`[data-contact-error="${name}"]`);
+		control?.addEventListener('input', () => {
+			if (message) message.textContent = '';
+			control.removeAttribute('aria-invalid');
+		});
 	}
 
 	// Our own messages replace the browser's bubbles once the script runs.

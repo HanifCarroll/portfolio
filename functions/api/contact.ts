@@ -90,7 +90,7 @@ export const onRequestPost = async ({ request, env, waitUntil }: PagesContext) =
       locale,
       {
         name: contact.errors.name,
-        email: contact.errors.email,
+        email: contact.errors.emailMissing,
         message: contact.errors.message,
       },
       EMPTY_CONTACT_VALUES,
