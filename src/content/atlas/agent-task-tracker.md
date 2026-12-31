@@ -19,12 +19,12 @@ When a task spans several sessions or multiple agents, chat history is the wrong
 
 ## How task trackers for agents compare
 
-| Option | Where tasks sit | Dependency tracking | Multi-agent collision safety | Human visibility | Best fit |
-| --- | --- | --- | --- | --- | --- |
-| **File-based plans (`TODO.md` / `PLAN.md`)** | Git repo Markdown files | Manual prose only | Poor; parallel branches cause merge conflicts | Good in small repos | Single-agent tasks finishing in 1–2 sessions |
-| **GitHub Issues + `gh` CLI** | GitHub (outside git working tree) | Sub-issues or linked issue refs | Good via assignees, labels, and PR links | High; visible to whole team | Solo or team repos already shipping through GitHub PRs |
-| **Beads (`bd`) / repo-local trackers** | Repo-local structured store | First-class dependency graph (`ready` queries) | Strong; atomic claim and explicit blockers | Medium (CLI/TUI focused) | Heavy multi-agent workflows and long-running refactors |
-| **Linear / Jira** | Hosted tracker via CLI or MCP | Built-in blockers, cycles, and sprints | Strong with ticket states and branch links | High for clients, PMs, and agencies | Client engagements and teams already tracking sprints there |
+| Option                                       | Where tasks sit                   | Dependency tracking                            | Multi-agent collision safety                  | Human visibility                    | Best fit                                                    |
+| -------------------------------------------- | --------------------------------- | ---------------------------------------------- | --------------------------------------------- | ----------------------------------- | ----------------------------------------------------------- |
+| **File-based plans (`TODO.md` / `PLAN.md`)** | Git repo Markdown files           | Manual prose only                              | Poor; parallel branches cause merge conflicts | Good in small repos                 | Single-agent tasks finishing in 1–2 sessions                |
+| **GitHub Issues + `gh` CLI**                 | GitHub (outside git working tree) | Sub-issues or linked issue refs                | Good via assignees, labels, and PR links      | High; visible to whole team         | Solo or team repos already shipping through GitHub PRs      |
+| **Beads (`bd`) / repo-local trackers**       | Repo-local structured store       | First-class dependency graph (`ready` queries) | Strong; atomic claim and explicit blockers    | Medium (CLI/TUI focused)            | Heavy multi-agent workflows and long-running refactors      |
+| **Linear / Jira**                            | Hosted tracker via CLI or MCP     | Built-in blockers, cycles, and sprints         | Strong with ticket states and branch links    | High for clients, PMs, and agencies | Client engagements and teams already tracking sprints there |
 
 ## Popular choices
 
@@ -39,6 +39,7 @@ Whether you use GitHub Issues, Beads, or a repo-local tracker, every task should
 
 ```markdown
 ## Session handoff — 2026-12-06
+
 - **Status:** In progress (branch `feat/stripe-webhook-idempotency`)
 - **Done:** Added unique index on `stripe_events.event_id` and updated `/api/webhooks/stripe` handler.
 - **Verified with:** `bun test src/lib/billing/` (14 passing)

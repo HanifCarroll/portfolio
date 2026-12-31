@@ -54,10 +54,10 @@ Make sure your site doesn't have a noindex tag or a robots.txt rule blocking Goo
 
 Your page title and main headline should state what you do, who you serve, and where you work. Skip generic greetings.
 
-| Weak title | Clear title |
-| --- | --- |
-| Home \| Studio Verde | Landscape Design and Garden Maintenance in Portland \| Studio Verde |
-| Welcome to Alex Consulting | Bookkeeping for Freelancers and Small Agencies \| Alex Rivera |
+| Weak title                 | Clear title                                                         |
+| -------------------------- | ------------------------------------------------------------------- |
+| Home \| Studio Verde       | Landscape Design and Garden Maintenance in Portland \| Studio Verde |
+| Welcome to Alex Consulting | Bookkeeping for Freelancers and Small Agencies \| Alex Rivera       |
 
 ### 3. Give each main service its own page
 

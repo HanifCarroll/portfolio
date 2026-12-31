@@ -1,8 +1,18 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "../../i18n";
 import { getTuesdayCopy } from "../../lib/tuesday-sim/copy";
-import { configFor, runDay, type DayMetrics, type InterventionId } from "../../lib/tuesday-sim/engine";
-import { getTuesdayStory, TUESDAY_CREW, TUESDAY_RESULTS, TUESDAY_SEED } from "../../lib/tuesday-sim/story";
+import {
+  configFor,
+  runDay,
+  type DayMetrics,
+  type InterventionId,
+} from "../../lib/tuesday-sim/engine";
+import {
+  getTuesdayStory,
+  TUESDAY_CREW,
+  TUESDAY_RESULTS,
+  TUESDAY_SEED,
+} from "../../lib/tuesday-sim/story";
 
 /**
  * Act 2 — The Build. A scrollytelling track: each chapter scrolls in, applies
@@ -101,13 +111,11 @@ export function ActTwo({ compact = false, locale }: { compact?: boolean; locale:
               <div className="t2-card" key={chapter.id}>
                 <p className="t2-card__week">{chapter.week}</p>
                 <h3 className="t2-card__title">{chapter.title}</h3>
-                {chapter.body.map(
-                  (paragraph) => (
-                    <p key={paragraph} className="t2-card__body">
-                      {paragraph}
-                    </p>
-                  ),
-                )}
+                {chapter.body.map((paragraph) => (
+                  <p key={paragraph} className="t2-card__body">
+                    {paragraph}
+                  </p>
+                ))}
                 <p className={`t2-card__note ${applied.has(chapter.id) ? "is-visible" : ""}`}>
                   {chapter.stageNote}
                 </p>
@@ -154,9 +162,24 @@ function Metrics({ after, locale }: { after: DayMetrics; locale: Locale }) {
     <div className="t2-metrics" role="status">
       <Metric label={actTwo.handled} before={before.completed} after={after.completed} />
       <Metric label={actTwo.forgotten} before={before.dropped} after={after.dropped} good="down" />
-      <Metric label={actTwo.angry} before={before.complaints} after={after.complaints} good="down" />
-      <Metric label={actTwo.average} before={minutesShort(before.avgWaitMinutes)} after={minutesShort(after.avgWaitMinutes)} good="down" />
-      <Metric label={actTwo.coordination} before={hoursShort(before.manualMinutes)} after={hoursShort(after.manualMinutes)} good="down" />
+      <Metric
+        label={actTwo.angry}
+        before={before.complaints}
+        after={after.complaints}
+        good="down"
+      />
+      <Metric
+        label={actTwo.average}
+        before={minutesShort(before.avgWaitMinutes)}
+        after={minutesShort(after.avgWaitMinutes)}
+        good="down"
+      />
+      <Metric
+        label={actTwo.coordination}
+        before={hoursShort(before.manualMinutes)}
+        after={hoursShort(after.manualMinutes)}
+        good="down"
+      />
     </div>
   );
 }

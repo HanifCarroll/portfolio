@@ -79,12 +79,16 @@ export function ActThree({ compact = false, locale }: { compact?: boolean; local
         <div className="t3-stress__result">
           <div className="t3-stress__col">
             <span className="t3-stress__label">{copy.old}</span>
-            <strong>{copy.count(before.completed, before.arrivals)} {actThree.handled(before.completed)}</strong>
+            <strong>
+              {copy.count(before.completed, before.arrivals)} {actThree.handled(before.completed)}
+            </strong>
             <span>{actThree.counts(before)}</span>
           </div>
           <div className="t3-stress__col">
             <span className="t3-stress__label">{copy.new}</span>
-            <strong>{copy.count(after.completed, after.arrivals)} {actThree.handled(after.completed)}</strong>
+            <strong>
+              {copy.count(after.completed, after.arrivals)} {actThree.handled(after.completed)}
+            </strong>
             <span>{actThree.counts(after)}</span>
           </div>
         </div>
@@ -163,10 +167,7 @@ function DuelPanel({
   const completed = metrics?.completed ?? 0;
   const dropped = metrics?.dropped ?? 0;
   const complaints = metrics?.complaints ?? 0;
-  const backlog = Math.max(
-    0,
-    (metrics?.arrivals ?? 0) - completed - dropped,
-  );
+  const backlog = Math.max(0, (metrics?.arrivals ?? 0) - completed - dropped);
   return (
     <div className={`t3-panel t3-panel--${tone}`}>
       <div className="t3-panel__head">
@@ -200,12 +201,23 @@ function DuelPanel({
   );
 }
 
-function Verdict({ before, after, locale }: { before: DayMetrics; after: DayMetrics; locale: Locale }) {
+function Verdict({
+  before,
+  after,
+  locale,
+}: {
+  before: DayMetrics;
+  after: DayMetrics;
+  locale: Locale;
+}) {
   const { actThree } = getTuesdayCopy(locale);
   const diff = compareDays(before, after);
   return (
     <div className="t3-verdict" role="status">
-      <p><strong>{actThree.verdict}</strong> {actThree.verdictDetail(before, after, diff.hoursReclaimed)}</p>
+      <p>
+        <strong>{actThree.verdict}</strong>{" "}
+        {actThree.verdictDetail(before, after, diff.hoursReclaimed)}
+      </p>
     </div>
   );
 }

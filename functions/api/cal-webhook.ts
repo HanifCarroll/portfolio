@@ -40,7 +40,8 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
   if (parsed.triggerEvent === "BOOKING_CREATED") {
     const uid = parsed.payload?.uid || crypto.randomUUID();
     const meta = parsed.payload?.metadata ?? {};
-    const str = (key: string) => (typeof meta[key] === "string" ? (meta[key] as string).slice(0, 120) : undefined);
+    const str = (key: string) =>
+      typeof meta[key] === "string" ? (meta[key] as string).slice(0, 120) : undefined;
     const recorded = await captureServerEvent(
       env,
       "cal_booking_created",

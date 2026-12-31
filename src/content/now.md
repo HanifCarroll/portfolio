@@ -18,7 +18,7 @@ On [BA Eventos](https://baeventos.com), I wrapped up the research pipeline that 
 
 ## Learning Turkish
 
-I'm learning Turkish by re-watching *Leyla ile Mecnun* and building my own study tools around the show. I built [Neden](https://neden.hanifcarroll.com/) so I can click any subtitle word for a grammar and suffix breakdown, and I just folded my flashcards and grammar notes into a single web app built from the show's subtitles. Right now my goal is just understanding the shows I watch and Turkish people I meet in Buenos Aires, not speaking yet.
+I'm learning Turkish by re-watching _Leyla ile Mecnun_ and building my own study tools around the show. I built [Neden](https://neden.hanifcarroll.com/) so I can click any subtitle word for a grammar and suffix breakdown, and I just folded my flashcards and grammar notes into a single web app built from the show's subtitles. Right now my goal is just understanding the shows I watch and Turkish people I meet in Buenos Aires, not speaking yet.
 
 ## Fitness
 

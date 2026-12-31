@@ -90,10 +90,18 @@ export function ActOne({ locale, active, onDayEnd, onSkip, compact = false }: Ac
           {formatClock(frame?.time ?? 0, locale)}
         </div>
         <div className="t1-hud__stats">
-          <span>{actOne.handled} {metrics?.completed ?? 0}</span>
-          <span className="t1-hud__bad">{actOne.forgotten} {metrics?.dropped ?? 0}</span>
-          <span className="t1-hud__bad">{actOne.angry} {metrics?.complaints ?? 0}</span>
-          <span>{actOne.backlog} {backlog}</span>
+          <span>
+            {actOne.handled} {metrics?.completed ?? 0}
+          </span>
+          <span className="t1-hud__bad">
+            {actOne.forgotten} {metrics?.dropped ?? 0}
+          </span>
+          <span className="t1-hud__bad">
+            {actOne.angry} {metrics?.complaints ?? 0}
+          </span>
+          <span>
+            {actOne.backlog} {backlog}
+          </span>
         </div>
         {!compact && (
           <div className={`t1-hud__lock ${operatorBusy ? "is-busy" : ""}`}>
@@ -115,8 +123,7 @@ export function ActOne({ locale, active, onDayEnd, onSkip, compact = false }: Ac
       {!started && (
         <div className="t1-brief" role="note">
           <p>
-            {actOne.demand}{" "}
-            <strong>{compact ? actOne.compactAction : actOne.action}</strong>{" "}
+            {actOne.demand} <strong>{compact ? actOne.compactAction : actOne.action}</strong>{" "}
             {compact ? actOne.compactNote : actOne.note}
           </p>
         </div>
@@ -187,7 +194,9 @@ function JobCard({
       <span className="t1-card__meta">
         <span className={`t1-chip t1-chip--${job.kind}`}>{actOne.kinds[job.kind]}</span>
         {job.isDuplicate && <span className="t1-chip t1-chip--dup">{actOne.duplicate}</span>}
-        {ghost === "complaint" && <span className="t1-chip t1-chip--angry">{actOne.complaint}</span>}
+        {ghost === "complaint" && (
+          <span className="t1-chip t1-chip--angry">{actOne.complaint}</span>
+        )}
       </span>
       {handling && (
         <span className="t1-card__progress" style={{ "--progress": progress } as CSSProperties}>

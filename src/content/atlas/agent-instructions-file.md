@@ -27,11 +27,11 @@ Keep the root file short and current. Put stable facts and commands in `AGENTS.m
 
 ## How instruction formats compare
 
-| Format | Tools that read it | When it loads | Best scope | Maintenance cost |
-| --- | --- | --- | --- | --- |
-| **`AGENTS.md`** | Codex, Cursor, opencode, Amp, and others | Every session (root plus touched subfolders) | Repo-wide commands, layout, and house rules | Low when kept under 150 lines |
-| **`CLAUDE.md`** | Claude Code | Every session (root plus touched subfolders) | Same as `AGENTS.md`, or a 1-line `@AGENTS.md` pointer | Very low when pointing to `AGENTS.md` |
-| **`.cursor/rules`** | Cursor | Always, by file glob, or on request | File-pattern rules (for example, `*.sql` or `src/api/**`) | Medium as rule files multiply |
+| Format                       | Tools that read it                                  | When it loads                                 | Best scope                                                 | Maintenance cost                              |
+| ---------------------------- | --------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------- |
+| **`AGENTS.md`**              | Codex, Cursor, opencode, Amp, and others            | Every session (root plus touched subfolders)  | Repo-wide commands, layout, and house rules                | Low when kept under 150 lines                 |
+| **`CLAUDE.md`**              | Claude Code                                         | Every session (root plus touched subfolders)  | Same as `AGENTS.md`, or a 1-line `@AGENTS.md` pointer      | Very low when pointing to `AGENTS.md`         |
+| **`.cursor/rules`**          | Cursor                                              | Always, by file glob, or on request           | File-pattern rules (for example, `*.sql` or `src/api/**`)  | Medium as rule files multiply                 |
 | **Skill files (`SKILL.md`)** | Claude Code, Codex, Cursor, Antigravity, and others | On demand when a task matches the description | Long workflows: deploys, migrations, and review checklists | Low because unused skills stay out of context |
 
 ## Popular choices
@@ -49,6 +49,7 @@ Keep the root file concrete and under 150 lines. Here is a minimal starting temp
 # Project instructions
 
 ## Commands
+
 - Install: `bun install --frozen-lockfile`
 - Dev server: `bun run dev`
 - Type-check and build: `bun run build`
@@ -56,11 +57,13 @@ Keep the root file concrete and under 150 lines. Here is a minimal starting temp
 - Lint: `bun run lint`
 
 ## Repo map
+
 - `src/app/` — Next.js routes and server actions
 - `src/lib/db/` — Drizzle schema and query helpers (reuse these; do not write raw SQL in routes)
 - `src/lib/billing/` — Stripe checkout and webhook handlers
 
 ## Guardrails
+
 - Never edit files inside `src/generated/`; regenerate with `bun run db:types`.
 - Validate every API request body with Zod before touching the database.
 - Run `bun run lint && bun test && bun run build` before reporting a task done.

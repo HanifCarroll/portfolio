@@ -40,6 +40,7 @@ Here is the honest tradeoff where each option wins:
 Before signing with either an agency or a freelancer, check where the repository and cloud accounts live. Some agencies keep code in their own GitHub organization or deploy to shared agency hosting until final payment, which creates real friction if the relationship ends early.
 
 Insist on three ground rules regardless of who you hire:
+
 1. Every commit lands in your own GitHub organization from week one.
 2. Hosting, databases, Stripe, and Apple/Google store accounts stay under your company's billing.
 3. Setup steps, environment variables, and release instructions stay documented in the repo so your future in-house hires can take over without a rescue project.

@@ -27,6 +27,7 @@ Pick one well-defined slice first: a marketing site, a single feature milestone,
 Every line of code, every domain, and every hosting or app store account should sit inside your agency's or your client's organization from the first commit. Never let an outside contractor hold the only GitHub repo, Cloudflare account, or Apple Developer listing.
 
 Ask directly before kickoff:
+
 - Where will commits land each week?
 - Will we have full admin access to hosting, databases, and environment variables?
 - Do you leave written setup and deployment notes so another engineer can take over later?
@@ -38,6 +39,7 @@ If the answers are vague, walk away.
 Different agencies prefer different setups. Some want a developer who stays completely behind the scenes while the producer handles the client. Others want an engineer who joins the client's Slack and Jira under the agency's banner.
 
 Clarify three things upfront:
+
 - **Mutual NDA:** Both sides sign before you share client designs, credentials, or repo access.
 - **Channel rules:** Agree on who speaks directly to the client and how change requests get scoped so out-of-scope asks don't eat into your agency's margin.
 - **Workday overlap:** If your team works U.S. Eastern hours, working with an engineer on the same schedule avoids 24-hour delays over simple design questions.
@@ -57,6 +59,7 @@ Ask what they check before handing a preview link over: responsive layouts down 
 ## A quick vetting checklist before kickoff
 
 Before signing off on a new white-label partner, confirm these five points:
+
 1. You have a signed mutual NDA and clear white-label or embedded rules.
 2. Code and cloud accounts live in your agency's or client's organization from commit one.
 3. The first engagement is one bounded milestone with a clear scope and review rhythm.

@@ -21,6 +21,7 @@ Most small businesses don't need a monthly retainer, and free automated PDFs usu
 For an owner-led service business or online store, a focused human review usually sits between **$350 and $1,500** as a one-time fixed fee, delivered within a week.
 
 Watch out for two extremes:
+
 - **Free "audits" that are really sales decks:** Automated tools flag harmless code warnings to scare you into buying a full redesign.
 - **Monthly A/B-testing retainers:** Running statistically valid split tests requires thousands of visitors and hundreds of conversions per month. If your site gets a few hundred visitors a month, A/B testing software wastes time and money.
 
@@ -29,18 +30,23 @@ Watch out for two extremes:
 A good diagnostic looks at your site the way an actual buyer does—not just the way a crawler does—and ends with a short, prioritized fix list rather than a 60-page binder.
 
 ### 1. First-screen clarity on desktop and phone
+
 Does the headline immediately say what you do, who it's for, and what to do next? Are your primary calls to action visible without hunting?
 
 ### 2. One complete inquiry or booking journey
+
 Walk through the entire path a real customer takes: landing page, service details, pricing or quote expectations, and submitting the form or booking a call. Test every field and confirmation message on both mobile and desktop.
 
 ### 3. Tracking and lead-capture reliability
+
 Confirm that contact forms actually deliver to your inbox, booking links work, phone links dial properly on mobile, and analytics record real inquiries instead of only raw pageviews.
 
 ### 4. Google and ChatGPT visibility basics
+
 Verify that search engines and AI assistants can crawl your pages, read clear titles and meta descriptions, understand your services in plain text (not locked inside images), and see clean structured data. You can run a fast self-check on these basics with [my free Google and ChatGPT website check](/tools/site-check/).
 
 ### 5. Top 3 prioritized fixes with clear effort estimates
+
 You shouldn't leave an audit with 47 minor tweaks weighted equally. You want the 3 changes most likely to increase inquiries first, explained in plain English so you can implement them yourself, hand them to your developer, or hire the auditor to build them.
 
 ## What to expect from my Website Lead Diagnostic

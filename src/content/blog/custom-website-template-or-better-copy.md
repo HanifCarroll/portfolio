@@ -18,11 +18,11 @@ In my client work, I've noticed that helping a small business with software rare
 
 ## Quick decision table
 
-| Your situation right now | Best option | Typical cost and time |
-| --- | --- | --- |
-| Starting out, or running a simple service | Clean template (Carrd, Squarespace, Shopify, or simple WordPress) | Low monthly fee; days to launch |
-| Existing working site with few inquiries | Better copy, layout, and booking flow on the current site | Small fixed project; days to 2 weeks |
-| Custom booking rules, calculators, interactive tools, or tight control over speed and SEO | Custom website or custom feature | Fixed project; 2 to 6 weeks |
+| Your situation right now                                                                  | Best option                                                       | Typical cost and time                |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------ |
+| Starting out, or running a simple service                                                 | Clean template (Carrd, Squarespace, Shopify, or simple WordPress) | Low monthly fee; days to launch      |
+| Existing working site with few inquiries                                                  | Better copy, layout, and booking flow on the current site         | Small fixed project; days to 2 weeks |
+| Custom booking rules, calculators, interactive tools, or tight control over speed and SEO | Custom website or custom feature                                  | Fixed project; 2 to 6 weeks          |
 
 ## When a template is plenty
 

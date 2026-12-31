@@ -30,12 +30,12 @@ A logo, a stock photo, a vague slogan, and a "Learn more" button fail this test.
 
 Here is what happens when you replace a vague slogan with a specific offer.
 
-| Before (vague) | After (passes the 5-second test) |
-| --- | --- |
-| Elevating brands with digital experiences | Shopify stores for skincare and wellness brands |
-| Financial clarity for modern businesses | Bookkeeping and tax prep for US freelancers |
-| Quality service you can trust | Residential plumbing in Austin with fixed upfront quotes |
-| Capturing your most timeless moments | Wedding and family photography in Buenos Aires with 10-day gallery delivery |
+| Before (vague)                            | After (passes the 5-second test)                                            |
+| ----------------------------------------- | --------------------------------------------------------------------------- |
+| Elevating brands with digital experiences | Shopify stores for skincare and wellness brands                             |
+| Financial clarity for modern businesses   | Bookkeeping and tax prep for US freelancers                                 |
+| Quality service you can trust             | Residential plumbing in Austin with fixed upfront quotes                    |
+| Capturing your most timeless moments      | Wedding and family photography in Buenos Aires with 10-day gallery delivery |
 
 With each "after" line, a visitor immediately knows what the business offers and who it's for. Where it matters, they also see the location, pricing model, or turnaround time without having to scroll.
 

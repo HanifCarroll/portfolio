@@ -20,12 +20,12 @@ Formal specs work well alongside coding agents. A spec is short enough for a hum
 
 ## How the main approaches compare
 
-| Approach | Syntax and learning curve | How it checks paths | Best fit | Setup cost |
-| --- | --- | --- | --- | --- |
-| **TLA+** | Math-oriented notation; steeper curve | Exhaustive state-space search via TLC | Concurrent and distributed protocols, queues, and consensus | Medium to high |
-| **Alloy** | Relational logic; compact models | Bounded solver finds counterexamples in seconds | Permission models, schema invariants, and structural rules | Medium |
-| **Quint** | Typed, programmer-friendly syntax on TLA+ | Built-in simulator plus model checker | Product workflows: checkout, billing webhooks, and sync | Low to medium |
-| **State-machine model checks** | Plain TypeScript/Python state tables (e.g., XState) | Graph traversal or model-based test generation against real code | Enforcing allowed transitions directly inside app handlers | Low |
+| Approach                       | Syntax and learning curve                           | How it checks paths                                              | Best fit                                                    | Setup cost     |
+| ------------------------------ | --------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------- | -------------- |
+| **TLA+**                       | Math-oriented notation; steeper curve               | Exhaustive state-space search via TLC                            | Concurrent and distributed protocols, queues, and consensus | Medium to high |
+| **Alloy**                      | Relational logic; compact models                    | Bounded solver finds counterexamples in seconds                  | Permission models, schema invariants, and structural rules  | Medium         |
+| **Quint**                      | Typed, programmer-friendly syntax on TLA+           | Built-in simulator plus model checker                            | Product workflows: checkout, billing webhooks, and sync     | Low to medium  |
+| **State-machine model checks** | Plain TypeScript/Python state tables (e.g., XState) | Graph traversal or model-based test generation against real code | Enforcing allowed transitions directly inside app handlers  | Low            |
 
 ## Popular choices
 

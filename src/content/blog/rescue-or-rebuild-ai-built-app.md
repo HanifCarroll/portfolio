@@ -17,11 +17,11 @@ Most of the time, neither extreme fits. Many AI-built apps already have a workin
 
 ## Three paths compared
 
-| Option | Typical timeline | Pricing model | What stays | Best fit |
-| --- | --- | --- | --- | --- |
-| **Rescue sprint** | 5 business days (after a 48-hour audit) | $1,000 audit ($500 upfront, $500 on delivery; credited toward a $2,500 five-day fixed-scope sprint) | Your repository, UI, hosting accounts, and working user flows | Apps with real users or a launch date where blockers sit in auth, payments, data rules, or deploys |
-| **Targeted refactor** | 2–4 weeks | Quoted by weekly milestone | Your frontend screens, brand, and working features while one broken subsystem gets replaced | Products where one core layer—such as billing, permissions, or the schema—needs a full rewrite |
-| **Full rebuild** | 4–12+ weeks | Custom project quote | Product lessons and user feedback; code and database start fresh | Unrecoverable data models, severe platform lock-in, or an early prototype with zero real users |
+| Option                | Typical timeline                        | Pricing model                                                                                       | What stays                                                                                  | Best fit                                                                                           |
+| --------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **Rescue sprint**     | 5 business days (after a 48-hour audit) | $1,000 audit ($500 upfront, $500 on delivery; credited toward a $2,500 five-day fixed-scope sprint) | Your repository, UI, hosting accounts, and working user flows                               | Apps with real users or a launch date where blockers sit in auth, payments, data rules, or deploys |
+| **Targeted refactor** | 2–4 weeks                               | Quoted by weekly milestone                                                                          | Your frontend screens, brand, and working features while one broken subsystem gets replaced | Products where one core layer—such as billing, permissions, or the schema—needs a full rewrite     |
+| **Full rebuild**      | 4–12+ weeks                             | Custom project quote                                                                                | Product lessons and user feedback; code and database start fresh                            | Unrecoverable data models, severe platform lock-in, or an early prototype with zero real users     |
 
 A rescue sprint does not aim to rewrite every file for style. Its job is to close security gaps, stabilize money and data flows, put automated tests on critical paths, and leave you with a repository you or your AI tools can ship from safely.
 

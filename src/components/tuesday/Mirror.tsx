@@ -68,9 +68,7 @@ export function Mirror({ locale }: { locale: Locale }) {
 
       {answeredAll && (
         <div className="t4-readout" role="status">
-          <p className="t4-readout__score">
-            {copy.count(score, statements.length)}
-          </p>
+          <p className="t4-readout__score">{copy.count(score, statements.length)}</p>
           <h4>{readout.headline}</h4>
           <p>{readout.body}</p>
         </div>

@@ -26,18 +26,18 @@ A plain 500-word page with real ranges, timelines, and tradeoffs helps in two wa
 
 Open your last 20 client messages or call notes and fill in the worksheet below. Write down the exact wording your customers use, not polished industry terms.
 
-| Category | Prompt to jog your memory | Your customer's real question |
-| --- | --- | --- |
-| Price | What do people ask about cost, ranges, or extra fees? | |
-| Timeline | How long does the work take, or how soon can you start? | |
-| Service area or fit | Who do you work with, or which areas do you cover? | |
-| What is included | What does a client actually get when they pay you? | |
-| Option A vs. Option B | Which two choices do clients compare before deciding? | |
-| Common fear | What makes a buyer hesitate or worry before saying yes? | |
-| Preparation | What does a client need to do or send before you start? | |
-| DIY vs. hiring you | When should someone handle the job themselves instead of hiring you? | |
-| Maintenance or aftercare | What happens after the work is done? | |
-| Choosing a provider | How should someone tell a good provider from a bad one? | |
+| Category                 | Prompt to jog your memory                                            | Your customer's real question |
+| ------------------------ | -------------------------------------------------------------------- | ----------------------------- |
+| Price                    | What do people ask about cost, ranges, or extra fees?                |                               |
+| Timeline                 | How long does the work take, or how soon can you start?              |                               |
+| Service area or fit      | Who do you work with, or which areas do you cover?                   |                               |
+| What is included         | What does a client actually get when they pay you?                   |                               |
+| Option A vs. Option B    | Which two choices do clients compare before deciding?                |                               |
+| Common fear              | What makes a buyer hesitate or worry before saying yes?              |                               |
+| Preparation              | What does a client need to do or send before you start?              |                               |
+| DIY vs. hiring you       | When should someone handle the job themselves instead of hiring you? |                               |
+| Maintenance or aftercare | What happens after the work is done?                                 |                               |
+| Choosing a provider      | How should someone tell a good provider from a bad one?              |                               |
 
 You don't need to turn all 10 rows into pages right away. Pick just the top 3 questions that come up most often before a real sale, and start with those.
 
