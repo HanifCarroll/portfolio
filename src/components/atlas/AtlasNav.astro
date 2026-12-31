@@ -20,7 +20,10 @@ const { problems, sections } = await getAtlasCatalog(locale);
 		class='mb-6 w-full rounded-lg -outline-offset-2 border border-ink-muted bg-canvas px-3 py-2 font-sans text-base text-ink placeholder:text-ink-muted focus:border-ink'
 		data-atlas-search
 	/>
-	<p class='m-0 mb-4 hidden font-sans text-base text-ink-muted' data-atlas-empty>{copy.noMatches}</p>
+	<div class='mb-4 hidden font-sans text-base text-ink-muted' data-atlas-empty>
+		<p class='m-0'>{copy.noMatches}</p>
+		<button type='button' class='mt-2 cursor-pointer border-0 bg-transparent p-0 font-sans text-base font-medium text-ink underline decoration-2 decoration-accent-ink underline-offset-4 hover:decoration-accent' data-atlas-clear>{copy.clearSearch}</button>
+	</div>
 	<nav aria-label={copy.entriesLabel}>
 		{sections.map((section) => (
 			<div class='mb-6' data-atlas-group>
@@ -51,6 +54,7 @@ const { problems, sections } = await getAtlasCatalog(locale);
 	document.querySelectorAll<HTMLElement>('[data-atlas-nav-root]').forEach((root) => {
 		const input = root.querySelector<HTMLInputElement>('[data-atlas-search]')!;
 		const empty = root.querySelector<HTMLElement>('[data-atlas-empty]')!;
+		const clearBtn = root.querySelector<HTMLButtonElement>('[data-atlas-clear]');
 		const foldAccents = root.hasAttribute('data-atlas-fold-accents');
 		const normalize = (value: string) => {
 			const lower = value.toLowerCase();
@@ -72,6 +76,11 @@ const { problems, sections } = await getAtlasCatalog(locale);
 				shown += groupShown;
 			});
 			empty.classList.toggle('hidden', shown > 0);
+		});
+		clearBtn?.addEventListener('click', () => {
+			input.value = '';
+			input.dispatchEvent(new Event('input'));
+			input.focus();
 		});
 	});
 </script>

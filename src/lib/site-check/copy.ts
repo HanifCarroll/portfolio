@@ -121,7 +121,7 @@ function formatCheck(item: SiteCheckItemAnalysis, locale: SiteCheckLocale): Form
               : "This page has no <title> tag, which is the main blue link people see on Google."
             : isEs
               ? `El título de la página es demasiado corto o genérico (${titleLength} caracteres) y no dice qué ofrecés.`
-              : `Your page title is too short or generic (${titleLength} characters) and does not explain what you offer.`,
+              : `Your page title is too short or generic (${titleLength} characters) and doesn’t explain what you offer.`,
           fix: isEs
             ? "Escribí un título claro de 45 a 60 caracteres con tu servicio principal, tu ciudad o público y el nombre de tu negocio."
             : "Write a clear 45 to 60 character title naming your main service, who or where you serve, and your business name.",
@@ -142,7 +142,7 @@ function formatCheck(item: SiteCheckItemAnalysis, locale: SiteCheckLocale): Form
               : `Your page title is ${titleLength} characters (Google often cuts titles past 60) and your meta description ${!hasDescription ? "is missing" : descTooLong ? `is ${descriptionLength} characters` : `is very short (${descriptionLength} characters)`}.`,
             fix: isEs
               ? "Acortá el título a entre 45 y 60 caracteres y escribí una meta descripción clara de 120 a 155 caracteres que diga qué hacés, para quién y cuál es el primer paso."
-              : "Shorten the page title to 45 to 60 characters and write a clear 120 to 155 character meta description explaining what you do, who it is for, and the first step.",
+              : "Shorten the page title to 45 to 60 characters and write a clear 120 to 155 character meta description explaining what you do, who it’s for, and the first step.",
           };
         }
         if (titleTooLong) {
@@ -187,7 +187,7 @@ function formatCheck(item: SiteCheckItemAnalysis, locale: SiteCheckLocale): Form
               : `Your meta description is very short (${descriptionLength} characters).`,
           fix: isEs
             ? "Agregá una descripción en una o dos frases claras (120 a 155 caracteres) que diga qué resolvés y cuál es el primer paso."
-            : "Add a clear 120 to 155 character meta description explaining what you do, who it is for, and the first step.",
+            : "Add a clear 120 to 155 character meta description explaining what you do, who it’s for, and the first step.",
         };
       }
       return {
@@ -233,13 +233,13 @@ function formatCheck(item: SiteCheckItemAnalysis, locale: SiteCheckLocale): Form
           finding: h1Generic
             ? isEs
               ? `El titular principal tiene solo ${h1WordCount} palabras o es un saludo genérico, así que alguien nuevo no entiende de inmediato qué hacés.`
-              : `Your main headline is only ${h1WordCount} words or uses a generic greeting, so a first-time visitor cannot tell what you offer in 5 seconds.`
+              : `Your main headline is only ${h1WordCount} words or uses a generic greeting, so a first-time visitor can’t tell what you offer in 5 seconds.`
             : isEs
               ? `La página tiene ${h1Count} etiquetas <h1>, lo que diluye cuál es el mensaje principal.`
               : `This page uses ${h1Count} separate <h1> tags, which makes the main topic less clear.`,
           fix: isEs
             ? "Usá un solo <h1> concreto con esta estructura: qué ofrecés + para quién + qué resultado concreto consigue."
-            : "Use one specific <h1> covering what you offer, who it is for, and the concrete outcome.",
+            : "Use one specific <h1> covering what you offer, who it’s for, and the concrete outcome.",
         };
       }
       return {
@@ -394,7 +394,7 @@ function formatCheck(item: SiteCheckItemAnalysis, locale: SiteCheckLocale): Form
             : "HTTPS and mobile viewport are set, but there is no canonical link confirming the official URL to Google.",
           fix: isEs
             ? 'Agregá una etiqueta <link rel="canonical"> para evitar que Google divida la autoridad entre versiones con y sin www o parámetros.'
-            : 'Add a <link rel="canonical"> tag so Google does not split search credit across duplicate URL versions.',
+            : 'Add a <link rel="canonical"> tag so Google doesn’t split search credit across duplicate URL versions.',
         };
       }
       return {

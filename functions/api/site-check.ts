@@ -32,21 +32,21 @@ export function errorMessage(code: string, locale: SiteCheckLocale, status?: num
     case "blocked_redirect":
       return isEs
         ? "Solo podemos revisar sitios web públicos con un dominio válido."
-        : "Only public websites with a standard domain name can be checked.";
+        : "I can only check public websites with a standard domain name, like yourbusiness.com.";
     case "unsupported_scheme":
     case "invalid":
     case "too_long":
       return isEs
         ? "Ingresá una dirección web válida, por ejemplo tusitio.com."
-        : "Enter a valid website address, such as yourbusiness.com.";
+        : "Enter a full website address, like yourbusiness.com.";
     case "timeout":
       return isEs
         ? "El sitio tardó demasiado en responder. Probá de nuevo en unos segundos."
-        : "That website took too long to respond. Try again in a few seconds.";
+        : "That website took too long to respond. Wait a few seconds and try again, or send me the address and I’ll check it manually.";
     case "not_html":
       return isEs
         ? "Esa dirección no devolvió una página web (por ejemplo, puede ser un PDF o una imagen)."
-        : "That address did not return a web page (it may be a PDF or an image file).";
+        : "That address didn’t return a web page—it may point to a PDF or image file. Try your homepage address instead.";
     case "http_error": {
       if (status === 401 || status === 402 || status === 403 || status === 429) {
         return isEs
@@ -60,12 +60,12 @@ export function errorMessage(code: string, locale: SiteCheckLocale, status?: num
       }
       return isEs
         ? `No pudimos conectarnos a ese dominio (HTTP ${status ?? "error"}). Revisá la escritura, probá con www. o confirmá que el sitio esté publicado.`
-        : `Could not reach that domain (HTTP ${status ?? "error"}). Check the spelling, try adding www., or confirm the site is online.`;
+        : `Could not reach that domain${status ? ` (HTTP ${status})` : ""}. Check the spelling, try adding www., or confirm the site is online.`;
     }
     default:
       return isEs
         ? "No pudimos abrir esa dirección. Revisá que el dominio esté bien escrito y publicado."
-        : "Could not reach that website. Check the spelling and make sure the site is public.";
+        : "I couldn’t reach that website. Check the spelling and make sure the site is public.";
   }
 }
 

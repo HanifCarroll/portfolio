@@ -40,7 +40,7 @@ Before anything goes live, I test every page, form, payment flow, and automation
 
 When the project is done, your domain, GitHub repository, cloud and database accounts, Stripe billing, App Store or Play Store listings, and customer data stay in your name—never locked inside an outside agency account.
 
-Before wrapping up, I walk your team through how everything works, leave written handoff notes, and make sure another engineer can step in smoothly whenever you grow.
+Before wrapping up, I walk your team through how everything works, leave written handoff notes, and make sure another engineer can step in without guesswork whenever you grow.
 
 ## How I use AI
 

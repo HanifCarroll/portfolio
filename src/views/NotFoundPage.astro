@@ -10,24 +10,26 @@ const locale = getLocale(Astro.currentLocale);
 const { action } = getDictionary(locale);
 const copy = {
 	en: {
-		title: '404 Page Not Found - ' + SITE_TITLE,
-		description: SITE_DESCRIPTION + ' 404 Page Not Found',
-		heading: 'Page not found',
-		body: "The page you're looking for is either moved or no longer exists.",
-		back: 'Return home',
+		title: 'Page not found | ' + SITE_TITLE,
+		description: 'That page moved or is no longer on hanifcarroll.com. Visit the homepage, services, or projects archive instead.',
+		heading: 'That page isn’t here',
+		body: 'Sorry about that—the link may be outdated, or I moved the page when I updated the site. Try one of the pages below, or use the menu at the top.',
+		back: 'Go to homepage',
+		services: 'See services',
 		projects: 'Browse projects',
+		contact: 'Contact me',
 		alt: 'Lost page illustration',
-		closing: 'Have something in your business you’d like help with?',
 	},
 	es: {
 		title: 'Página no encontrada (404) | ' + SITE_TITLE,
-		description: 'No hay una página en esa dirección. Volvé al inicio o mirá mis proyectos.',
+		description: SITE_DESCRIPTION + ' No hay una página en esa dirección.',
 		heading: 'Página no encontrada',
 		body: 'No hay una página en esa dirección.',
 		back: 'Volvé al inicio',
+		services: action.seeServices,
 		projects: action.seeProjects,
+		contact: 'Contacto',
 		alt: 'Ilustración del número 404 frente a unas montañas',
-		closing: '¿Necesitás ayuda con algo en tu negocio?',
 	},
 }[locale];
 ---
@@ -35,7 +37,6 @@ const copy = {
 <BaseLayout
 	title={copy.title}
 	description={copy.description}
-	footerCtaTitle={copy.closing}
 >
 	<section class:list={[shellClass, 'pt-12 pb-[clamp(6rem,12vw,10rem)] lg:pt-20']} aria-labelledby='not-found-title'>
 		<p class:list={[metaClass, 'mb-4']}>404</p>
@@ -43,7 +44,9 @@ const copy = {
 		<p class:list={[deckClass, 'mt-6']}>{copy.body}</p>
 		<div class='mt-8 flex flex-wrap items-center gap-x-6 gap-y-3'>
 			<a class={buttonClass()} href={localizedPath('/', locale)}>{copy.back}</a>
+			<a class={textLinkClass} href={localizedPath('/services/', locale)}>{copy.services}</a>
 			<a class={textLinkClass} href={localizedPath('/projects/', locale)}>{copy.projects}</a>
+			<a class={textLinkClass} href={localizedPath('/contact/', locale)}>{copy.contact}</a>
 		</div>
 		<Image width={300} class='mt-16' src={NotFoundImage} alt={copy.alt} />
 	</section>

@@ -275,5 +275,7 @@ describe("fetchSiteForCheck", () => {
     expect(errorMessage("http_error", "en", 403)).toContain(
       "HTTP 403 and blocked automated reading",
     );
+    expect(errorMessage("http_error", "en")).not.toContain("HTTP error");
+    expect(errorMessage("http_error", "en")).toContain("Could not reach that domain.");
   });
 });

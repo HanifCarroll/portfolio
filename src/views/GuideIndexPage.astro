@@ -168,7 +168,7 @@ const jsonLd = {
 				hidden
 				class='m-0 mt-6 rounded-2xl border border-line bg-canvas px-6 py-5 text-base leading-[1.6] text-ink-muted'
 			>
-				{copy.noResults}
+				{copy.noResultsBefore}<button type='button' data-guide-empty-clear class='cursor-pointer border-0 bg-transparent p-0 font-sans text-base font-medium text-ink underline decoration-2 decoration-accent-ink underline-offset-4 hover:decoration-accent'>{copy.noResultsClear}</button>{copy.noResultsMiddle}<a class:list={['font-medium text-ink', underlineClass]} href='/contact/?audience=small-business'>{copy.noResultsContact}</a>{copy.noResultsAfter}
 			</p>
 
 			<p class='mt-6 mb-0 rounded-xl border border-line bg-canvas px-5 py-4 text-base leading-[1.6] text-ink-muted sm:px-6'>
@@ -184,7 +184,7 @@ const jsonLd = {
 				hidden
 				class='m-0 mb-8 rounded-2xl border border-line bg-surface-tint px-6 py-5 text-base leading-[1.6] text-ink-muted'
 			>
-				{copy.noResults}
+				{copy.noResultsBefore}<button type='button' data-guide-empty-clear class='cursor-pointer border-0 bg-transparent p-0 font-sans text-base font-medium text-ink underline decoration-2 decoration-accent-ink underline-offset-4 hover:decoration-accent'>{copy.noResultsClear}</button>{copy.noResultsMiddle}<a class:list={['font-medium text-ink', underlineClass]} href='/contact/?audience=small-business'>{copy.noResultsContact}</a>{copy.noResultsAfter}
 			</p>
 
 			{groups.map((group) => (
@@ -310,6 +310,14 @@ const jsonLd = {
 			searchInput.value = '';
 			searchInput.focus();
 			render();
+		});
+
+		document.querySelectorAll<HTMLButtonElement>('[data-guide-empty-clear]').forEach((button) => {
+			button.addEventListener('click', () => {
+				searchInput.value = '';
+				render();
+				searchInput.focus();
+			});
 		});
 	}
 

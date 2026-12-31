@@ -60,9 +60,9 @@ describe("validateContact", () => {
     });
   });
 
-  test("rejects a missing email with the email error", () => {
+  test("rejects a missing email with the missing-email error", () => {
     const result = validateContact(form({ name: "Ana", message: "Hi" }));
-    expect(result).toEqual({ ok: false, errors: { email: CONTACT_COPY.errors.email } });
+    expect(result).toEqual({ ok: false, errors: { email: CONTACT_COPY.errors.emailMissing } });
   });
 
   test("caps the name and business at 200 characters and the message at 5,000", () => {

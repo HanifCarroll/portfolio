@@ -122,8 +122,14 @@ const archiveJsonLd = {
 			</div>
 		</header>
 
+		<div class='mb-8 hidden rounded-2xl border border-line bg-surface-tint px-6 py-4 text-base leading-[1.6] text-ink-muted' data-blog-banner='startups'>
+			Shipping features on a live app or launching a new product? See <a class:list={['font-medium text-ink', underlineClass]} href='/for/startups/'>product engineering for startups</a> or <a class:list={['font-medium text-ink', underlineClass]} href='/services/app-rescue/'>fixed-price App Rescue</a>.
+		</div>
 		<div class='mb-8 hidden rounded-2xl border border-line bg-surface-tint px-6 py-4 text-base leading-[1.6] text-ink-muted' data-blog-banner='agencies'>
 			Building client products for an agency? See <a class:list={['font-medium text-ink', underlineClass]} href='/for/agencies/'>white-label web and mobile engineering for agencies</a> and the <a class:list={['font-medium text-ink', underlineClass]} href='https://demo-map.hanifcarroll.com/' target='_blank' rel='noopener noreferrer'>interactive mobile screen map</a>.
+		</div>
+		<div class='mb-8 hidden rounded-2xl border border-line bg-surface-tint px-6 py-4 text-base leading-[1.6] text-ink-muted' data-blog-banner='small-businesses'>
+			Looking for a website, store rebuild, or simpler workflow? See <a class:list={['font-medium text-ink', underlineClass]} href='/for/small-businesses/'>small-business services</a> or try the <a class:list={['font-medium text-ink', underlineClass]} href='/tools/site-check/'>free website check</a>.
 		</div>
 
 		<section aria-label='Blog posts'>
@@ -148,7 +154,7 @@ const archiveJsonLd = {
 <script>
 	const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-blog-filter]'));
 	const items = Array.from(document.querySelectorAll<HTMLElement>('[data-blog-item]'));
-	const agencyBanner = document.querySelector<HTMLElement>('[data-blog-banner="agencies"]');
+	const banners = Array.from(document.querySelectorAll<HTMLElement>('[data-blog-banner]'));
 
 	const setFilter = (selected: string, updateUrl = true) => {
 		const valid = filterButtons.some((btn) => btn.dataset.blogFilter === selected) ? selected : 'all';
@@ -168,7 +174,9 @@ const archiveJsonLd = {
 			const list = (item.dataset.audiences ?? '').split(',');
 			item.hidden = valid !== 'all' && !list.includes(valid);
 		});
-		if (agencyBanner) agencyBanner.classList.toggle('hidden', valid !== 'agencies');
+		banners.forEach((banner) => {
+			banner.classList.toggle('hidden', banner.dataset.blogBanner !== valid);
+		});
 		if (updateUrl) {
 			const url = new URL(window.location.href);
 			if (valid === 'all') url.searchParams.delete('audience');

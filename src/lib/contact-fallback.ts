@@ -1,6 +1,6 @@
 // The Pages Function uses this HTML for an unsuccessful native post. It refills the visitor's
 // fields and provides a fresh challenge or a direct email link.
-import { EMAIL, EMAIL_URL } from "../consts";
+import { BOOK_CALL_URL, EMAIL, EMAIL_URL } from "../consts";
 import { getDictionary, type Locale } from "../i18n";
 import { contactAction, type ContactErrors, type ContactField } from "./contact";
 import {
@@ -108,7 +108,7 @@ export function renderContactFallback({
   errors = {},
   locale,
 }: FallbackPage): string {
-  const { contact } = getDictionary(locale);
+  const { contact, action } = getDictionary(locale);
   const heading = status === 400 ? contact.invalidHeading : contact.failedHeading;
   const failure = status === 502 ? contact.failure : contact.verificationFailure;
   const alert = status === 400 ? "" : `<p class="alert" role="alert">${escapeHtml(failure)}</p>`;
@@ -158,7 +158,7 @@ ${errorLine("referral", errors)}
 </div>
 <div>
 <label for="contact-message">${escapeHtml(contact.fields.message)}</label>
-<textarea id="contact-message" name="message" rows="7" required maxlength="${CONTACT_LIMITS.message}"${describedBy("message", errors)}>
+<textarea id="contact-message" name="message" rows="7" required placeholder="${escapeHtml(contact.messagePlaceholder)}" maxlength="${CONTACT_LIMITS.message}"${describedBy("message", errors)}>
 ${escapeHtml(values.message)}</textarea>
 ${errorLine("message", errors)}
 </div>
@@ -173,7 +173,7 @@ ${widget}
 <button type="submit">${escapeHtml(contact.submit)}</button>
 </div>
 </form>
-<p class="more">${escapeHtml(contact.directEmail)} <a href="${EMAIL_URL}">${EMAIL}</a>.</p>
+<p class="more">${escapeHtml(contact.directEmail)} <a href="${EMAIL_URL}">${EMAIL}</a> ${escapeHtml(contact.or)} <a href="${BOOK_CALL_URL}" target="_blank" rel="noopener noreferrer">${escapeHtml(action.bookCallInline)}</a>.</p>
 </main>
 </body>
 </html>`;
